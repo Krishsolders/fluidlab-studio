@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/fluid-core",
+    "crates/control-core",
+    "crates/curriculum-core",
+    "src-tauri",
+]
+# Core crates compile and test cleanly everywhere without GTK/WebKit dev headers.
+# Build/check the desktop shell explicitly with: cargo check -p fluidlab-studio
+default-members = [
+    "crates/fluid-core",
+    "crates/control-core",
+    "crates/curriculum-core",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["FluidLab Studio Contributors"]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+rusqlite = { version = "0.32", features = ["bundled"] }

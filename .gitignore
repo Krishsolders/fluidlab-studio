@@ -1,0 +1,22 @@
+# Target and build artifacts
+/target
+**/target
+/frontend/dist
+/frontend/node_modules
+/node_modules
+*.log
+
+# Local database / runtime state
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.fluidlab/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
