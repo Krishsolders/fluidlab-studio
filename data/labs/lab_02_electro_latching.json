@@ -1,0 +1,33 @@
+{
+  "id": "lab_02_electro_latching",
+  "level": 4,
+  "title": "24V DC Dominant-OFF Latching & Continuous Reciprocation",
+  "domain": "electro-pneumatic",
+  "estimated_minutes": 25,
+  "standards": ["IEC 60617", "IS 12032", "ISO 1219-2", "ISO 4414"],
+  "objectives": [
+    "Trace the 24V DC control rungs connecting START (NO), STOP (NC), latching relay K1, and limit switches 1S1/1S2.",
+    "Verify why placing the STOP NC contact in series outside the seal-in loop enforces dominant-OFF safety behavior.",
+    "Inspect pilot ports 14 and 12 on the bistable 5/2 solenoid valve to confirm zero simultaneous signal overlap."
+  ],
+  "starter_circuit": "preset_electro_recip",
+  "expected_telemetry_assertions": [
+    {
+      "metric": "diagnostics.signal_overlap_count",
+      "operator": "==",
+      "value": 0,
+      "unit": "conflicts",
+      "label": "Zero opposing pilot signal overlaps on bistable valve"
+    },
+    {
+      "metric": "control.relay_k1_energized",
+      "operator": "==",
+      "value": 1,
+      "unit": "state",
+      "label": "K1 seal-in latch active when START is pulsed"
+    }
+  ],
+  "notes": "Template experiment designed to bridge Unit 3 electro-pneumatics with Unit 5 PLC VirtualIOBus mapping (I1/I2/I3/I4 -> Q1/Q2). Edit expected_telemetry_assertions as needed.",
+  "author": "FluidLab Studio",
+  "version": "1.0.0"
+}

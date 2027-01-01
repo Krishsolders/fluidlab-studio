@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.0.0",
+  "title": "FluidLab Studio — Open Fluid Power & Automation Curriculum",
+  "backbone_source": "21MHC203J Fluid Power System and Automation (UNIT-1 to UNIT-5 PDFs, read-only ingested)",
+  "levels": [
+    {
+      "level": 1,
+      "slug": "foundations",
+      "title": "Fluid Mechanics Foundations & Standards",
+      "subtitle": "Hydromechanics, Pascal's Law, viscosity grades (ISO VG / IS 9466), cavitation & ISO 4413/4414 safety",
+      "pdf_sources": ["UNIT-1 ppt.pdf (Lectures 1–2, 4, 8)"],
+      "research_spotlight": {
+        "title": "Biodegradable Fluids & Low-Energy Hydromechanics",
+        "summary": "Modern fluid-power research investigates synthetic ester bio-lubricants with high viscosity indices (VI > 180) that cut viscous friction losses at cold start while meeting OECD 301B biodegradability standards in marine, forestry, and agricultural machines.",
+        "themes": [
+          "Shear-thinning mineral-free hydraulic fluids (ISO 15380)",
+          "Thermal-hydraulic co-simulation for zero-warmup viscosity compensation",
+          "Cavitation bubble implosion sensing via high-frequency piezo accelerometers"
+        ]
+      },
+      "modules": [
+        {
+          "id": "l1-m1",
+          "title": "Fluid Power Overview & Pascal's Law",
+          "summary": "Generation, control, and transmission of power using pressurized liquids (hydraulics) and gases (pneumatics), plus static force multiplication.",
+          "standards": ["ISO 1219-1", "IS 7513"],
+          "pdf_ref": "UNIT-1 ppt.pdf — Lectures 1 & 2",
+          "calculator_id": "pascal",
+          "sections": [
+            {
+              "heading": "Hydraulics vs. Pneumatics",
+              "body": "Fluid power systems perform mechanical work using a pressurized fluid — unlike fluid transport systems that merely relocate mass. Liquids (mineral oil, HFA/HFC fire-resistant fluids) are virtually incompressible (bulk modulus β ≈ 1.4–1.8 GPa), enabling rigid positioning at 70–420 bar. Compressed gases (filtered air at 4–10 bar) store elastic energy, operate cleanly at high cycle speeds, and exhaust safely to atmosphere."
+            },
+            {
+              "heading": "Pascal's Law & Force Multiplication",
+              "body": "Pressure applied to an enclosed static fluid transmits undiminished in every direction and acts perpendicular to all confining surfaces. Because output force scales with piston area, a compact manual or motorized pump creates enormous clamping or lifting forces while conserving energy (ignoring friction)."
+            }
+          ],
+          "formulas": [
+            { "label": "Pascal's Law", "latex": "P = \\frac{F}{A} \\quad [\\text{Pa}] = \\left[\\frac{\\text{N}}{\\text{m}^2}\\right], \\quad 1\\,\\text{bar} = 10^5\\,\\text{Pa} = 0.1\\,\\text{MPa}" },
+            { "label": "Double-Acting Cylinder Force", "latex": "F_{\\text{ext}} = P \\cdot \\frac{\\pi D^2}{4}, \\qquad F_{\\text{ret}} = P \\cdot \\frac{\\pi (D^2 - d^2)}{4}" },
+            { "label": "Ideal Hydraulic Power", "latex": "P_{\\text{hyd}} = P \\cdot Q = \\frac{P_{[\\text{bar}]} \\cdot Q_{[\\text{L/min}]}}{600} \\quad [\\text{kW}]" }
+          ],
+          "table": {
+            "caption": "Hydraulics vs. Pneumatics Engineering Comparison",
+            "headers": ["Attribute", "Hydraulics (Oil)", "Pneumatics (Air)"],
+            "rows": [
+              ["Working Pressure", "20 – 420 bar", "4 – 10 bar (typical 6 bar)"],
+              ["Compressibility", "Negligible (~0.5% / 100 bar)", "High (Boyle's Law)"],
+              ["Force Density", "Very high (kN – MN)", "Low to moderate (N – kN)"],
+              ["Exhaust / Return", "Closed return line to tank", "Vents directly via muffler"],
+              ["Fire / Spill Risk", "Moderate (seal leaks)", "Minimal (clean, explosion-safe)"]
+            ]
+          },
+          "real_world": "CNC hydraulic chuck clamping uses 60–80 bar oil to hold turned steel bars rigidly against intermittent cutting forces, while automotive weld cells rely on 6 bar pneumatic spot-gun clamps for rapid sub-second cycling."
+        },
+        {
+          "id": "l1-m2",
+          "title": "Continuity, Bernoulli & Orifice Flow",
+          "summary": "Conservation of mass (Q = Av), energy balance along streamlines, pressure drops across throttles, and hydraulic pump efficiency.",
+          "standards": ["ISO 4413"],
+          "pdf_ref": "UNIT-1 ppt.pdf — Lectures 2 & 8",
+          "calculator_id": "continuity",
+          "sections": [
+            {
+              "heading": "Continuity Equation",
+              "body": "For steady incompressible flow through a pipe of varying cross-section, volumetric flow rate remains constant. Reducing pipe diameter sharply increases fluid velocity (v ∝ 1/d²), driving turbulent friction losses proportional to v²."
+            },
+            {
+              "heading": "Bernoulli & Sharp-Edged Orifice Flow",
+              "body": "Bernoulli's equation balances static pressure, kinetic energy, and elevation head along a streamline. Inside valves and restrictors, flow scales with the square root of pressure differential ΔP — the exact physical equation solved at 1 kHz inside FluidLab Studio's `fluid-core` engine."
+            }
+          ],
+          "formulas": [
+            { "label": "Continuity Equation", "latex": "Q = A_1 v_1 = A_2 v_2 \\quad \\left[\\text{m}^3/\\text{s}\\right]" },
+            { "label": "Bernoulli Energy Balance", "latex": "P_1 + \\tfrac{1}{2}\\rho v_1^2 + \\rho g z_1 = P_2 + \\tfrac{1}{2}\\rho v_2^2 + \\rho g z_2 + \\Delta P_{\\text{loss}}" },
+            { "label": "Orifice Flow Equation", "latex": "Q = C_d A_0 \\sqrt{\\frac{2\\,\\Delta P}{\\rho}}" },
+            { "label": "Pump Overall Efficiency", "latex": "\\eta_{\\text{overall}} = \\eta_v \\cdot \\eta_m = \\frac{Q_{\\text{actual}}}{Q_{\\text{theoretical}}} \\cdot \\frac{T_{\\text{theoretical}}}{T_{\\text{actual}}}" }
+          ],
+          "real_world": "Aircraft flight-control hydraulic lines are sized to limit pressure-line velocity below ~6 m/s (and suction lines below 1.2 m/s) to minimize ΔP heating and prevent pump cavitation."
+        },
+        {
+          "id": "l1-m3",
+          "title": "Viscosity, Reynolds Number & ISO VG Grades",
+          "summary": "Dynamic vs. kinematic viscosity, laminar-to-turbulent transition, and BIS IS 9466 / ISO 3448 oil grading.",
+          "standards": ["ISO 3448", "IS 9466"],
+          "pdf_ref": "UNIT-1 ppt.pdf — Lecture 2 (Hydromechanics)",
+          "calculator_id": "reynolds",
+          "sections": [
+            {
+              "heading": "Dynamic vs. Kinematic Viscosity",
+              "body": "Dynamic viscosity μ (Pa·s) measures internal shear resistance between adjacent fluid layers. Dividing by density ρ yields kinematic viscosity ν = μ/ρ in m²/s (commonly quoted in centistokes, 1 cSt = 1 mm²/s). Temperature strongly lowers oil viscosity; Viscosity Index (VI) measures how well oil resists thinning when hot."
+            },
+            {
+              "heading": "ISO 3448 / BIS IS 9466 Grades",
+              "body": "Industrial hydraulic oils are classified by their midpoint kinematic viscosity at 40 °C (±10% tolerance): ISO VG 32 (cold/precision CNC), ISO VG 46 (general Indian industrial ambient), and ISO VG 68 (heavy mobile excavators in high-temperature operation)."
+            }
+          ],
+          "formulas": [
+            { "label": "Kinematic Viscosity", "latex": "\\nu = \\frac{\\mu}{\\rho} \\quad [\\text{mm}^2/\\text{s} = \\text{cSt}]" },
+            { "label": "Reynolds Number", "latex": "Re = \\frac{\\rho v D}{\\mu} = \\frac{v D}{\\nu}" },
+            { "label": "Hagen-Poiseuille Laminar Drop", "latex": "\\Delta P = \\frac{128\\,\\mu L Q}{\\pi D^4}" }
+          ],
+          "table": {
+            "caption": "Common ISO VG Grades (ISO 3448 / IS 9466 @ 40 °C)",
+            "headers": ["Grade", "Midpoint ν (cSt)", "Range (cSt)", "Typical Application"],
+            "rows": [
+              ["ISO VG 22", "22", "19.8 – 24.2", "High-speed spindles & cold climates"],
+              ["ISO VG 32", "32", "28.8 – 35.2", "Precision servo & indoor CNC tools"],
+              ["ISO VG 46", "46", "41.4 – 50.6", "Standard industrial presses & packs"],
+              ["ISO VG 68", "68", "61.2 – 74.8", "Hot ambient Indian mobile excavators"],
+              ["ISO VG 100", "100", "90 – 110", "Heavy marine deck winches & gearboxes"]
+            ]
+          },
+          "real_world": "Marine ROV subsea manipulators choose low-pour-point ISO VG 22/32 synthetic oil because ocean floor temperatures sit near 2–4 °C, where VG 68 oil would turn treacly and starve servo valves."
+        },
+        {
+          "id": "l1-m4",
+          "title": "Cavitation, Aeration, FRL Conditioning & Safety",
+          "summary": "Moisture/particle contamination, compressor air treatment (FRL), cavitation vs. aeration, and mandatory ISO 4413/4414 safety rules.",
+          "standards": ["ISO 4413", "ISO 4414", "ISO 8573-1"],
+          "pdf_ref": "UNIT-1 ppt.pdf — Lectures 3 & 4",
+          "sections": [
+            {
+              "heading": "Air Treatment & FRL Unit",
+              "body": "Raw shop air contains water condensate, pipe scale, compressor oil mist, and rust. UNIT-1 emphasizes the FRL triad upstream of every pneumatic machine: Filter (5–40 μm condensate separator), Regulator (maintains steady secondary pressure), and Lubricator (optional oil-fog atomizer — omitted in food/pharma & modern pre-lubed ISO cylinders)."
+            },
+            {
+              "heading": "Cavitation vs. Aeration",
+              "body": "Cavitation happens when local suction pressure drops below the oil's vapor pressure, causing vapor bubbles that implode violently against pump gears/pistons. Aeration is entrained free air drawn in through leaky shaft seals or foaming reservoirs — causing spongy motion, sluggish response, and rapid oxidation."
+            },
+            {
+              "heading": "ISO 4413 (Hydraulic) & ISO 4414 (Pneumatic) Safety",
+              "body": "Never inspect pinhole hydraulic leaks with bare hands (high-pressure injection injury). Always install lockable LOTO energy-isolation & dump valves, un-bypassable pump relief valves, hose whip checks, and nitrogen-only (never O₂) accumulator pre-charging."
+            }
+          ],
+          "formulas": [
+            { "label": "Minimum Safe Suction Head", "latex": "P_{\\text{suction}} > P_{\\text{vapor}}(T) + \\Delta P_{\\text{margin}}" }
+          ],
+          "real_world": "Modern excavator hydraulic tanks are slightly pressurized (0.3–0.5 bar) via a breather valve specifically to boost pump inlet NPSH and suppress cavitation during rapid boom-down demands."
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "slug": "components-symbols",
+      "title": "ISO 1219 / IS 7513 Components & Symbols",
+      "subtitle": "Pumps, compressors, actuators, 3/2–5/3 DCVs, center conditions, check/logic valves & accumulators",
+      "pdf_sources": ["UNIT-1 ppt.pdf (Lectures 5–7)", "UNIT-2.pdf (Lectures 9–10, 12, 14–15)", "UNIT-4.pdf (Lectures 18–19)"],
+      "research_spotlight": {
+        "title": "Digital Hydraulics & High-Speed Switching Valves",
+        "summary": "Conventional proportional spool valves throttle fluid continuously, wasting energy as heat. Digital Hydraulics replaces a single analog spool with a parallel binary array (1, 2, 4, 8 L/min) of ultra-fast 2/2 poppet on/off valves switched in < 3 ms — dramatically reducing throttling loss and fouling sensitivity.",
+        "themes": [
+          "Digital Flow Control Units (DFCU) with PCM valve modulation",
+          "Piezo-actuated switching valves for kHz pulse-width hydraulics",
+          "ISO 1219 CAD netlist export for automated schematic rule checks"
+        ]
+      },
+      "modules": [
+        {
+          "id": "l2-m1",
+          "title": "Directional Control Valves & Port Conventions",
+          "summary": "Reading 3/2, 4/2, 5/2, and 5/3 DCV symbols, spool lap, neutral center options, and dual ISO 5599 / ISO 1219 port labeling.",
+          "standards": ["ISO 1219-1", "IS 7513", "ISO 5599", "IS 12994"],
+          "pdf_ref": "UNIT-1 L5 & UNIT-2 L9, L12",
+          "sections": [
+            {
+              "heading": "Port Numbering (Pneumatic) vs. Letters (Hydraulic)",
+              "body": "FluidLab Studio's Simulation Lab lets you toggle live between both standards: Pneumatic ISO 5599 / IS 12994 uses numbers (`1` supply, `2, 4` working, `3, 5` exhaust, `12, 14` pilots) while Hydraulic ISO 1219 uses letters (`P` pump, `T` tank, `A, B` working, `X, Y` pilot, `L` drain)."
+            },
+            {
+              "heading": "4/3 & 5/3 Neutral Center Positions",
+              "body": "Closed center locks cylinder ports and blocks P (requires relief/unloading). Open center connects P, A, B, and T (coasts load and unloads pump). Tandem center connects P→T while locking A & B (classic mobile/industrial choice for fixed pumps). Float center blocks P while venting A & B to T so external loads can move freely."
+            }
+          ],
+          "formulas": [
+            { "label": "DCV Designation", "latex": "\\frac{\\text{Number of Ports}}{\\text{Number of Switching Positions}} \\quad \\text{e.g. } 5/2\\text{-way DCV}" }
+          ],
+          "table": {
+            "caption": "Dual Port Notation Reference",
+            "headers": ["Function", "ISO 5599 / IS 12994 (Pneu)", "ISO 1219 (Hyd)"],
+            "rows": [
+              ["Pressure Supply", "1", "P"],
+              ["Working Port (Extend)", "4 (or 2 on 3/2)", "A"],
+              ["Working Port (Retract)", "2", "B"],
+              ["Exhaust / Tank", "3, 5", "T (T1, T2)"],
+              ["Pilot (Shift 1→4 / P→A)", "14", "X"],
+              ["Pilot (Shift 1→2 / P→B)", "12", "Y"]
+            ]
+          },
+          "real_world": "Excavator arm cylinders use tandem-center spool valves so that when the operator lets go of the joystick, oil returns smoothly to tank at near-zero pressure while holding the bucket steady against gravity."
+        },
+        {
+          "id": "l2-m2",
+          "title": "Pumps, Compressors & Actuators",
+          "summary": "Positive-displacement gear, vane, and axial/radial piston pumps; piston/screw/vane compressors; SAC, DAC, tandem, telescopic, and rack-and-pinion rotary actuators.",
+          "standards": ["ISO 1219-1", "IS 7513"],
+          "pdf_ref": "UNIT-1 ppt.pdf — Lectures 3, 6, 7",
+          "sections": [
+            {
+              "heading": "Hydraulic Pump Families",
+              "body": "Hydraulic power packs always use positive-displacement pumps (delivering a fixed volume per revolution regardless of pressure): External/Internal Gear & Gerotor (rugged, 100–250 bar), Balanced Vane (low ripple, quiet, 175 bar), and Axial/Radial Piston (highest efficiency >90%, variable swash-plate displacement up to 420 bar)."
+            },
+            {
+              "heading": "Special Cylinders & Cushioning",
+              "body": "Beyond standard SAC and DAC cylinders, UNIT-1 covers tandem cylinders (doubled force within compact diameter), through-rod cylinders (equal extend/retract speed and area), rodless magnetic/slotted cylinders (compact footprint), impact cylinders, and rack-and-pinion rotary actuators. Adjustable end-stroke cushioning decelerates moving loads silently."
+            }
+          ],
+          "formulas": [
+            { "label": "Theoretical Pump Flow", "latex": "Q_{\\text{th}} = \\frac{V_d \\cdot n}{1000} \\quad [\\text{L/min}]" },
+            { "label": "Theoretical Pump Torque", "latex": "T_{\\text{th}} = \\frac{V_d \\cdot \\Delta P}{20\\pi} \\quad [\\text{N}\\cdot\\text{m}]" }
+          ],
+          "real_world": "Dump trucks employ 3-stage telescopic hydraulic cylinders to lift heavy beds through steep tipping angles while folding into a short chassis frame."
+        },
+        {
+          "id": "l2-m3",
+          "title": "Non-Return, Logic & Quick Exhaust Valves",
+          "summary": "Check valves, pilot-operated check valves, shuttle (OR), dual-pressure (AND), quick exhaust (QEV), and pneumatic time-delay valves.",
+          "standards": ["ISO 1219-1", "IS 7513", "ISO 4414"],
+          "pdf_ref": "UNIT-2.pdf — Lectures 10 & 11",
+          "sections": [
+            {
+              "heading": "Check & Pilot-Operated Check Valves",
+              "body": "Standard check valves allow zero-leakage unidirectional flow. Pilot-operated check (POC) valves add an external pilot line (`X`) that mechanically unseats the ball/poppet to unlock reverse flow — essential for leak-free holding of vertical hydraulic loads."
+            },
+            {
+              "heading": "Pneumatic Junction Elements & Time Delay",
+              "body": "Shuttle valves implement logical OR (actuate cylinder from either station A or B). Dual-pressure valves implement logical AND (two-hand anti-tie-down safety). A pneumatic time-delay valve pairs a one-way flow control restrictor, a miniature air accumulator reservoir, and a pilot-actuated 3/2 DCV."
+            }
+          ],
+          "formulas": [
+            { "label": "RC Pneumatic Time Delay (approx.)", "latex": "t_{\\text{delay}} \\propto \\frac{V_{\\text{res}}}{A_{\\text{orifice}}} \\cdot \\ln\\!\\left(\\frac{P_s}{P_s - P_{\\text{shift}}}\\right)" }
+          ],
+          "real_world": "Industrial punch presses mount dual-pressure (AND) pneumatic safety valves wired to two recessed palm buttons requiring simultaneous activation within 0.5 s so hands remain clear of the die."
+        },
+        {
+          "id": "l2-m4",
+          "title": "Pressure Control, Accumulators & Proportional Valves",
+          "summary": "Direct vs. compound relief, reducing, unloading, counterbalance, sequence valves, gas/weight/spring accumulators, and servo vs. proportional control.",
+          "standards": ["ISO 1219-1", "ISO 4413"],
+          "pdf_ref": "UNIT-2 L15 & UNIT-4 L18–L19",
+          "sections": [
+            {
+              "heading": "Pressure Valve Taxonomy",
+              "body": "Relief valves protect the pump from overpressure (normally closed, internal drain). Reducing valves maintain lower constant pressure in a secondary branch (normally open, external drain). Unloading valves dump high-flow low-pressure pumps in hi-lo press circuits. Counterbalance valves hold vertical loads safely against overrun."
+            },
+            {
+              "heading": "Accumulators & Servo/Proportional Valves",
+              "body": "Gas-loaded bladder/piston/diaphragm accumulators pre-charged with dry N₂ store energy for peak shaving, leakage compensation, emergency shutdown, and shock absorption. Servo valves offer closed-loop ultra-fast micro-meter spool precision (torque motor + flapper-nozzle), while proportional valves trade slight hysteresis for ruggedness and lower cost."
+            }
+          ],
+          "formulas": [
+            { "label": "Accumulator Pre-Charge Rule", "latex": "p_0 = (0.8\\text{ to }0.9) \\cdot p_{\\min}" }
+          ],
+          "real_world": "Injection molding machines use bladder accumulators alongside variable axial piston pumps to fire massive short-duration mold-injection pulses without oversizing the electric motor."
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "slug": "pure-circuits",
+      "title": "Pure Pneumatic & Hydraulic Circuits",
+      "subtitle": "Direct vs. indirect actuation, meter-in/out/bleed-off speed control, regenerative, sequence & synchronization",
+      "pdf_sources": ["UNIT-1 ppt.pdf (L5)", "UNIT-2.pdf (L9, L14, L15)", "UNIT-4.pdf (L16)"],
+      "research_spotlight": {
+        "title": "Variable-Speed Displacement-Controlled Pumps",
+        "summary": "Throttling a fixed-speed pump through a meter-in or relief valve converts excess pressure × flow directly into heat. Speed-controlled electro-hydraulic power units drive fixed pumps with servo/VFD motors, matching instantaneous flow demand and slashing energy consumption by 40–65%.",
+        "themes": [
+          "Meter-out pressure-compensated vs. load-sensing efficiency",
+          "Regenerative energy recovery during heavy boom lowering",
+          "Independent metering valves (IMV) decoupling inlet & outlet edges"
+        ]
+      },
+      "modules": [
+        {
+          "id": "l3-m1",
+          "title": "Meter-In, Meter-Out & Bleed-Off Speed Control",
+          "summary": "Comparing inlet throttling, exhaust back-pressure throttling, and bypass bleed-off circuits in Simulation Lab.",
+          "standards": ["ISO 1219-2", "IS 7513"],
+          "pdf_ref": "UNIT-2.pdf — Lectures 9 & 14",
+          "sections": [
+            {
+              "heading": "Why Meter-Out Dominates Pneumatics",
+              "body": "Meter-in controls fluid entering the actuator; if an overrunning load pulls the piston forward, compressible air expands and causes jerky stick-slip lunging. Meter-out throttles exhaust flow leaving the cylinder, sandwiching the piston between pressurized driving air and cushioned back-pressure — smooth motion even under changing loads."
+            },
+            {
+              "heading": "Bleed-Off Circuits (Hydraulics)",
+              "body": "A hydraulic bleed-off valve shunts excess pump flow straight to tank upstream of the cylinder. It generates less heat than meter-in when driving constant resistive loads, because the pump only develops load pressure — never relief pressure."
+            }
+          ],
+          "formulas": [
+            { "label": "Meter-Out Exhaust Back-Pressure Effect", "latex": "P_A A_p - P_B (A_p - A_r) - F_{\\text{load}} - b\\,v = m\\,\\ddot{x}" }
+          ],
+          "real_world": "Try opening `Meter-Out Speed Control` in the Simulation Lab and varying throttle opening from 20% to 100% while watching P_A(t) and P_B(t) on the oscilloscope."
+        },
+        {
+          "id": "l3-m2",
+          "title": "Direct vs. Indirect Actuation",
+          "summary": "Pilot-assisted switching for high-flow cylinders, remote panels, and multi-station OR/AND control.",
+          "standards": ["ISO 5599", "IS 12994"],
+          "pdf_ref": "UNIT-1 ppt.pdf — Lecture 5",
+          "sections": [
+            {
+              "heading": "Decoupling Control Signal from Power Flow",
+              "body": "In direct actuation, the operator's pushbutton valve handles full cylinder flow. Above ~32 mm bore or long pipe runs, flow restriction slows actuation and requires heavy finger force. Indirect control uses compact 3/2 pilot valves to switch a high-capacity 5/2 main valve mounted close to the actuator."
+            }
+          ],
+          "formulas": [
+            { "label": "Pilot Ratio Check", "latex": "P_{\\text{pilot}} \\ge P_{\\text{min,shift}} \\approx 1.5\\text{–}2.0\\,\\text{bar (air)}" }
+          ],
+          "real_world": "Packaging lines mount ISO 5599 valve islands right beside pneumatic cylinders while routing thin 4 mm pilot tubing or M12 cables back to the operator console."
+        },
+        {
+          "id": "l3-m3",
+          "title": "Regenerative, Sequencing & Counterbalance Circuits",
+          "summary": "High-speed differential extension, pressure-sequenced clamping-then-drilling, hi-lo unloading, and overrun protection.",
+          "standards": ["ISO 1219-2", "ISO 4413"],
+          "pdf_ref": "UNIT-2.pdf — Lecture 15",
+          "sections": [
+            {
+              "heading": "Hydraulic Regenerative (Differential) Circuit",
+              "body": "Routing exhausted rod-end oil back into the cap-end multiplies rapid-approach speed without a larger pump. Net force drops to P × A_rod, ideal for the fast empty approach of a hydraulic broaching machine or log splitter before switching to full-bore pressing."
+            },
+            {
+              "heading": "Hi-Lo Press & Counterbalance",
+              "body": "Hi-lo circuits pair a large low-pressure pump (fast approach) with a small high-pressure pump (heavy pressing), unloading the big pump automatically when clamp pressure climbs. Counterbalance valves maintain a back-pressure slightly above vertical load pressure to prevent uncontrolled free-fall."
+            }
+          ],
+          "formulas": [
+            { "label": "Regenerative Extend Force & Speed", "latex": "F_{\\text{regen}} = P \\cdot A_{\\text{rod}}, \\qquad v_{\\text{regen}} = \\frac{Q_{\\text{pump}}}{A_{\\text{rod}}}" }
+          ],
+          "real_world": "Hydraulic scissor lifts and press-brake rams depend on counterbalance valves (over-center valves) so a ruptured flexible hose never causes a catastrophic gravity drop."
+        },
+        {
+          "id": "l3-m4",
+          "title": "Synchronization Circuits (Series & Parallel)",
+          "summary": "Synchronizing dual actuators for heavy gates, presses, and gantry tables — plus why mechanical linkage or flow dividers outperform pure parallel tees.",
+          "standards": ["ISO 1219-2"],
+          "pdf_ref": "UNIT-4.pdf — Lecture 16",
+          "sections": [
+            {
+              "heading": "Parallel vs. Series Synchronization",
+              "body": "In parallel circuits, the cylinder with the lighter load always moves first (fluid follows path of least resistance). Compensating with matched flow dividers or proportional servo feedback restores accuracy. In series synchronization, Cylinder 1's discharge drives Cylinder 2's cap-end — requiring matched bore/rod areas (double-rod Cylinder 1) for equal strokes."
+            }
+          ],
+          "formulas": [
+            { "label": "Series Matched Displacement Condition", "latex": "A_{1,\\text{annular}} = A_{2,\\text{cap}} \\implies \\frac{\\pi}{4}(D_1^2 - d_1^2) = \\frac{\\pi}{4}D_2^2" }
+          ],
+          "real_world": "Wide sheet-metal hydraulic press brakes synchronize left and right ram cylinders to within ±0.02 mm using linear optical encoders driving dual proportional servo valves."
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "slug": "electro-fluid",
+      "title": "Electro-Pneumatics & Electro-Hydraulics (IEC 60617)",
+      "subtitle": "24V DC control rungs, relays, dominant-OFF latching, reed/limit switches & single vs. double solenoid actuation",
+      "pdf_sources": ["UNIT-2.pdf (Lecture 13)", "UNIT-3.pdf (Electro-Pneumatic Circuits)"],
+      "research_spotlight": {
+        "title": "Electro-Hydrostatic Actuators (EHA)",
+        "summary": "Next-generation aircraft (Airbus A380, F-35) and industrial presses eliminate central hydraulic manifolds entirely. Each actuator carries a compact sealed oil loop, a brushless servo motor driving a reversible mini-pump, and local power electronics — controlled solely by wire ('power-by-wire').",
+        "themes": [
+          "Power-by-wire redundancy replacing heavy high-pressure plumbing",
+          "Hit-and-hold PWM solenoid drivers cutting holding coil power by 70%",
+          "IO-Link smart valve terminals with coil resistance & stroke diagnostics"
+        ]
+      },
+      "modules": [
+        {
+          "id": "l4-m1",
+          "title": "24V DC Control Rungs & Relay Latching",
+          "summary": "IEC 60617 control rails (+24V / 0V), NO/NC pushbuttons, electromagnetic relay K1, and dominant-OFF vs. dominant-ON seal-in memory.",
+          "standards": ["IEC 60617", "IS 12032"],
+          "pdf_ref": "UNIT-2 L13 & UNIT-3 p.1",
+          "sections": [
+            {
+              "heading": "Why 24V DC SELV?",
+              "body": "Modern automation uses 24V DC Safety Extra-Low Voltage for control rungs to protect operators from electric shock, eliminate AC hum, interface cleanly with optical/inductive sensors, and match PLC input/output voltage standards."
+            },
+            {
+              "heading": "Dominant-OFF vs. Dominant-ON Latching",
+              "body": "In a dominant-OFF seal-in circuit (preferred for safety), the NC STOP contact sits in series outside the START + K1(NO) parallel branch. If both START and STOP are pressed together, STOP always wins and drops the coil. Dominant-ON places STOP inside only the seal-in branch (used rarely where continuous motion is strictly safer than stopping)."
+            }
+          ],
+          "formulas": [
+            { "label": "Boolean Dominant-OFF Latch", "latex": "K_1 = \\overline{\\text{STOP}} \\cdot (\\text{START} + K_1)" },
+            { "label": "Boolean Dominant-ON Latch", "latex": "K_1 = \\text{START} + (\\overline{\\text{STOP}} \\cdot K_1)" }
+          ],
+          "real_world": "Conveyor emergency-stop and cycle-start stations wire redundant dual-channel dominant-OFF relays (or safety PLCs) so a welded START pushbutton never prevents halting the line."
+        },
+        {
+          "id": "l4-m2",
+          "title": "Limit Switches, Reed Sensors & Contact Numbering",
+          "summary": "IEC 60617 terminal markings (11-12 NC, 13-14 NO, A1-A2 coil), roller levers, magnetic reed switches, and inductive/optical sensors.",
+          "standards": ["IEC 60617", "IS 12032"],
+          "pdf_ref": "UNIT-2.pdf — Lecture 13",
+          "sections": [
+            {
+              "heading": "Cross-Referencing Fluid & Electrical Drawings",
+              "body": "Industry schematics label actuators (`1A1`), valves (`1V1`), solenoids (`1M1`, `1M2`), and position sensors (`1S1` retracted, `1S2` extended). Relay coil tables below the ladder rungs record which vertical rung hosts every NO/NC contact — eliminating wiring errors during commissioning."
+            }
+          ],
+          "formulas": [
+            { "label": "Solenoid Inductive Kick Voltage", "latex": "V_{\\text{spike}} = -L \\frac{di}{dt} \\quad (\\text{clamped by flyback diode})" }
+          ],
+          "table": {
+            "caption": "IEC 60617 / IS 12032 Contact Terminal Markings",
+            "headers": ["Element", "Terminal Numbers", "State"],
+            "rows": [
+              ["Relay / Contactor Coil", "A1 – A2", "24V DC input"],
+              ["Normally Open (NO) Contact", "13–14, 23–24, 33–34", "Closes when energized"],
+              ["Normally Closed (NC) Contact", "11–12, 21–22, 31–32", "Opens when energized"],
+              ["Time-Delay NO (TON)", "67–68", "Closes after delay"]
+            ]
+          },
+          "real_world": "Solid-state Hall-effect T-slot sensors replace mechanical roller levers in high-dust CNC environments where chips would jam spring plungers."
+        },
+        {
+          "id": "l4-m3",
+          "title": "Single-Solenoid (SR) vs. Double-Solenoid (Bistable)",
+          "summary": "Electrical memory vs. pneumatic spool memory, fail-safe spring-return behavior, and power-loss diagnostics.",
+          "standards": ["ISO 1219-2", "ISO 4414"],
+          "pdf_ref": "UNIT-3.pdf — pp. 3–6",
+          "sections": [
+            {
+              "heading": "Choosing Between SR and Bistable Solenoid DCVs",
+              "body": "Single-solenoid spring-return (`SR`) valves automatically retract on power loss — safer for clamping or vertical fixtures — but require continuous holding current and an electrical latch relay in the control circuit. Double-solenoid bistable valves only need a brief pulse to switch and hold position mechanically, but require careful elimination of opposing signals (`1M1` & `1M2` simultaneously)."
+            }
+          ],
+          "formulas": [
+            { "label": "Coil Holding Power", "latex": "P_{\\text{coil}} = V \\cdot I = \\frac{V^2}{R}" }
+          ],
+          "real_world": "Robotics vacuum/pneumatic tool changers often pair a double-solenoid bistable valve (so parts aren't dropped during an instant brownout) with a mechanical check lock."
+        },
+        {
+          "id": "l4-m4",
+          "title": "Timers & Counters in Electro-Pneumatics",
+          "summary": "ON-delay (TON) dwell presses, OFF-delay (TOF) air-blast purges, and cycle-limited counter shutoff circuits.",
+          "standards": ["IEC 60617", "IEC 61131-3"],
+          "pdf_ref": "UNIT-3 p.13 & UNIT-5 pp. 21–38",
+          "sections": [
+            {
+              "heading": "Dwell Control & Batch Counting",
+              "body": "Heat-staking and adhesive bonding require a cylinder to extend, hold pressure for e.g. 5 seconds via an ON-delay timer (`TON`), and automatically retract. Adding an UP counter (`CTU`) tracks completed parts and safely drops the main latching relay after a batch preset (e.g., 10 cycles)."
+            }
+          ],
+          "formulas": [
+            { "label": "TON Output Condition", "latex": "Q_{\\text{TON}} = (\\text{IN} = 1) \\land (t_{\\text{elapsed}} \\ge PT)" }
+          ],
+          "real_world": "Automotive gasket dispensing presses dwell for 3.2 s at full pressure controlled by a TON timer before releasing the molded rubber seal."
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "slug": "multi-actuator-plc",
+      "title": "Multi-Actuator Automation, Cascade & PLC Bridge",
+      "subtitle": "Cascade & step-counter design for A+B+B−A− / 3-cylinder sequences, accumulator sizing & IEC 61131-3 PLC scan cycles",
+      "pdf_sources": ["UNIT-3.pdf (All 8 sequences)", "UNIT-4.pdf (L19 Accumulators)", "UNIT-5.pdf (Lectures 19–20 & LOGO! LLD)"],
+      "research_spotlight": {
+        "title": "Predictive Fault Detection via Pressure-Signature Analysis",
+        "summary": "Instead of waiting for cylinder seal leaks or clogged filters to halt an assembly line, modern Industry 4.0 research streams live pressure/flow time-series from manifold sensors into lightweight edge anomaly detectors — catching valve spool stiction and internal bypass leaks weeks before failure.",
+        "themes": [
+          "Edge FFT / spectral kurtosis on pump discharge pressure ripple",
+          "Automated cascade-conflict formal verification via SAT/model checking",
+          "Digital twins pairing real-time Rust physics cores with live PLC tags"
+        ]
+      },
+      "modules": [
+        {
+          "id": "l5-m1",
+          "title": "Multi-Cylinder Sequences & Signal Overlap",
+          "summary": "Analyzing all sequences extracted from UNIT-3 PDF (A+B+A−B−, A+B+B−A−, A+A−B+B−, A+B+C+C−B−A−, A+B+B−C+C−A−) and diagnosing trapped pilots.",
+          "standards": ["ISO 1219-2", "ISO 5599"],
+          "pdf_ref": "UNIT-3.pdf — pp. 2–12",
+          "sections": [
+            {
+              "heading": "Why A+B+A−B− Works Simply While A+B+B−A− Conflicts",
+              "body": "In `A+ B+ A− B−`, opposite halves repeat symmetrically so no cylinder reverses immediately back-to-back. In `A+ B+ B− A−`, cylinder B reverses right after extending while limit switch `a1` is still physically held down by A! Feeding `a1` directly into pilot `14` of B locks both `14` and `12` simultaneously — classic signal overlap."
+            },
+            {
+              "heading": "All 8 Sequences from Your Course PDFs",
+              "body": "UNIT-3 & UNIT-5 cover: `A+B+A−B−`, `A+B+B−A−`, `A+A−B+B−`, `A+B+C+C−B−A−`, `A+B+B−A−C+C−`, `A+B+B−C+A−C−`, `A+A−B+B−C+C−`, and `A+B+B−C+C−A−`. FluidLab Studio's Simulation Lab flags pilot overlaps red automatically!"
+            }
+          ],
+          "formulas": [
+            { "label": "Overlap Condition on Bistable Valve", "latex": "\\text{Conflict} \\iff (P_{14} > P_{\\text{shift}}) \\land (P_{12} > P_{\\text{shift}})" }
+          ],
+          "real_world": "Stamping-and-clamping fixtures (`A+ clamp → B+ stamp → B− retract → A− unclamp`) are the textbook industrial reason cascade isolation was invented."
+        },
+        {
+          "id": "l5-m2",
+          "title": "Cascade & Step-Counter Design Methods",
+          "summary": "Splitting sequences into conflict-free pressure groups and sizing (N−1) cascade reversing valves or shift-register step relays.",
+          "standards": ["ISO 1219-2", "IS 7513"],
+          "pdf_ref": "UNIT-3.pdf — pp. 4, 7–12",
+          "sections": [
+            {
+              "heading": "The 3-Step Cascade Rule",
+              "body": "1) Split the sequence vertically whenever a letter would appear twice in the same group (e.g., `A+ B+ | B− A−` → 2 groups; `A+ B+ B− | C+ C− A−` → 2 groups; `A+ B+ | B− C+ | C− A−` → 3 groups). 2) Number of reversing 5/2 memory valves = `N − 1`. 3) Last limit switch in each group switches the cascade manifold to the next group, cutting air from the previous conflicting pilot."
+            },
+            {
+              "heading": "Step-Counter (Shift Register) Alternative",
+              "body": "For 4+ groups, cascade stacks accumulate pressure drop across series reversing valves. A step-counter module (or RS latch chain in electro-pneumatics / PLC) energizes only one active step line at a time with full supply pressure."
+            }
+          ],
+          "formulas": [
+            { "label": "Cascade Reversing Valves Required", "latex": "N_{\\text{reversing}} = N_{\\text{groups}} - 1" }
+          ],
+          "real_world": "Test the pre-built `A+ B+ B− A− Cascade Sequence` preset inside Simulation Lab to watch group memory switch cleanly with zero opposing pilot overlap."
+        },
+        {
+          "id": "l5-m3",
+          "title": "Hydraulic Accumulator Sizing & Energy Losses",
+          "summary": "Isothermal vs. polytropic gas compression laws, emergency discharge sizing, and estimating system pressure/heat losses.",
+          "standards": ["ISO 4413"],
+          "pdf_ref": "UNIT-4.pdf — Lecture 19",
+          "calculator_id": "accumulator",
+          "sections": [
+            {
+              "heading": "Gas Law Sizing",
+              "body": "Bladder accumulator sizing connects pre-charge state `(p0, V0)`, minimum operating pressure `p1`, and maximum pressure `p2`. For rapid discharges (< 1 min), use adiabatic exponent `n = 1.4` for nitrogen. For slow leakage compensation or thermal expansion, use isothermal `n = 1.0`."
+            }
+          ],
+          "formulas": [
+            { "label": "Polytropic Gas Law", "latex": "p_0 V_0^n = p_1 V_1^n = p_2 V_2^n" },
+            { "label": "Required Gas Volume V₀", "latex": "V_0 = \\frac{\\Delta V \\cdot (p_1 / p_0)^{1/n}}{1 - (p_1 / p_2)^{1/n}}" },
+            { "label": "Heat Loss from Pressure Drop", "latex": "P_{\\text{loss}} = \\frac{\\Delta P_{[\\text{bar}]} \\cdot Q_{[\\text{L/min}]}}{600} \\quad [\\text{kW}]" }
+          ],
+          "real_world": "Wind-turbine hydraulic pitch actuators rely on N₂ accumulators sized adiabatically to feather all three blades into safe stall within seconds even during total grid blackout."
+        },
+        {
+          "id": "l5-m4",
+          "title": "Bridge to PLC: I/O Mapping & Ladder Scan Cycle",
+          "summary": "Connecting FluidLab Studio's VirtualIOBus to future IEC 61131-3 PLC Ladder / Structured Text engines, inspired by UNIT-5 LOGO! diagrams.",
+          "standards": ["IEC 61131-3"],
+          "pdf_ref": "UNIT-5.pdf — Lectures 19 & 20",
+          "sections": [
+            {
+              "heading": "Relays vs. PLCs",
+              "body": "Hard-wired relay panels suffer mechanical contact wear, ~10–20 ms bounce, bulky cabinets, and painful rewiring whenever sequence logic changes. Industrial PLCs run software Ladder Logic Diagrams (LLD), Function Blocks (TON, TONR, TOF, CTU, CTD, CTUD), and Structured Text inside rugged opto-isolated enclosures."
+            },
+            {
+              "heading": "FluidLab Studio's Pluggable Control Architecture",
+              "body": "Our Rust workspace isolates `fluid-core` from `control-core` through the `VirtualIOBus` trait (`DigitalInput`, `DigitalOutput`, `AnalogInput`, `AnalogOutput`). Today the deterministic 24V DC relay engine drives `1M1/1M2`; tomorrow an IEC 61131-3 PLC engine can plug straight into the exact same bus with zero physics edits. See `docs/PLC_ROADMAP.md`!"
+            }
+          ],
+          "formulas": [
+            { "label": "Typical PLC Scan Time", "latex": "T_{\\text{scan}} = T_{\\text{input}} + T_{\\text{logic}} + T_{\\text{output}} + T_{\\text{comm}} \\approx 1\\text{–}10\\,\\text{ms}" }
+          ],
+          "table": {
+            "caption": "UNIT-5 Electro-Pneumatic → PLC VirtualIOBus Mapping",
+            "headers": ["VirtualIOBus Address", "Field Device", "UNIT-5 LOGO! Tag", "Direction"],
+            "rows": [
+              ["DI[0]", "START Pushbutton (NO)", "I1", "Field → PLC"],
+              ["DI[1]", "STOP Pushbutton (NC)", "I2", "Field → PLC"],
+              ["DI[2]", "Cylinder A Retracted (a0)", "I3", "Field → PLC"],
+              ["DI[3]", "Cylinder A Extended (a1)", "I4", "Field → PLC"],
+              ["DO[0]", "Solenoid 1M1 (A+)", "Q1", "PLC → Valve"],
+              ["DO[1]", "Solenoid 1M2 (A−)", "Q2", "PLC → Valve"],
+              ["AI[0]", "Pressure Transducer P_A", "AI1", "0–10V / 4–20mA"]
+            ]
+          },
+          "real_world": "Pharmaceutical bottling plants swap product changeover sequences in seconds via PLC recipe selection instead of rewiring a 60-relay cabinet."
+        }
+      ]
+    }
+  ]
+}

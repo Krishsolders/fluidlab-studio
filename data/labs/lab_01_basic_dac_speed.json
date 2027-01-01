@@ -1,0 +1,33 @@
+{
+  "id": "lab_01_basic_dac_speed",
+  "level": 3,
+  "title": "Meter-Out Speed Control of a Double-Acting Cylinder",
+  "domain": "pneumatic",
+  "estimated_minutes": 20,
+  "standards": ["ISO 1219-1", "IS 7513", "ISO 5599", "IS 12994"],
+  "objectives": [
+    "Configure a 5/2-way directional control valve with a double-acting cylinder (ISO 5599 ports 1, 2, 3, 4, 5).",
+    "Compare actuator extension smoothness when restricting exhaust flow (meter-out) versus supply flow (meter-in).",
+    "Observe live chamber pressures P_A(t) and P_B(t) on the oscilloscope strip while sweeping the throttle valve opening from 20% to 100%."
+  ],
+  "starter_circuit": "preset_meter_out",
+  "expected_telemetry_assertions": [
+    {
+      "metric": "cylinder_1.stroke_mm",
+      "operator": ">=",
+      "value": 95,
+      "unit": "mm",
+      "label": "Full extension stroke reached"
+    },
+    {
+      "metric": "cylinder_1.pressure_b_bar",
+      "operator": ">",
+      "value": 0.5,
+      "unit": "bar",
+      "label": "Back-pressure cushion present during meter-out extension"
+    }
+  ],
+  "notes": "Example template manifest. Duplicate this file in data/labs/ to author custom university or shop-floor labs. Assertions are optional and never lock progression.",
+  "author": "FluidLab Studio",
+  "version": "1.0.0"
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "preset_basic_5_2",
+    "name": "Basic 5/2 Actuation (DAC)",
+    "domain": "pneumatic",
+    "description": "Direct double-acting cylinder actuation via 5/2-way bistable valve with compressed air supply (6 bar).",
+    "supply_pressure_bar": 6.0,
+    "nodes": [
+      { "id": "src1", "type": "air_supply", "label": "FRL 6 bar", "x": 100, "y": 320, "state": { "pressure_bar": 6.0 } },
+      { "id": "dcv1", "type": "dcv_5_2", "label": "1V1", "x": 300, "y": 280, "state": { "spool": 0, "pilot_14": 0, "pilot_12": 0 } },
+      { "id": "cyl1", "type": "cyl_dac", "label": "1A1", "x": 540, "y": 140, "state": { "bore_mm": 40, "rod_mm": 16, "stroke_mm": 100, "load_n": 180, "pos_mm": 0, "vel_mms": 0, "p_a_bar": 0, "p_b_bar": 6.0 } },
+      { "id": "pbtn_ext", "type": "pushbutton", "label": "1S2 (+)", "x": 160, "y": 180, "state": { "pressed": false, "target": "dcv1", "pilot": "14" } },
+      { "id": "pbtn_ret", "type": "pushbutton", "label": "1S1 (−)", "x": 420, "y": 360, "state": { "pressed": false, "target": "dcv1", "pilot": "12" } }
+    ],
+    "connections": [
+      { "id": "c1", "from": "src1", "from_port": "1", "to": "dcv1", "to_port": "1", "kind": "fluid", "points": [[140, 320], [300, 320]] },
+      { "id": "c2", "from": "dcv1", "from_port": "4", "to": "cyl1", "to_port": "A", "kind": "fluid", "points": [[290, 240], [290, 175], [470, 175]] },
+      { "id": "c3", "from": "dcv1", "from_port": "2", "to": "cyl1", "to_port": "B", "kind": "fluid", "points": [[330, 240], [330, 200], [600, 200], [600, 175]] },
+      { "id": "c4", "from": "pbtn_ext", "from_port": "2", "to": "dcv1", "to_port": "14", "kind": "pilot", "points": [[200, 180], [235, 180], [235, 280], [250, 280]] },
+      { "id": "c5", "from": "pbtn_ret", "from_port": "2", "to": "dcv1", "to_port": "12", "kind": "pilot", "points": [[380, 360], [360, 360], [360, 280], [350, 280]] }
+    ]
+  },
+  {
+    "id": "preset_meter_out",
+    "name": "Meter-Out Speed Control",
+    "domain": "pneumatic",
+    "description": "One-way flow control valves restrict exhaust air from chambers A and B to eliminate stick-slip motion.",
+    "supply_pressure_bar": 6.0,
+    "nodes": [
+      { "id": "src1", "type": "air_supply", "label": "FRL 6 bar", "x": 80, "y": 330, "state": { "pressure_bar": 6.0 } },
+      { "id": "dcv1", "type": "dcv_5_2", "label": "1V1", "x": 280, "y": 300, "state": { "spool": 0, "pilot_14": 0, "pilot_12": 0 } },
+      { "id": "fc_out", "type": "flow_control_ow", "label": "1V2 (40%)", "x": 470, "y": 225, "state": { "opening_pct": 40 } },
+      { "id": "fc_in", "type": "flow_control_ow", "label": "1V3 (60%)", "x": 380, "y": 205, "state": { "opening_pct": 60 } },
+      { "id": "cyl1", "type": "cyl_dac", "label": "1A1", "x": 540, "y": 120, "state": { "bore_mm": 50, "rod_mm": 20, "stroke_mm": 100, "load_n": 250, "pos_mm": 0, "vel_mms": 0, "p_a_bar": 0, "p_b_bar": 6.0 } },
+      { "id": "pbtn_ext", "type": "pushbutton", "label": "Extend", "x": 140, "y": 210, "state": { "pressed": false, "target": "dcv1", "pilot": "14" } },
+      { "id": "pbtn_ret", "type": "pushbutton", "label": "Retract", "x": 430, "y": 370, "state": { "pressed": false, "target": "dcv1", "pilot": "12" } }
+    ],
+    "connections": [
+      { "id": "c1", "from": "src1", "from_port": "1", "to": "dcv1", "to_port": "1", "kind": "fluid", "points": [[120, 330], [280, 330]] },
+      { "id": "c2", "from": "dcv1", "from_port": "4", "to": "fc_in", "to_port": "1", "kind": "fluid", "points": [[270, 260], [270, 205], [345, 205]] },
+      { "id": "c3", "from": "fc_in", "from_port": "2", "to": "cyl1", "to_port": "A", "kind": "fluid", "points": [[415, 205], [440, 205], [440, 155], [470, 155]] },
+      { "id": "c4", "from": "dcv1", "from_port": "2", "to": "fc_out", "to_port": "1", "kind": "fluid", "points": [[310, 260], [310, 225], [435, 225]] },
+      { "id": "c5", "from": "fc_out", "from_port": "2", "to": "cyl1", "to_port": "B", "kind": "fluid", "points": [[505, 225], [600, 225], [600, 155]] },
+      { "id": "c6", "from": "pbtn_ext", "from_port": "2", "to": "dcv1", "to_port": "14", "kind": "pilot", "points": [[180, 210], [215, 210], [215, 300], [230, 300]] },
+      { "id": "c7", "from": "pbtn_ret", "from_port": "2", "to": "dcv1", "to_port": "12", "kind": "pilot", "points": [[390, 370], [345, 370], [345, 300], [330, 300]] }
+    ]
+  },
+  {
+    "id": "preset_electro_recip",
+    "name": "24V Latching Reciprocator",
+    "domain": "electro-pneumatic",
+    "description": "IEC 60617 dominant-OFF K1 latching circuit driving continuous cylinder reciprocation via limit switches 1S1 (a0) and 1S2 (a1).",
+    "supply_pressure_bar": 6.0,
+    "nodes": [
+      { "id": "src1", "type": "air_supply", "label": "FRL 6 bar", "x": 80, "y": 310, "state": { "pressure_bar": 6.0 } },
+      { "id": "dcv1", "type": "dcv_5_2", "label": "1V1 (1M1/1M2)", "x": 270, "y": 290, "state": { "spool": 0, "pilot_14": 0, "pilot_12": 0, "electric": true } },
+      { "id": "cyl1", "type": "cyl_dac", "label": "1A1", "x": 490, "y": 140, "state": { "bore_mm": 40, "rod_mm": 16, "stroke_mm": 100, "load_n": 150, "pos_mm": 0, "vel_mms": 0, "p_a_bar": 0, "p_b_bar": 6.0 } },
+      { "id": "relay1", "type": "relay_coil", "label": "K1 Latch", "x": 140, "y": 120, "state": { "energized": false, "mode": "dominant_off" } },
+      { "id": "sol1", "type": "solenoid_coil", "label": "1M1 (A+)", "x": 250, "y": 120, "state": { "energized": false } },
+      { "id": "sol2", "type": "solenoid_coil", "label": "1M2 (A−)", "x": 360, "y": 120, "state": { "energized": false } }
+    ],
+    "connections": [
+      { "id": "c1", "from": "src1", "from_port": "1", "to": "dcv1", "to_port": "1", "kind": "fluid", "points": [[120, 310], [270, 310]] },
+      { "id": "c2", "from": "dcv1", "from_port": "4", "to": "cyl1", "to_port": "A", "kind": "fluid", "points": [[260, 250], [260, 175], [420, 175]] },
+      { "id": "c3", "from": "dcv1", "from_port": "2", "to": "cyl1", "to_port": "B", "kind": "fluid", "points": [[300, 250], [300, 200], [560, 200], [560, 175]] },
+      { "id": "c4", "from": "sol1", "from_port": "0V", "to": "dcv1", "to_port": "14", "kind": "electric", "points": [[250, 145], [220, 145], [220, 290], [220, 290]] },
+      { "id": "c5", "from": "sol2", "from_port": "0V", "to": "dcv1", "to_port": "12", "kind": "electric", "points": [[360, 145], [340, 145], [340, 290], [320, 290]] }
+    ],
+    "control_mode": "electro_recip"
+  },
+  {
+    "id": "preset_hyd_clamping",
+    "name": "Hydraulic Power Pack (120 bar)",
+    "domain": "hydraulic",
+    "description": "High-pressure incompressible hydraulic cylinder circuit with 4/2 DCV, relief valve protection, and accumulator energy buffer.",
+    "supply_pressure_bar": 120.0,
+    "nodes": [
+      { "id": "src1", "type": "hyd_pump_unit", "label": "HPU 120 bar", "x": 90, "y": 330, "state": { "pressure_bar": 120.0 } },
+      { "id": "relief1", "type": "relief_valve", "label": "0Z1 (140 bar)", "x": 190, "y": 360, "state": { "crack_bar": 140.0 } },
+      { "id": "acc1", "type": "accumulator", "label": "0A1 (N2)", "x": 190, "y": 230, "state": { "precharge_bar": 75.0, "volume_l": 4.0 } },
+      { "id": "dcv1", "type": "dcv_4_2", "label": "1V1", "x": 320, "y": 290, "state": { "spool": 0, "pilot_14": 0, "pilot_12": 0 } },
+      { "id": "cyl1", "type": "cyl_dac", "label": "1A1 (Clamp)", "x": 540, "y": 140, "state": { "bore_mm": 63, "rod_mm": 32, "stroke_mm": 120, "load_n": 18000, "pos_mm": 0, "vel_mms": 0, "p_a_bar": 0, "p_b_bar": 120.0 } }
+    ],
+    "connections": [
+      { "id": "c1", "from": "src1", "from_port": "P", "to": "dcv1", "to_port": "P", "kind": "fluid", "points": [[135, 330], [320, 330]] },
+      { "id": "c2", "from": "src1", "from_port": "P", "to": "acc1", "to_port": "P", "kind": "fluid", "points": [[135, 330], [190, 330], [190, 265]] },
+      { "id": "c3", "from": "dcv1", "from_port": "A", "to": "cyl1", "to_port": "A", "kind": "fluid", "points": [[310, 250], [310, 175], [470, 175]] },
+      { "id": "c4", "from": "dcv1", "from_port": "B", "to": "cyl1", "to_port": "B", "kind": "fluid", "points": [[345, 250], [345, 200], [600, 200], [600, 175]] }
+    ]
+  },
+  {
+    "id": "preset_cascade_abba",
+    "name": "A+ B+ B− A− Cascade Sequence",
+    "domain": "electro-pneumatic",
+    "description": "Classic two-group cascade sequence from Unit 3 eliminating trapped pilot signal overlap between B+ and B− using group memory K1/K2.",
+    "supply_pressure_bar": 6.0,
+    "nodes": [
+      { "id": "src1", "type": "air_supply", "label": "FRL 6 bar", "x": 70, "y": 340, "state": { "pressure_bar": 6.0 } },
+      { "id": "dcv_a", "type": "dcv_5_2", "label": "1V1 (A)", "x": 230, "y": 280, "state": { "spool": 0, "pilot_14": 0, "pilot_12": 0 } },
+      { "id": "dcv_b", "type": "dcv_5_2", "label": "2V1 (B)", "x": 490, "y": 280, "state": { "spool": 0, "pilot_14": 0, "pilot_12": 0 } },
+      { "id": "cyl_a", "type": "cyl_dac", "label": "1A (Clamp)", "x": 230, "y": 130, "state": { "bore_mm": 40, "rod_mm": 16, "stroke_mm": 100, "load_n": 140, "pos_mm": 0, "vel_mms": 0, "p_a_bar": 0, "p_b_bar": 6.0 } },
+      { "id": "cyl_b", "type": "cyl_dac", "label": "2A (Stamp)", "x": 490, "y": 130, "state": { "bore_mm": 40, "rod_mm": 16, "stroke_mm": 100, "load_n": 180, "pos_mm": 0, "vel_mms": 0, "p_a_bar": 0, "p_b_bar": 6.0 } }
+    ],
+    "connections": [
+      { "id": "c1", "from": "src1", "from_port": "1", "to": "dcv_a", "to_port": "1", "kind": "fluid", "points": [[110, 340], [230, 340]] },
+      { "id": "c2", "from": "src1", "from_port": "1", "to": "dcv_b", "to_port": "1", "kind": "fluid", "points": [[110, 340], [490, 340]] },
+      { "id": "c3", "from": "dcv_a", "from_port": "4", "to": "cyl_a", "to_port": "A", "kind": "fluid", "points": [[215, 240], [215, 165], [165, 165]] },
+      { "id": "c4", "from": "dcv_a", "from_port": "2", "to": "cyl_a", "to_port": "B", "kind": "fluid", "points": [[250, 240], [250, 190], [300, 190], [300, 165]] },
+      { "id": "c5", "from": "dcv_b", "from_port": "4", "to": "cyl_b", "to_port": "A", "kind": "fluid", "points": [[475, 240], [475, 165], [425, 165]] },
+      { "id": "c6", "from": "dcv_b", "from_port": "2", "to": "cyl_b", "to_port": "B", "kind": "fluid", "points": [[510, 240], [510, 190], [560, 190], [560, 165]] }
+    ],
+    "control_mode": "cascade_abba"
+  }
+]

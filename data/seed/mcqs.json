@@ -1,0 +1,242 @@
+[
+  {
+    "id": "mcq-101", "level": 1, "module_id": "l1-m1",
+    "question": "A hydraulic press cylinder has a bore diameter of 100 mm and operates at 10 MPa. Neglecting seal friction, what theoretical extension force does it generate?",
+    "options": ["7.85 kN", "78.54 kN", "314.16 kN", "15.71 kN"],
+    "correct_index": 1,
+    "explanation": "By Pascal's Law, F = P × A. Area A = π × (0.10 m)² / 4 = 7.854 × 10⁻³ m². Multiplying by P = 10 × 10⁶ Pa gives F = 78,540 N ≈ 78.54 kN.",
+    "standards": ["ISO 1219-1", "IS 7513"]
+  },
+  {
+    "id": "mcq-102", "level": 1, "module_id": "l1-m2",
+    "question": "According to the Continuity Equation for an incompressible hydraulic fluid, if pipe internal diameter is halved, the average fluid velocity:",
+    "options": ["Halves", "Doubles", "Quadruples (4×)", "Remains constant"],
+    "correct_index": 2,
+    "explanation": "Q = A₁v₁ = A₂v₂. Area scales with d². Halving d reduces area by 1/4, so velocity increases by 4× to preserve volumetric flow rate.",
+    "standards": ["ISO 4413"]
+  },
+  {
+    "id": "mcq-103", "level": 1, "module_id": "l1-m3",
+    "question": "In ISO 3448 / BIS IS 9466 viscosity classification, what does 'ISO VG 46' specifically indicate?",
+    "options": ["Dynamic viscosity of 46 cP at 100 °C", "Kinematic viscosity of 46 cSt (mm²/s) ±10% at 40 °C", "Flash point of 46 °C", "Bulk modulus of 4.6 GPa"],
+    "correct_index": 1,
+    "explanation": "ISO VG (Viscosity Grade) specifies the midpoint kinematic viscosity in mm²/s (centistokes) measured at 40 °C within a ±10% tolerance band.",
+    "standards": ["ISO 3448", "IS 9466"]
+  },
+  {
+    "id": "mcq-104", "level": 1, "module_id": "l1-m3",
+    "question": "Which dimensionless number predicts the transition from laminar to turbulent flow inside a circular hydraulic line?",
+    "options": ["Mach number", "Prandtl number", "Reynolds number", "Froude number"],
+    "correct_index": 2,
+    "explanation": "Reynolds number Re = ρvD/μ = vD/ν. In smooth circular pipes, Re < 2000 indicates laminar flow, 2000–4000 transition, and Re > 4000 turbulent flow.",
+    "standards": ["ISO 4413"]
+  },
+  {
+    "id": "mcq-105", "level": 1, "module_id": "l1-m4",
+    "question": "What is the primary cause of hydraulic pump cavitation?",
+    "options": ["Excessive relief valve cracking pressure", "Inlet pressure dropping below the fluid's vapor pressure", "Using too high an ISO VG viscosity grade in summer", "Over-sized return-line heat exchanger"],
+    "correct_index": 1,
+    "explanation": "When pump suction pressure falls below the vapor pressure of the oil, dissolved vapor bubbles form and implode violently on the discharge side, pitting metal surfaces.",
+    "standards": ["ISO 4413"]
+  },
+  {
+    "id": "mcq-106", "level": 1, "module_id": "l1-m4",
+    "question": "Under ISO 4414 / BIS pneumatic safety guidelines, why must a lockable shut-off & soft-start/exhaust valve be fitted upstream of a machine?",
+    "options": ["To increase compressor discharge temperature", "To safely isolate and vent trapped stored air energy before maintenance (LOTO)", "To eliminate the need for an air filter", "To double the cylinder bore force"],
+    "correct_index": 1,
+    "explanation": "ISO 4414 mandates a lockable energy-isolation valve with downstream exhaust so operators can depressurize residual compressed air safely before servicing.",
+    "standards": ["ISO 4414"]
+  },
+  {
+    "id": "mcq-201", "level": 2, "module_id": "l2-m1",
+    "question": "In ISO 5599 / BIS IS 12994 pneumatic port numbering, which ports represent Exhaust on a 5/2-way directional control valve?",
+    "options": ["1 and 2", "2 and 4", "3 and 5", "12 and 14"],
+    "correct_index": 2,
+    "explanation": "ISO 5599 assigns: 1 = pressure supply, 2 & 4 = working ports, 3 & 5 = exhaust ports, 12 = pilot shifting 1→2, 14 = pilot shifting 1→4.",
+    "standards": ["ISO 5599", "IS 12994"]
+  },
+  {
+    "id": "mcq-202", "level": 2, "module_id": "l2-m1",
+    "question": "Which 4/3-way hydraulic DCV center position sends pump flow directly back to tank while blocking actuator ports A and B?",
+    "options": ["Closed center", "Open center", "Tandem center", "Float center"],
+    "correct_index": 2,
+    "explanation": "Tandem center connects P→T to unload a fixed-displacement pump at minimal power loss while blocking A and B to hold the cylinder position.",
+    "standards": ["ISO 1219-1", "IS 7513"]
+  },
+  {
+    "id": "mcq-203", "level": 2, "module_id": "l2-m2",
+    "question": "Which hydraulic pump type is best suited for ultra-high pressure (up to 400 bar) with variable displacement and highest overall efficiency?",
+    "options": ["External gear pump", "Lobe pump", "Axial piston pump (swash-plate / bent-axis)", "Centrifugal impeller pump"],
+    "correct_index": 2,
+    "explanation": "Axial piston pumps maintain tight clearances at 250–450 bar, support variable swash-plate displacement for load-sensing systems, and exceed 90% overall efficiency.",
+    "standards": ["ISO 1219-1"]
+  },
+  {
+    "id": "mcq-204", "level": 2, "module_id": "l2-m3",
+    "question": "A pneumatic two-hand safety press control requires simultaneous activation of two pushbuttons. Which logic valve implements this function?",
+    "options": ["Shuttle valve (OR)", "Dual-pressure valve (AND)", "Quick exhaust valve", "Pilot-operated check valve"],
+    "correct_index": 1,
+    "explanation": "A dual-pressure valve (AND gate) yields an output signal only when both opposing inlet ports receive pressurized air simultaneously.",
+    "standards": ["ISO 1219-1", "IS 7513", "ISO 4414"]
+  },
+  {
+    "id": "mcq-205", "level": 2, "module_id": "l2-m3",
+    "question": "Why is a Quick Exhaust Valve (QEV) mounted directly on a single-acting cylinder port instead of back at the valve manifold?",
+    "options": ["To reduce air supply pressure", "To vent exhaust air locally via a large port, bypassing hose friction and valve restriction", "To prevent cylinder extension", "To lubricate the piston rod"],
+    "correct_index": 1,
+    "explanation": "Mounting the QEV right at the cylinder dumps air directly through port 3, eliminating pressure drop along the return hose and significantly accelerating return stroke speed.",
+    "standards": ["ISO 1219-1"]
+  },
+  {
+    "id": "mcq-206", "level": 2, "module_id": "l2-m4",
+    "question": "Which gas MUST be used to pre-charge a bladder-type hydraulic accumulator?",
+    "options": ["Compressed oxygen", "Dry shop air", "Dry nitrogen (N₂)", "Hydrogen"],
+    "correct_index": 2,
+    "explanation": "Dry inert nitrogen (N₂) is mandatory. Oxygen or compressed air mixed with hot hydraulic oil vapor risks violent diesel-effect explosion.",
+    "standards": ["ISO 4413", "ISO 1219-1"]
+  },
+  {
+    "id": "mcq-301", "level": 3, "module_id": "l3-m1",
+    "question": "For a pneumatic double-acting cylinder moving a varying or overrunning load, why is meter-out preferred over meter-in speed control?",
+    "options": ["It requires no check valve", "It creates a stabilizing exhaust back-pressure cushion that prevents stick-slip lunging", "It doubles maximum supply pressure", "It eliminates compressed air consumption"],
+    "correct_index": 1,
+    "explanation": "Meter-out throttles exhaust air leaving the cylinder, keeping the piston trapped between opposing pressures and preventing erratic lunging when load friction drops.",
+    "standards": ["ISO 1219-2", "IS 7513"]
+  },
+  {
+    "id": "mcq-302", "level": 3, "module_id": "l3-m1",
+    "question": "In a bleed-off hydraulic speed control circuit, opening the flow control valve further will cause the actuator speed to:",
+    "options": ["Increase", "Decrease", "Reverse direction", "Stay unchanged"],
+    "correct_index": 1,
+    "explanation": "A bleed-off valve diverts a portion of pump flow directly to tank before the cylinder; opening it diverts more flow away, reducing flow to the actuator and slowing it down.",
+    "standards": ["ISO 1219-1"]
+  },
+  {
+    "id": "mcq-303", "level": 3, "module_id": "l3-m2",
+    "question": "When is an indirect actuation circuit required instead of direct actuation?",
+    "options": ["Only for single-acting cylinders", "When controlling large-bore cylinders needing high flow, or when remote/multi-station logic is required", "When pressure is below 1 bar", "Whenever a manual lever is unavailable"],
+    "correct_index": 1,
+    "explanation": "Direct actuation forces the operator button valve to carry full cylinder flow. Indirect control uses a small pilot valve to shift a high-capacity main DCV.",
+    "standards": ["ISO 5599", "IS 12994"]
+  },
+  {
+    "id": "mcq-304", "level": 3, "module_id": "l3-m3",
+    "question": "In a hydraulic regenerative (differential) cylinder circuit, the piston extends faster than normal because:",
+    "options": ["The relief valve opens early", "Oil exhausted from the rod-end is routed back to join pump flow into the cap-end", "Both sides are vented to tank", "A second pump activates automatically"],
+    "correct_index": 1,
+    "explanation": "Connecting cap and rod ports to supply yields net extending force F = P × A_rod (smaller force) while boosting speed to v = Q_pump / A_rod (much higher speed).",
+    "standards": ["ISO 1219-2"]
+  },
+  {
+    "id": "mcq-305", "level": 3, "module_id": "l3-m3",
+    "question": "How does a hydraulic sequence valve differ from a pressure relief valve?",
+    "options": ["Sequence valves have no spring", "Sequence valves divert pressurized flow to a secondary working circuit and use an external drain port", "Sequence valves operate only on compressed air", "Sequence valves open only when flow drops to zero"],
+    "correct_index": 1,
+    "explanation": "Relief valves dump oil to tank (internal drain). Sequence valves pass pressurized oil to a second actuator after primary clamping pressure is reached, requiring an external drain (L/Y).",
+    "standards": ["ISO 1219-1", "IS 7513"]
+  },
+  {
+    "id": "mcq-306", "level": 3, "module_id": "l3-m4",
+    "question": "Why are two identical cylinders wired in series hydraulically hard to synchronize perfectly without compensation?",
+    "options": ["Because oil is highly compressible", "Because Cylinder 1 rod-end volume is smaller than cap-end volume, causing stroke mismatch unless bore/rod ratios are matched", "Because check valves block flow", "Because pressure increases downstream"],
+    "correct_index": 1,
+    "explanation": "In series synchronization, the annular discharge of Cylinder 1 feeds the full bore of Cylinder 2. Equal displacement requires a double-rod cylinder or matched area ratios.",
+    "standards": ["ISO 1219-2"]
+  },
+  {
+    "id": "mcq-401", "level": 4, "module_id": "l4-m1",
+    "question": "In a 24V DC relay seal-in latching circuit, where must the STOP normally-closed (NC) pushbutton be placed to guarantee dominant-OFF safety behavior?",
+    "options": ["In parallel with the START button", "In series with the coil outside (upstream of) the START + K1 seal-in parallel branch", "In parallel with the relay coil", "On the pneumatic exhaust port"],
+    "correct_index": 1,
+    "explanation": "Placing the NC STOP contact in series before the START/K1 parallel branch ensures pressing STOP immediately de-energizes K1 even if START is jammed or pressed simultaneously.",
+    "standards": ["IEC 60617", "IS 12032"]
+  },
+  {
+    "id": "mcq-402", "level": 4, "module_id": "l4-m2",
+    "question": "Under IEC 60617 / IS 12032 contact terminal numbering, which digits denote a Normally Open (NO) auxiliary relay contact?",
+    "options": ["11 – 12", "13 – 14", "A1 – A2", "1 – 3"],
+    "correct_index": 1,
+    "explanation": "IEC terminal marking uses x3–x4 (e.g., 13–14, 23–24) for NO contacts, x1–x2 (e.g., 11–12) for NC contacts, and A1–A2 for relay/contactor coils.",
+    "standards": ["IEC 60617", "IS 12032"]
+  },
+  {
+    "id": "mcq-403", "level": 4, "module_id": "l4-m3",
+    "question": "What happens to a double-solenoid bistable 5/2 valve if both solenoid coils 1M1 and 1M2 lose 24V DC power simultaneously?",
+    "options": ["It springs back immediately to rest position", "It holds its last switched spool position (memory function)", "It vents both cylinder ports to atmosphere", "It locks the air compressor"],
+    "correct_index": 1,
+    "explanation": "Bistable valves have no return spring. They retain their previous position after a brief pulse or power loss — an important safety consideration during E-stop design.",
+    "standards": ["ISO 1219-2", "ISO 4414"]
+  },
+  {
+    "id": "mcq-404", "level": 4, "module_id": "l4-m3",
+    "question": "Why are flyback (freewheeling) diodes wired in reverse bias across 24V DC valve solenoid coils?",
+    "options": ["To double solenoid pulling force", "To clamp the inductive back-EMF voltage spike when the coil switches off, protecting relay contacts and PLC outputs", "To convert DC to AC", "To allow parallel air exhaust"],
+    "correct_index": 1,
+    "explanation": "De-energizing an inductive solenoid causes V = -L(di/dt) spikes that can arc contacts or damage transistor PLC outputs. A flyback diode provides a safe decay path.",
+    "standards": ["IEC 60617", "IS 12032"]
+  },
+  {
+    "id": "mcq-405", "level": 4, "module_id": "l4-m4",
+    "question": "When comparing a single-solenoid spring-return 5/2 valve against a double-solenoid valve for the sequence A+B+A-B-, what electrical element replaces the valve's mechanical memory?",
+    "options": ["A check valve", "An internal electrical latching relay (seal-in memory coil)", "A pressure relief valve", "A pneumatic muffler"],
+    "correct_index": 1,
+    "explanation": "Because a spring-return solenoid drops back as soon as coil power disappears, the control circuit must keep the coil energized via an electrical latching relay until retract.",
+    "standards": ["IEC 60617", "ISO 1219-2"]
+  },
+  {
+    "id": "mcq-406", "level": 4, "module_id": "l4-m4",
+    "question": "Which standard sensor is most compactly mounted directly inside the T-slot of a pneumatic aluminum cylinder barrel to detect piston magnet position?",
+    "options": ["Bourdon pressure gauge", "Magnetic reed / Hall-effect proximity switch", "Orifice plate", "Dead-weight tester"],
+    "correct_index": 1,
+    "explanation": "Magnetic reed and solid-state Hall-effect switches clamp onto cylinder tie-rods or T-slots and sense the permanent magnet ring embedded in the piston without mechanical contact wear.",
+    "standards": ["IEC 60617"]
+  },
+  {
+    "id": "mcq-501", "level": 5, "module_id": "l5-m1",
+    "question": "In pure cascade circuit design, how many pressure-group splitting groups are required for the sequence A+ B+ B− A−?",
+    "options": ["1 group", "2 groups: (A+ B+ | B− A−)", "3 groups", "4 groups"],
+    "correct_index": 1,
+    "explanation": "Splitting right where a letter repeats yields Group 1: (A+ B+) and Group 2: (B− A−). Because B+ and B− are isolated into separate supply manifolds, opposing pilots 12 and 14 never conflict.",
+    "standards": ["ISO 1219-2", "ISO 5599"]
+  },
+  {
+    "id": "mcq-502", "level": 5, "module_id": "l5-m1",
+    "question": "What causes 'signal overlap' (opposing trapped pilot signals) on a bistable 5/2 valve?",
+    "options": ["Air pressure exceeding 6 bar", "Both pilot ports 14 and 12 remaining pressurized simultaneously, preventing the spool from switching", "Cylinder bore being larger than 50 mm", "Using too many mufflers"],
+    "correct_index": 1,
+    "explanation": "In sequences like A+B+B−A−, limit switch a1 stays held mechanically while B completes its stroke, keeping pilot 14 pressurized when B− tries to trigger A− on pilot 12.",
+    "standards": ["ISO 5599", "IS 12994"]
+  },
+  {
+    "id": "mcq-503", "level": 5, "module_id": "l5-m2",
+    "question": "For a 3-group cascade sequence (e.g., A+ B+ B− C+ C− A−), how many 5/2 (or 4/2) cascade reversing memory valves are needed?",
+    "options": ["1 reversing valve", "2 reversing valves (N − 1 rule)", "3 reversing valves", "4 reversing valves"],
+    "correct_index": 1,
+    "explanation": "The pneumatic cascade rule states that N independent pressure supply groups require (N − 1) cascaded 5/2 or 4/2 bistable reversing valves.",
+    "standards": ["ISO 1219-2"]
+  },
+  {
+    "id": "mcq-504", "level": 5, "module_id": "l5-m3",
+    "question": "Which gas compression law is typically used to estimate hydraulic accumulator volume for rapid emergency discharge (faster than ~1 minute)?",
+    "options": ["Isothermal (n = 1.0)", "Adiabatic / polytropic (n ≈ 1.4 for N₂)", "Ohm's Law", "Hooke's Law"],
+    "correct_index": 1,
+    "explanation": "Fast discharges leave insufficient time for heat exchange with the oil, so nitrogen expands near-adiabatically (P·V^1.4 = const). Slow thermal expansion uses isothermal (n = 1.0).",
+    "standards": ["ISO 4413"]
+  },
+  {
+    "id": "mcq-505", "level": 5, "module_id": "l5-m4",
+    "question": "What is the canonical execution order of a deterministic IEC 61131-3 PLC scan cycle?",
+    "options": ["Write Outputs → Execute Program → Read Inputs", "Read Inputs (Input Image) → Execute Control Logic → Write Outputs (Output Image) → Housekeeping", "Execute Program continuously while reading pins randomly", "Compile Ladder → Format Flash → Pulse Solenoid"],
+    "correct_index": 1,
+    "explanation": "A PLC snapshots all physical inputs into an input image table, runs the entire ladder/ST program deterministically, updates the output image table, and performs diagnostics before repeating.",
+    "standards": ["IEC 61131-3"]
+  },
+  {
+    "id": "mcq-506", "level": 5, "module_id": "l5-m4",
+    "question": "Why does FluidLab Studio decouple fluid-core from control-core via a VirtualIOBus trait?",
+    "options": ["To make the binary larger", "So the exact same fluid simulation runs seamlessly behind relay logic today and a full IEC 61131-3 PLC (TON/TOF/CTU/ST) later without changing physics code", "To eliminate pressure calculations", "To disable offline execution"],
+    "correct_index": 1,
+    "explanation": "Separating physics from control over typed DigitalInput/DigitalOutput/AnalogInput/AnalogOutput channels mirrors real industrial PLC wiring and keeps solver code cleanly pluggable.",
+    "standards": ["IEC 61131-3"]
+  }
+]

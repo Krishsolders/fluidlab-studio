@@ -1,0 +1,883 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2027-01-01T16:33:25.338502+00:00",
+  "source_directory": "/run/media/krishna/Remain_ssd/Fluid project",
+  "read_only_verified": true,
+  "course_backbone": "Fluid Power System and Automation (21MHC203J)",
+  "total_pdfs": 5,
+  "total_pages": 133,
+  "documents": [
+    {
+      "file": "UNIT-1 ppt.pdf",
+      "pages": 36,
+      "page_size": "720 x 574 pts",
+      "bytes": 6545293,
+      "extracted_pages": 35,
+      "lectures": [
+        "Lecture 1 Introduction to Fluid",
+        "Lecture 2 Physics of Fluid Power",
+        "Lecture 3 Air Compressor and its Types atmospheric p",
+        "Lecture 4 Air Treatment and FRL",
+        "Lecture 5 Basics of Cylinders and DCV mechanical pow",
+        "Lecture 6 Cushioning of Cylinders and",
+        "Lecture 7 Hydraulic Pumps",
+        "Lecture 8 Pump Performance"
+      ],
+      "sequences": [],
+      "formulas": [
+        "PRESSURE = FORCE / AREA",
+        "1 N/m2 = 1 pascal",
+        "1 bar = 100000 pa",
+        "Volumetric efficiency",
+        "Mechanical Efficiency",
+        "Overall Efficiency"
+      ],
+      "components_detected": [
+        "compressor",
+        "screw compressor",
+        "vane compressor",
+        "piston compressor",
+        "frl",
+        "filter",
+        "regulator",
+        "lubricator",
+        "air reservoir",
+        "air dryer",
+        "hydraulic pump",
+        "gear pump",
+        "gerotor",
+        "lobe pump",
+        "screw pump",
+        "vane pump",
+        "axial piston pump",
+        "radial piston pump",
+        "single acting cylinder",
+        "double acting cylinder",
+        "telescopic",
+        "impact cylinder",
+        "cushioning",
+        "rotary actuator",
+        "rack and pinion",
+        "3/2",
+        "dcv",
+        "check valve",
+        "flow control",
+        "ton",
+        "pascal",
+        "volumetric efficiency",
+        "mechanical efficiency",
+        "overall efficiency"
+      ],
+      "key_points": [
+        "What is Fluid Power ?",
+        "Generation, control and transmission of power using pressurized",
+        "Gas \u2013 Pneumatics",
+        "Two types of fluid systems",
+        "Fluid Transport Systems \u2013 delivery of fluid from one location to another.",
+        "Fluid Power Systems \u2013 to perform work by using pressurized fluid.",
+        "Science of fluid flow laws.",
+        "Uses fluid pressure to transmit power.",
+        "Mechanics of still fluids. \u2013 Open \u2013 loop control system",
+        "Ex. Transfer of force in hydraulics.",
+        "Fluid logic control \u2013 Moving part logic & Fluidics",
+        "Uses fluid motion to transmit power.",
+        "Mechanics of moving fluids. \u2013 Electronic control \u2013 Programmable logic control or",
+        "Ex. Conversion of flow of energy in turbines in hydroelectric power plants. microprocessor",
+        "Easy to operate",
+        "Accurate and multi-functional control",
+        "Multiplication and variation of forces",
+        "Low-speed torque",
+        "Fire hazard \u2022 Automotive",
+        "Prone to contamination \u2022 Agriculture",
+        "Efficiency \u2022 Robotics",
+        "Difficulty in precise control \u2022 Aerospace",
+        "Inherently nonlinear",
+        "Fluid compressibility",
+        "Environmental Issues",
+        "Problem of leakage Manufacturing and Assembly",
+        "Developing biodegradable fluids",
+        "Electric motor or other power source to drive the pump.",
+        "Valves to control oil direction, pressure and flow rate.",
+        "Actuator to convert the pressure of oil into mechanical force",
+        "Piping to carry oil from one location to another.",
+        "Air filter and Compressor to filter and compress air from",
+        "Air tank or reservoir to store a given volume of compressed air.",
+        "Electric motor or prime mover to drive the compressor.",
+        "Valves to control air direction, pressure and flow rate."
+      ],
+      "page_previews": [
+        {
+          "page": 1,
+          "excerpt": "What is Fluid Power ? | \u2022 Generation, control and transmission of power using pressurized | fluids. | Lecture_1_Introduction to Fluid \u2022 Fluid - Gas or Liquid | \u27a2 Gas \u2013 Pneumatics | Power Systems \u27a2 Liquid \u2013 Hydraulics"
+        },
+        {
+          "page": 2,
+          "excerpt": "Advantages of Fluid power Types of Energy Transfer | \u2022 Simple | \u2022 Easy to operate | \u2022 Accurate and multi-functional control | \u2022 Multiplication and variation of forces | \u2022 Low-speed torque"
+        },
+        {
+          "page": 3,
+          "excerpt": "Limitations of Fluid Power Applications of Fluid Power Systems | \u2022 Fire hazard \u2022 Automotive | \u2022 Prone to contamination \u2022 Agriculture | \u2022 Efficiency \u2022 Robotics | \u2022 Difficulty in precise control \u2022 Aerospace | \u2013 Inherently nonlinear"
+        },
+        {
+          "page": 4,
+          "excerpt": "Basic Components of a Pneumatic Basic Components of a Pneumatic | System System | \u2022 Air filter and Compressor to filter and compress air from | atmosphere. | \u2022 Air tank or reservoir to store a given volume of compressed air. | \u2022 Electric mo"
+        },
+        {
+          "page": 5,
+          "excerpt": "PASCAL\u2019S LAW & Transmitting Movement | Lecture_2_Physics of Fluid Power | Creating Pressure | E H Pressure | T H PRESSURE = FORCE / AREA | PUMP ACTUATOR"
+        },
+        {
+          "page": 6,
+          "excerpt": "Pressure Lifting a Load | Force Multiplication | Unit of Pressure Pressure Calculation | \u2013 1 newton = 0.1 kg (approx.) | \u2013 1 N/m2 = 1 pascal (Pa) | \u2013 1 kilo pascal = 1000 pa"
+        },
+        {
+          "page": 7,
+          "excerpt": "Flow Machine Requirement | CYLINDER | PUMP AND | RESERVOIR | Relief Valve | H E Circuit Elements"
+        },
+        {
+          "page": 8,
+          "excerpt": "Schematic Representation"
+        },
+        {
+          "page": 9,
+          "excerpt": "Air Compressor | A compressor is a machine that compresses the air or | another type of gas from a low inlet pressure (usually | Lecture_3_Air Compressor and its Types atmospheric pressure) to a higher desired pressure level. | \u27a2 Increases "
+        },
+        {
+          "page": 10,
+          "excerpt": "Piston Compressors \u2013 Single stage Piston Compressors \u2013 Single stage | \u2022 Works like an internal \u2022 Single acting compressor \u2013 one | combustion engine \u2013 inlet and pulse of air per piston stroke. | outlet stroke and valve \u2022 Double acting compre"
+        },
+        {
+          "page": 11,
+          "excerpt": "Rotary Compressors \u2013 Screw Compressor Rotary Compressors \u2013 Vane Compressor | \u2022 Single stage \u2013 up to 3 bar. | \u2022 Delivers constant pulse free \u2022 Multi stage with intercooler \u2013 up | stream to 10 bar. | \u2022 Types \u2022 Types | \u2013 Dry rotary screw compr"
+        },
+        {
+          "page": 12,
+          "excerpt": "Dynamic Compressors or Blowers Dynamic Compressors or Blowers | \u2022 Large volume of air at low pressure. | \u2022 No lubrication needed \u2192 delivers clean air. | \u2022 Applications \u2013 ventilation, Pneumatic conveying \u2013 does not | require positive displac"
+        },
+        {
+          "page": 13,
+          "excerpt": "Impacts of poorly prepared Compressed Air | \u2022 Rapid wear of seals and moving parts in cylinders and valves. | \u2022 Oiled-up valves. | Lecture_4_Air Treatment and FRL \u2022 Contaminated silencers. | \u2022 Corrosion in pipes, valves, cylinders and other"
+        },
+        {
+          "page": 14,
+          "excerpt": "Intake Air System Air Compressor | \u27a2 Location \u2013 Indoor/ outdoor, Quality of air A compressor is a machine that compresses the air or | \u27a2 Atmospheric pressure, density, temperature, humidity and another type of gas from a low inlet pressure "
+        },
+        {
+          "page": 15,
+          "excerpt": "Air Reservoir Air Reservoir | The size of compressed air reservoir depends on, | \u2022 Delivery volume of the compressor | \u2022 Air consumption for the applications | \u2022 Network size | \u2022 Type of compressor cycle regulation"
+        },
+        {
+          "page": 16,
+          "excerpt": "Adsorption Drying Low Temperature Drying | Membrane Drying | E H Air Distribution | T H \u27a2 Sizing of the pipes | \u27a2 Pipe material | \u27a2 Flow resistance"
+        },
+        {
+          "page": 17,
+          "excerpt": "Compressed Air Filter Compressed Air Regulator | \u2022 Condensed water \u2022 Constant pressure level should be maintained. | \u2022 Contamination \u2022 Fluctuation in pressure affects the efficiency | \u2022 Excess oil of the system. | \u27a2 Pore size of filter indi"
+        },
+        {
+          "page": 19,
+          "excerpt": "Linear Actuators - Cylinders | \u2022 An air cylinder is an operative device in which static input | energy of compressed air (pneumatic power) is converted into | Lecture_5_Basics of Cylinders and DCV mechanical power output. | \u2022 Single Acting "
+        },
+        {
+          "page": 20,
+          "excerpt": "Control Valves DCV \u2013 Positions and Ports | \u2022 Control the energy flow in a hydraulic or a pneumatic system | DCV \u2013 Manually Operated | E H DCV \u2013 Mechanically Operated"
+        },
+        {
+          "page": 21,
+          "excerpt": "DCV \u2013 Pneumatic, Electric and Combined Control of SAC | \u2022 A 3/2 valve is suitable for controlling the direction of a single | acting cylinder. | \u2022 Single acting cylinders require only half the volume required | for a double acting cylinder."
+        },
+        {
+          "page": 22,
+          "excerpt": "Control of DAC | \u2022 Direct control \u2022 Indirect control"
+        },
+        {
+          "page": 23,
+          "excerpt": "Specifications of Cylinder | \u2022 Stroke length | Lecture_6_Cushioning of Cylinders and \u2022 Piston diameter | Types of Cylinders \u2022 Piston Rod diameter | \u2022 Air or oil consumption | \u2022 Piston velocity"
+        },
+        {
+          "page": 24,
+          "excerpt": "Cushioning in Cylinders Types of Cylinders | Special Cylinders | E H Special Cylinders | Tandem double \u2013 acting cylinder | T H Cylinders with through piston rod"
+        },
+        {
+          "page": 25,
+          "excerpt": "Special Cylinders Special Cylinders | Impact Cylinder Rod less cylinders | \u2013 Band or Cable cylinder | \u2013 Cylinder with magnetically coupled slide | \u2013 Sealing band cylinder with slotted cylinder barrel | Special Cylinders"
+        },
+        {
+          "page": 26,
+          "excerpt": "Special Cylinders | Rack and Pinion Type Rotary Actuator"
+        },
+        {
+          "page": 27,
+          "excerpt": "Hydraulic Pumps \u2013 Pumping Theory | \u2022 Used to convert mechanical energy into hydraulic energy. | \u2022 Generates the force necessary to move the load. | Principle | Lecture_7_Hydraulic Pumps \u2022 Partial vacuum is created at the inlet due to the me"
+        },
+        {
+          "page": 28,
+          "excerpt": "Positive Displacement vs. Non \u2013 positive | displacement pumps Classification of Hydraulic Pumps | Classification based on delivery | \u2013 Constant delivery pumps | \u2013 Variable delivery pumps | \u2013 Rotary pump"
+        },
+        {
+          "page": 29,
+          "excerpt": "Internal Gear Pump External Gear Pump | R S 10 | Advantages and Disadvantages of Gear Pumps H Gerotor Pump | Advantages | \u2022 Self \u2013 priming | \u2022 Give constant delivery for a given"
+        },
+        {
+          "page": 30,
+          "excerpt": "Lobe Pump Stages of Operation of Lobe Pump | \u2022 Same as external gear pump. | \u2022 Higher volumetric capacity per revolution. | \u2022 Because of smaller number of meshing | elements, the output may be slightly | pulsating."
+        },
+        {
+          "page": 31,
+          "excerpt": "Advantages and Disadvantages of Screw Pumps Vane Pumps | Advantages Disadvantages Types | \u2022 Unbalanced Vane Pump | \u2013 With Fixed delivery | \u2013 With pressure compensated variable delivery | \u2022 Balanced Vane Pump"
+        },
+        {
+          "page": 32,
+          "excerpt": "Balanced Vane Pump Vane Pumps | R S 22 | Advantages and Disadvantages of Vane pumps H Advantages and Disadvantages of Balanced Vane | Pumps | Advantages | T HDisadvantages Advantages Disadvantages"
+        },
+        {
+          "page": 33,
+          "excerpt": "Piston Pumps Swash \u2013 plate type piston pump | Types | \u2022 Axial piston pump | \u2013 Bent \u2013 axis type piston pump | \u2013 Swash \u2013 plate type piston pump | \u2022 Radial piston pump"
+        },
+        {
+          "page": 34,
+          "excerpt": "Radial piston pump Comparison of Hydraulic Pumps | RS 30"
+        },
+        {
+          "page": 35,
+          "excerpt": "Pump Performance | Lecture_8_Pump Performance | R S 2 | Volumetric Efficiency Mechanical Efficiency | 3 4"
+        },
+        {
+          "page": 36,
+          "excerpt": "Overall Efficiency Pump selection | Parameters affecting the selection of a particular type of pump, | \u2022 Maximum operating pressure | \u2022 Maximum delivery | \u2022 Type of control | \u2022 Pump drive speed"
+        }
+      ]
+    },
+    {
+      "file": "UNIT-2.pdf",
+      "pages": 30,
+      "page_size": "720 x 574 pts",
+      "bytes": 5335413,
+      "extracted_pages": 29,
+      "lectures": [
+        "Lecture 9 Speed Control Circuits",
+        "Lecture 10 Non-Return Valves",
+        "Lecture 11 Time Delay Valve",
+        "Lecture 12 Neutral Positions in DCV",
+        "Lecture 13 Introduction to Electro",
+        "Lecture 14 Flow Control Valves",
+        "Lecture 15 Pressure Control Valves"
+      ],
+      "sequences": [],
+      "formulas": [],
+      "components_detected": [
+        "single acting cylinder",
+        "3/2",
+        "4/3",
+        "dcv",
+        "check valve",
+        "pilot operated check",
+        "non-return",
+        "shuttle valve",
+        "dual pressure valve",
+        "quick exhaust",
+        "time delay valve",
+        "flow control",
+        "bleed off",
+        "pressure relief",
+        "pressure reducing",
+        "unloading valve",
+        "counter balance",
+        "sequence valve",
+        "relay",
+        "solenoid",
+        "limit switch",
+        "push button",
+        "retentive",
+        "ton",
+        "interlock",
+        "viscosity"
+      ],
+      "key_points": [
+        "Speed control by controlling the rate of flow out of the cylinder is",
+        "Control the speed of the extending stroke of the piston Speed control of",
+        "Control the speed of the retracting stroke of the piston Speed control of",
+        "Some of the flow is bled off through the flow control valve",
+        "Bleed off for both directions",
+        "Bleed off for inlet or outlet alone",
+        "Opening the flow control valve decreases the speed of the actuator.",
+        "Closing the flow control valve decreases the speed of the actuator.",
+        "Preferentially stops the flow in one direction and permits the",
+        "Stops the flow in one direction completely.",
+        "In the opposite direction, the flow is free with a minimal",
+        "Permits free flow in one direction.",
+        "Permits flow in the normally blocked opposite",
+        "Blocking of one direction is effected by,",
+        "Diaphragms",
+        "Signal Processing elements. \u2022 Used mainly for interlocking controls, safety",
+        "Elements fitted at a three way junction which have non-return operations.",
+        "Elements have logic characteristics which determine the passage of slide.",
+        "Dual Pressure Valve (AND Function).",
+        "Shuttle Valve (OR Function).",
+        "Used for logical OR operation.",
+        "If a cylinder or a control valve is to be",
+        "Controlling a cylinder with \u2022 Controlling a cylinder with",
+        "Used to increase the piston speed of cylinders.",
+        "Closable supply connection \u2013 1",
+        "Avoids lengthy return times of single acting cylinders by",
+        "Closable exhaust \u2013 3",
+        "Thereby maximum speed of retraction is achieved.",
+        "Outlet - 2",
+        "To reduce resistance, air is expelled to atmosphere close to the",
+        "Valves combined to produce new functions.",
+        "The time delay valve is a combination of,",
+        "A reservoir",
+        "A 3/2 pilot operated spring return DCV",
+        "Lower planning and commissioning effort."
+      ],
+      "page_previews": [
+        {
+          "page": 1,
+          "excerpt": "Lecture_9_DCV | R S 2 | E H DCV Switching | 3 4"
+        },
+        {
+          "page": 2,
+          "excerpt": "DCV Switching Lever Operated DCV | R S 6 | Roller Operated DCV Solenoid Operated DCV | 7 8"
+        },
+        {
+          "page": 3,
+          "excerpt": "Solenoid Operated DCV"
+        },
+        {
+          "page": 4,
+          "excerpt": "Speed Control Circuits | Meter \u2013 In and Meter \u2013 Out Circuits | Meter \u2013 In Circuit | Lecture_9_Speed Control Circuits \u2013 Speed control by controlling the rate of flow into the cylinder is | called meter \u2013 in control. | Meter \u2013 Out Circuit"
+        },
+        {
+          "page": 5,
+          "excerpt": "Meter \u2013 Out Circuits Bleed Off Circuit | \u2022 Some of the flow is bled off through the flow control valve | Speed control of | before it reaches the actuator. | Retraction Stroke \u2022 Additional line is required. | Speed control of \u2022 Less commonl"
+        },
+        {
+          "page": 6,
+          "excerpt": "Difference Between MIN, MOUT and Bleed Off | Circuits | Bleed off Circuit | \u2013 Opening the flow control valve decreases the speed of the actuator. | Meter \u2013 In, Meter \u2013 Out Circuit | \u2013 Closing the flow control valve decreases the speed of th"
+        },
+        {
+          "page": 7,
+          "excerpt": "Non \u2013 Return Valves | \u2022 Preferentially stops the flow in one direction and permits the | flow in the other direction. | Lecture_10_Non-Return Valves \u2022 The pressure on the downstream side acts against the | restrictive component, there by as"
+        },
+        {
+          "page": 8,
+          "excerpt": "Junction Elements Dual Pressure Valve | \u2022 Signal Processing elements. \u2022 Used mainly for interlocking controls, safety | controls, check functions and logic AND | \u2022 Elements fitted at a three way junction which have non-return operations. | "
+        },
+        {
+          "page": 9,
+          "excerpt": "Shuttle Valve Shuttle Valve | \u2022 Controlling a cylinder with \u2022 Controlling a cylinder with | two input elements. three input elements. | R S 10 | Quick Exhaust Valves H Quick Exhaust Valves | \u2022 Used to increase the piston speed of cylinders."
+        },
+        {
+          "page": 10,
+          "excerpt": "Quick Exhaust Valve | 1 3"
+        },
+        {
+          "page": 11,
+          "excerpt": "Time Delay Valve | \u2022 Valves combined to produce new functions. | \u2022 The time delay valve is a combination of, | Lecture_11_Time Delay Valve \u2013 One \u2013 way flow control valve | \u2013 A reservoir | \u2013 A 3/2 pilot operated spring return DCV"
+        },
+        {
+          "page": 12,
+          "excerpt": "Neutral position in a 4/3 DCV | Lecture_12_Neutral Positions in DCV | RS 2 | Spool Lap H Neutral position in a 4/3 DCV | 3 4"
+        },
+        {
+          "page": 13,
+          "excerpt": "Neutral position in a 4/3 DCV Neutral position in a 4/3 DCV | RS 6 | Neutral position in a 4/3 DCV Neutral position in a 4/3 DCV | 7 8"
+        },
+        {
+          "page": 14,
+          "excerpt": "Neutral position in a 4/3 DCV Neutral position in a 4/3 DCV | RS 10 | Neutral position in a 4/3 DCV"
+        },
+        {
+          "page": 15,
+          "excerpt": "Comparison of Pneumatics and Electro pneumatics | Lecture_13_Introduction to Electro | pneumatics | R S 2 | Operation of Electro pneumatic Controller Advantages of Electro pneumatic Control | T H \u2022 Higher reliability \u2013 fewer moving parts."
+        },
+        {
+          "page": 16,
+          "excerpt": "Components frequently used in Electro pneumatics | Solenoid | \u2013 Contacts | \u2022 Control the switching of valves, relays or contactors. Control Switches | \u2013 Mechanically detented. | Push Buttons"
+        },
+        {
+          "page": 17,
+          "excerpt": "Components frequently used in Electro pneumatics Components frequently used in Electro pneumatics | \u2013 Relays \u2013 Relays | Applications of Relays | \u2013 Signal Multiplication | \u2013 Delaying and Conversion of signals | \u2013 Association of information"
+        },
+        {
+          "page": 18,
+          "excerpt": "Pull \u2013 in Time Relay Pull \u2013 in Time Relay | Internal Construction | Circuit Diagram | . TE Behavior of the circuit | RS 14 | Drop \u2013 out Time Relay H Drop \u2013 out Time Relay"
+        },
+        {
+          "page": 19,
+          "excerpt": "Contactor Relay Contactor Relay | \u2022 Switch much higher current than relays. | \u2022 Contactors that only switch auxiliary contacts (control | contacts) are called contactor relays. | \u2022 Contactors with main and auxiliary contacts are called main"
+        },
+        {
+          "page": 20,
+          "excerpt": "Functions of a Flow Control Valve | Lecture_14_Flow Control Valves | R S 2 | Orifice as a Flow Control Device H Factors affecting the flow rate across a restrictor | \u2022 Orifice is a disk with a hole through which fluid flows. \u27a2 Cross section"
+        },
+        {
+          "page": 21,
+          "excerpt": "Pressure created by Flow Restriction Variation of flow rate with pressure drop | RS 6 | Power | E H Flow rate through orifice | 7 8"
+        },
+        {
+          "page": 22,
+          "excerpt": "Needle Valve or Throttle Valve Flow rate of a Needle valve | \u2022 Designed to give fine flow control in small diameter piping. \u2022 | \u2022 It has a sharp pointed conical disk and matching seat. | R S 10 | Throttle valve with By pass H Classification"
+        },
+        {
+          "page": 23,
+          "excerpt": "Non \u2013 Pressure Compensated Valve Non \u2013 Pressure Compensated Valve | RS 14 | Pressure Compensated Valve Pressure Compensated Valve | 15 16"
+        },
+        {
+          "page": 24,
+          "excerpt": "Pressure Control Valves | The following are the functions of pressure control valves, | Lecture_15_Pressure Control Valves | R S 2 | Pressure Control Valves Pressure Relief valve | \u2022 Pressure relief valve"
+        },
+        {
+          "page": 25,
+          "excerpt": "Simple Pressure Relief Valve (Direct acting) Simple Pressure Relief Valve | \u2022 Cracking Pressure - The pressure at which the | valve begins to open. | \u2022 The stiffness of the spring and the amount the | poppet must open to permit full pump fl"
+        },
+        {
+          "page": 26,
+          "excerpt": "Advantages of Compound Pressure Relief valve Pressure Reducing valve | R S 10 | Pressure Reducing valve Disadvantages of Pressure Reducing Valve | T H \u2022 Pressure drop across the pressure reducing valve represents | the lost energy that is c"
+        },
+        {
+          "page": 27,
+          "excerpt": "Pressure Reducing valve - circuit Unloading Valve | RS 14 | Unloading Valve H High \u2013 Low Circuit - Press | 15 16"
+        },
+        {
+          "page": 28,
+          "excerpt": "High \u2013 Low Circuit - Press Counter Balance Valve | RS 18 | Counter Balance Valve Counter Balance Valve | 19 20"
+        },
+        {
+          "page": 29,
+          "excerpt": "Pressure Sequence Valve Pressure Sequence Valve | \u2022 Used to force two actuators to \u2022 Instead of sending flow back to | operate in sequence. the tank, a sequence valve | \u2022 Similar to pressure relief valves. allows flow to a branch circuit, |"
+        }
+      ]
+    },
+    {
+      "file": "UNIT-3.pdf",
+      "pages": 13,
+      "page_size": "612 x 826 pts",
+      "bytes": 476020,
+      "extracted_pages": 13,
+      "lectures": [],
+      "sequences": [
+        "A+B+A-B-",
+        "A+B+B-A-",
+        "A+A-B+B-",
+        "A+B+C+C-B-A-",
+        "A+B+B-A-C+C-",
+        "A+B+B-C+A-C-",
+        "A+A-B+B-C+C-",
+        "A+B+B-C+C-A-"
+      ],
+      "formulas": [],
+      "components_detected": [
+        "dcv",
+        "relay",
+        "latching",
+        "solenoid"
+      ],
+      "key_points": [],
+      "page_previews": [
+        {
+          "page": 1,
+          "excerpt": "SRM INSTITUTE OF SCIENCE AND TECHNOLOGY | DEPARTMENT OF MECHATRONICS ENGINEERING | Unit \u2013 3 Simulation Circuits | INTRODUCTION TO ELECTRO PNEUMATICS | LATCHING | T H +24V 3 4"
+        },
+        {
+          "page": 2,
+          "excerpt": "MULTIPLE ACTUATOR SEQUENCE CIRCUITS | A+B+A-B- PNEUMATIC IMPLEMENTATION | A- A+ B- B+ | 4 2 4 2 | 5 3 5 3 | 1 1"
+        },
+        {
+          "page": 3,
+          "excerpt": "A+B+A-B- ELECTRO PNEUMATIC IMPLEMENTATION | A- A+ B- B+ | 4 2 4 2 | SOLA1 SOLA2 SOLB1 SOLB2 | 5 3 5 3 | 1 1"
+        },
+        {
+          "page": 4,
+          "excerpt": "A+B+B-A- PNEUMATIC IMPLEMENTATION | B- B+ | A- A+ | 4 2 | 4 2 | 5 3"
+        },
+        {
+          "page": 5,
+          "excerpt": "A+B+B-A- ELECTRO PNEUMATIC IMPLEMENTATION \u2013 SINGLE SOLENOID SR DCV | A+A-B+B- PNEUMATIC IMPLEMENTATION | B- B+ | A- A+ | P 4 2 | E 1"
+        },
+        {
+          "page": 6,
+          "excerpt": "A+A-B+B- ELECTRO PNEUMATIC IMPLEMENTATION | A+A-B+B- ELECTRO PNEUMATIC IMPLEMENTATION \u2013 SINGLE SOLENOID SR DCV"
+        },
+        {
+          "page": 7,
+          "excerpt": "A+B+C+C-B-A- PNEUMATIC IMPLEMENTATION | B- B+ C- C+ | A- A+ | 4 2 4 2 | 4 2 | 5 3 5 3"
+        },
+        {
+          "page": 8,
+          "excerpt": "A+B+B-A-C+C- PNEUMATIC IMPLEMENTATION | B- B+ C- C+ | A- A+ | 1 3 4 2 4 2 | 4 2 | 5 3 5 3"
+        },
+        {
+          "page": 9,
+          "excerpt": "A+A-B+B-C+C- PNEUMATIC IMPLEMENTATION | A- A+ B- B+ C- C+ | 4 2 4 2 4 2 | 5 3 5 3 5 3 | 1 1 1 | 2 2"
+        },
+        {
+          "page": 10,
+          "excerpt": "A+A-B+B-C+C- ELECTRO PNEUMATIC IMPLEMENTATION | A0 A1 B0 B1 C0 C1 | 4 2 | 4 2 4 2 | SOLA1 SOLA2 | SOLB1 SOLB2 SOLC1 SOLC2"
+        },
+        {
+          "page": 11,
+          "excerpt": "A+B+B-C+C-A- PNEUMATIC IMPLEMENTATION | A- A+ B- B+ C- C+ | 4 2 4 2 4 2 | 5 3 5 3 5 3 | 1 1 1 | 2 2"
+        },
+        {
+          "page": 12,
+          "excerpt": "A+B+B-C+C-A- ELECTRO PNEUMATIC IMPLEMENTATION | A0 A1 B0 B1 C0 C1 | 4 2 | 4 2 4 2 | SOLA1 SOLA2 | SOLB1 SOLB2 SOLC1 SOLC2"
+        },
+        {
+          "page": 13,
+          "excerpt": "ON \u2013 DELAY TIMER-BASED CONTROL | +24V 2 3 4 5 6 7 | 3 3 RET EXT | LATCH | LATCH LATCH 3 LATCH 3 | 4 4"
+        }
+      ]
+    },
+    {
+      "file": "UNIT-4.pdf",
+      "pages": 9,
+      "page_size": "720 x 574 pts",
+      "bytes": 1524933,
+      "extracted_pages": 9,
+      "lectures": [
+        "Lecture 16 Synchronization Circuits",
+        "Lecture 19 Accumulators dynamic force",
+        "Lecture 18 Servo Valves & Proportional"
+      ],
+      "sequences": [],
+      "formulas": [],
+      "components_detected": [
+        "dcv",
+        "accumulator",
+        "weight loaded",
+        "spring loaded",
+        "gas loaded",
+        "bladder",
+        "servo valve",
+        "proportional control",
+        "solenoid",
+        "ton",
+        "synchronization"
+      ],
+      "key_points": [
+        "A device that stores the potential energy of an incompressible",
+        "The stored potential energy in the accumulator is a quick",
+        "Weight loaded or gravity or dead weight accumulator.",
+        "Spring loaded accumulator.",
+        "Gas loaded accumulator.",
+        "Applies a constant pressure on the \u2022 Extremely large size.",
+        "Unsuitable for mobile application.",
+        "Delivers only a small volume of oil at relatively low pressure.",
+        "Pressure exerted on the oil is not constant.",
+        "Widely used in industries.",
+        "Force is applied to the oil using compressed air.",
+        "Very large. \u2022 Non separator type accumulator",
+        "Used to absorb pressure surges owing to valve closure. \u2022 Separator type accumulator",
+        "Smooth out delivery flow \u2013 depends on pressure \u2013 volume \u2013 Piston type",
+        "Isothermal,",
+        "Isentropic,",
+        "Bladder type",
+        "Polytropic,",
+        "Auxiliary power source",
+        "Leakage compensator",
+        "Emergency power source",
+        "Hydraulic shock absorber",
+        "Thermal expansion compensator",
+        "DCV that has infinitely variable positioning capability.",
+        "Coupled with feedback sensing devices.",
+        "Force amplifier used for positioning control.",
+        "Closed loop system \u2013 output is fed back to modify the input.",
+        "Applications \u2013 hydraulic power steering system of automobiles and other",
+        "Can control both direction and amount of fluid flow. transportation vehicles.",
+        "Allow for very accurate control of position, velocity and",
+        "Mechanical \u2013 hydraulic servo valves",
+        "Electrohydraulic servo valves",
+        "Differential pressure causes the spool to move.",
+        "Spool movement deflects a feedback wire that applies a torque",
+        "Torque displaces the flapper between the two nozzles."
+      ],
+      "page_previews": [
+        {
+          "page": 1,
+          "excerpt": "Parallel Synchronization | Lecture_16_Synchronization Circuits | RS 2 | Series Synchronization Series Synchronization | 3 4"
+        },
+        {
+          "page": 2,
+          "excerpt": "Series Synchronization"
+        },
+        {
+          "page": 3,
+          "excerpt": "Hydraulic Accumulator | \u2022 A device that stores the potential energy of an incompressible | fluid held under pressure by an external source against some | Lecture_19_Accumulators dynamic force. | \u2022 The stored potential energy in the accumula"
+        },
+        {
+          "page": 4,
+          "excerpt": "Weight loaded or Gravity or Dead weight | Spring loaded accumulator | accumulator - Features | Advantage Disadvantage \u2022 Stores energy in the form of compressed spring. | \u2022 Applies a constant pressure on the \u2022 Extremely large size. | fluid t"
+        },
+        {
+          "page": 5,
+          "excerpt": "Gas Loaded accumulator - Features | Types of Gas loaded accumulator | \u2022 Very large. \u2022 Non separator type accumulator | \u2022 Used to absorb pressure surges owing to valve closure. \u2022 Separator type accumulator | \u2022 Smooth out delivery flow \u2013 depe"
+        },
+        {
+          "page": 6,
+          "excerpt": "Accumulator as an Auxiliary power source Accumulator as a Leakage compensator | RS 14 | Accumulator as an Emergency power source Accumulator as a Hydraulic shock absorber | 15 16"
+        },
+        {
+          "page": 7,
+          "excerpt": "Accumulator as a Thermal expansion compensator"
+        },
+        {
+          "page": 8,
+          "excerpt": "Proportional Control Valves | Lecture_18_Servo Valves & Proportional | Control Valves | Servo Valve | E H Mechanical type Servo valve | \u2022 DCV that has infinitely variable positioning capability."
+        },
+        {
+          "page": 9,
+          "excerpt": "Electrohydraulic Servo valve Electrohydraulic Servo valve | \u2022 Differential pressure causes the spool to move. | \u2022 Spool movement deflects a feedback wire that applies a torque | to the armature/flapper. | \u2022 Torque displaces the flapper betw"
+        }
+      ]
+    },
+    {
+      "file": "UNIT-5.pdf",
+      "pages": 45,
+      "page_size": "720 x 574 pts",
+      "bytes": 3978513,
+      "extracted_pages": 44,
+      "lectures": [
+        "Lecture 19 Evolution of PLC"
+      ],
+      "sequences": [
+        "A+B+A-B-",
+        "A+B+B-A-",
+        "A+B+B-C+C-A-"
+      ],
+      "formulas": [],
+      "components_detected": [
+        "relay",
+        "latching",
+        "on-delay",
+        "off-delay",
+        "retentive",
+        "ton",
+        "tof",
+        "tonr",
+        "up counter",
+        "down counter",
+        "up/down counter",
+        "plc",
+        "ladder logic",
+        "rs latching",
+        "interlock"
+      ],
+      "key_points": [
+        "What is a PLC ?",
+        "Fluid Power Systems Where is it used ?",
+        "Industrial process control technology.",
+        "Why is it used ?",
+        "To replace relays which are used in switching tasks.",
+        "Mechanical switching and sound",
+        "Increased reliability \u2013 designed for",
+        "Limited cycle of operation \u2022 Extensive input and output",
+        "Lesser reaction/switching time (20 ms)",
+        "Faster response time",
+        "Efficiency decreases with time",
+        "More flexibility and less wiring \u2013",
+        "Hardwired connections easier and faster to make changes",
+        "Higher cost and rewiring \u2022 Lower cost",
+        "Complexity and confusion \u2022 Communication capability",
+        "Not versatile \u2022 Easier to troubleshoot",
+        "Definition by NEMA (National Electrical Manufacturers Association) PLC",
+        "Expandable Input and Output ports.",
+        "Limited I/O s.",
+        "Developed for dedicated",
+        "Developed for industrial automation equipment \u2013 cannot handle severe",
+        "can handle severe conditions like conditions.",
+        "Tedious machine language",
+        "Simple Ladder logic programming. programming.",
+        "Program is accessible to user. \u2022 Not accessed by user.",
+        "Signal interfacing is not required. \u2022 Needs signal interfacing.",
+        "Development time is less. \u2022 Development time is more.",
+        "Troubleshooting is easier. \u2022 Troubleshooting is difficult.",
+        "Central Processing Unit",
+        "Programming device",
+        "RUN position",
+        "PROG position",
+        "REM position",
+        "Textual programming",
+        "Instruction List (IL)"
+      ],
+      "page_previews": [
+        {
+          "page": 1,
+          "excerpt": "PLC\u2026 | What is a PLC ? | Unit_5 Applications of PLC in \u27a2Industrial grade computer that is capable of being programmed to perform | control functions. | Fluid Power Systems Where is it used ? | Lecture_19_Evolution of PLC"
+        },
+        {
+          "page": 2,
+          "excerpt": "Relays vs PLC Primary Goal\u2026 | Relays Based Control Panel PLC Based Control Panel | R S 6 | Definition of PLC | E H Difference Between PLC and Microcontroller | \u2022 Definition by NEMA (National Electrical Manufacturers Association) PLC"
+        },
+        {
+          "page": 3,
+          "excerpt": "Features of PLC PLC Development | PLC I/O PLC Control Program PLC Communication Module | RS 10 | PLC Development | E H Leading Brands of PLC | 11 12"
+        },
+        {
+          "page": 4,
+          "excerpt": "Areas of Application"
+        },
+        {
+          "page": 5,
+          "excerpt": "Parts of a PLC | \u2022 Central Processing Unit | Unit_5 Applications of PLC in \u2022 Input / Output section | Fluid Power Systems \u2022 Power supply | \u2022 Programming device | Lecture_20_PLC"
+        },
+        {
+          "page": 6,
+          "excerpt": "I/O Unit I/O Unit | I/O Module | /O Module"
+        },
+        {
+          "page": 7,
+          "excerpt": "Input Connections I/O Module | Output Connections | E H Processor"
+        },
+        {
+          "page": 8,
+          "excerpt": "Processor Mode Programming Devices | 3 modes | \u2022 RUN position | \u2022 PROG position | \u2022 REM position | PLC Programming"
+        },
+        {
+          "page": 9,
+          "excerpt": "PLC Operation PLC Operation | PLC Operation | E H Scan Cycle and Scan Time"
+        },
+        {
+          "page": 10,
+          "excerpt": "Timers ON \u2013 Delay Timer (TON) | Retentive ON-Delay Timer (TONR) | E H OFF \u2013 Delay Timer (TOF)"
+        },
+        {
+          "page": 11,
+          "excerpt": "Counters UP Counter | Down Counter | E H UP/DOWN Counter"
+        },
+        {
+          "page": 12,
+          "excerpt": "Interlocks Example of Interlocking \u2013 Motor Control | Example of Interlocking \u2013 Motor Control | E H Example of Interlocking \u2013 Motor Control"
+        },
+        {
+          "page": 13,
+          "excerpt": "Example of Interlocking \u2013 Motor Control Example of Interlocking \u2013 Motor Control | Example of Interlocking \u2013 Motor Control | E H Example of Interlocking \u2013 Motor Control"
+        },
+        {
+          "page": 14,
+          "excerpt": "Example of Interlocking \u2013 Motor Control Example of Interlocking \u2013 Motor Control | Case Study \u2013 Sequential Switching of Motors H Case Study \u2013 Sequential Switching of Motors"
+        },
+        {
+          "page": 15,
+          "excerpt": "Case Study \u2013 Sequential Switching of Motors"
+        },
+        {
+          "page": 16,
+          "excerpt": "Logic Gates | I1 I2 Q1 | I1 Q2 | I1 Q3 | I1 Q4 | I1 I2 Q5"
+        },
+        {
+          "page": 17,
+          "excerpt": "On-Delay Timer | T001 | Rem = off | 05:00s+ | T001 Q1 | T001 Q2"
+        },
+        {
+          "page": 18,
+          "excerpt": "Block Number (Type) Parameter | T001(On-Delay) : Rem = off | 05:00s+"
+        },
+        {
+          "page": 19,
+          "excerpt": "Retentive On-Delay Timer | I2 T001 | Rem = off | 05:00s+ | T001 Q1 | T001 Q2"
+        },
+        {
+          "page": 20,
+          "excerpt": "Block Number (Type) Parameter | T001(Retentive On-Delay) : Rem = off | 05:00s+"
+        },
+        {
+          "page": 21,
+          "excerpt": "I1 Off-Delay Timer | I2 T001 | Rem = off | 05:00s+ | T001 Q1 | T001 Q2"
+        },
+        {
+          "page": 22,
+          "excerpt": "Block Number (Type) Parameter | T001(Off-Delay) : Rem = off | 05:00s+"
+        },
+        {
+          "page": 23,
+          "excerpt": "On-Off Delay Timer | T001 | Rem = off | 05:00s+ | 10:00s | T001 Q1"
+        },
+        {
+          "page": 24,
+          "excerpt": "Block Number (Type) Parameter | T001(On-/Off-Delay) : Rem = off | 05:00s+ | 10:00s"
+        },
+        {
+          "page": 25,
+          "excerpt": "Counters | I2 C001 | Rem = off | On=4+ | I3 Off=7 | Start=2"
+        },
+        {
+          "page": 26,
+          "excerpt": "Block Number (Type) Parameter | C001(Up/Down counter) : Rem = off | On=4+ | Off=7 | Start=2"
+        },
+        {
+          "page": 27,
+          "excerpt": "Universal Start/Stop Handle | I1 I2 Q1"
+        },
+        {
+          "page": 28,
+          "excerpt": "RS Latching Relay | I2 SF001 | Rem = off | SF001 Q1"
+        },
+        {
+          "page": 29,
+          "excerpt": "Block Number (Type) Parameter | SF001(Latching Relay) : Rem = off"
+        },
+        {
+          "page": 30,
+          "excerpt": "Interlock with Inputs | I1 I2 Q1 | I1 I2 Q2"
+        },
+        {
+          "page": 31,
+          "excerpt": "I1 I3 Q2 M2 Q1 Interlock with Outputs | Q1 T001 | Rem = off | 05:00s+ | I2 I3 Q1 M1 Q2 | Q2 T002"
+        },
+        {
+          "page": 32,
+          "excerpt": "Block Number (Type) Parameter | T001(Off-Delay) : Rem = off | 05:00s+ | T002(Off-Delay) : Rem = off | 05:00s+"
+        },
+        {
+          "page": 33,
+          "excerpt": "Continuous Reciprocation of a Double-acting Cylinder | I1 SF001 | Rem = off | SF001 I3 Q1 | SF001 I4 Q2"
+        },
+        {
+          "page": 34,
+          "excerpt": "Block Number (Type) Parameter | SF001(Latching Relay) : Rem = off"
+        },
+        {
+          "page": 35,
+          "excerpt": "Continuous Reciprocation - Delayed Retraction | I1 SF001 | Rem = off | SF001 I3 Q1 | SF001 I4 T002 | SF001 T002"
+        },
+        {
+          "page": 36,
+          "excerpt": "Block Number (Type) Parameter | SF001(Latching Relay) : Rem = off | T002(On-Delay) : Rem = off | 05:00s+"
+        },
+        {
+          "page": 37,
+          "excerpt": "I1 SF001 | Conitnuous Reciprocation - Counter Control | Rem = off | SF001 I3 Q1 | SF001 I4 Q2 | SF001 C002"
+        },
+        {
+          "page": 38,
+          "excerpt": "Block Number (Type) Parameter | C002(Up/Down counter) : Rem = off | On=3+ | Off=0 | Start=0 | SF001(Latching Relay) : Rem = off"
+        },
+        {
+          "page": 39,
+          "excerpt": "A+B+A-B- Simple Sequencing | I2 SF001 | Rem = off | SF001 I5 Q1 | SF001 I4 Q3 | SF001 I6 Q2"
+        },
+        {
+          "page": 40,
+          "excerpt": "Block Number (Type) Parameter | SF001(Latching Relay) : Rem = off"
+        },
+        {
+          "page": 41,
+          "excerpt": "I2 SF001 | RS A+B+B-A- Sequencing with one RS Latch | Rem = off | SF001 I3 | SF001 I6 SF002 | Rem = off"
+        },
+        {
+          "page": 42,
+          "excerpt": "Block Number (Type) Parameter | SF001(Latching Relay) : Rem = off | SF002(Latching Relay) : Rem = off"
+        },
+        {
+          "page": 43,
+          "excerpt": "A+B+B-C+C-A- Sequencing with RS Latch | I2 SF001 | Rem = off | SF001 I3 | SF001 I6 SF002 | Rem = off"
+        },
+        {
+          "page": 45,
+          "excerpt": "Block Number (Type) Parameter | SF001(Latching Relay) : Rem = off | SF002(Latching Relay) : Rem = off | SF003(Latching Relay) : Rem = off | SF004(Latching Relay) : Rem = off"
+        }
+      ]
+    }
+  ]
+}
