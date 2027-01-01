@@ -12,7 +12,7 @@ import difflib
 import re
 from typing import Any
 
-from .online_service import fetch_ddg_instant, fetch_wikipedia_summary
+from .online_service import fetch_ddg_instant, fetch_openalex_papers, fetch_wikipedia_summary
 
 # (keywords, diagram_key, title, point-wise explanation)
 TOPIC_KB: list[tuple[list[str], str, str, list[str]]] = [
@@ -222,24 +222,30 @@ def answer_any_question(question: str) -> dict[str, Any]:
     else:
         source_note = "FluidLab Verified Knowledge Base"
 
-    live_extra = ""
+    live_blocks: list[str] = []
     wiki = fetch_wikipedia_summary(q_clean)
     if not wiki.get("ok"):
         wiki = fetch_wikipedia_summary(f"{q_clean} cylinder valve hydraulic pneumatic")
     if wiki.get("ok") and wiki.get("summary"):
-        live_extra = wiki["summary"]
-        source_note += f"  +  Wikipedia ({wiki.get('title', '')})"
-    else:
-        ddg = fetch_ddg_instant(q_clean)
-        if ddg.get("ok") and ddg.get("abstract"):
-            live_extra = ddg["abstract"]
+        live_blocks.append(f"Wikipedia ({wiki.get('title', '')}):\n{wiki['summary']}")
+        source_note += f"  +  Wikipedia"
+    ddg = fetch_ddg_instant(q_clean)
+    if ddg.get("ok"):
+        ddg_txt = ddg.get("abstract") or "\n• ".join(ddg.get("related", [])[:4])
+        if ddg_txt:
+            live_blocks.append(f"DuckDuckGo Quick Facts:\n{ddg_txt}")
             source_note += "  +  DuckDuckGo"
+    papers = fetch_openalex_papers(q_clean, limit=2)
+    if papers:
+        p_lines = "\n".join(f"• [{pp['year']}] {pp['title']} ({pp['url']})" for pp in papers)
+        live_blocks.append(f"Related Engineering Papers (OpenAlex):\n{p_lines}")
+        source_note += "  +  OpenAlex"
 
     return {
         "query": q_clean,
         "title": title,
         "diagram_key": diag_key,
         "points": pts,
-        "live_extra": live_extra,
+        "live_extra": "\n\n".join(live_blocks),
         "source_note": source_note,
     }

@@ -41,9 +41,11 @@ from PyQt6.QtWidgets import (
 )
 
 from .atlas_data import ATLAS_ENTRIES, AtlasDiagramWidget
+from .comparisons_data import COMPARISONS, MODULE_COMPARISON_MAP
 from .deep_facts import DEEP_FACTS
 from .diagrams import MODULE_DIAGRAM_LIST, ModuleDiagramWidget
 from .examples_bank import EXTRA_WORKED_EXAMPLES
+from .extra_modules import EXTRA_LEVEL_MODULES
 from .fun_content import MODULE_GUIDES, SHORT_ANSWER_QUESTIONS, latex_to_readable
 from .math_render import clean_rich_text, render_equation_pixmap, sympy_rearranged_forms
 from .mastery_ladder import MASTERY_LADDERS
@@ -97,9 +99,16 @@ class FluidLabWindow(QMainWindow):
         saved_theme = self.store.get_setting("theme", DEFAULT_THEME)
         self.theme: Theme = THEMES.get(saved_theme, THEMES[DEFAULT_THEME])
 
-        # Load local JSON data (offline-first!)
+        # Load local JSON data (offline-first!) and merge 5 extra deep modules -> 25 total!
         self.curriculum = self._load_json(repo_root / "data/seed/curriculum.json", {"levels": []})
         self.levels: list[dict[str, Any]] = self.curriculum.get("levels", [])
+        for lv in self.levels:
+            extra_mods = EXTRA_LEVEL_MODULES.get(lv["level"], [])
+            existing_ids = {m["id"] for m in lv["modules"]}
+            for em in extra_mods:
+                if em["id"] not in existing_ids:
+                    lv["modules"].append(em)
+        self.total_modules = sum(len(lv["modules"]) for lv in self.levels)
         self.mcqs: list[dict[str, Any]] = self._load_json(repo_root / "data/seed/mcqs.json", [])
         self.presets: list[dict[str, Any]] = self._load_json(repo_root / "data/presets/presets.json", [])
         self.labs: list[dict[str, Any]] = self._discover_labs(repo_root / "data/labs")
@@ -119,7 +128,7 @@ class FluidLabWindow(QMainWindow):
         self._online_result.connect(self._handle_online_result)
         self._build_shell()
         self.apply_theme(self.theme.key)
-        self._switch_page("home")
+        self._switch_page("tracks")
 
     def _load_json(self, path: Path, default: Any) -> Any:
         try:
@@ -193,6 +202,7 @@ class FluidLabWindow(QMainWindow):
 
         sb.addSpacing(4)
         nav_items = [
+            ("tracks", "✨  Choose Track"),
             ("home", "🏠  Home"),
             ("learn", "📚  Learn (5 Levels)"),
             ("atlas", "🧭  Cylinders && DCVs"),
@@ -225,9 +235,12 @@ class FluidLabWindow(QMainWindow):
 
         outer.addWidget(sidebar)
 
-        # Page stack
+        # Page stack (initial Track Selector screen + all Fluid Power studio pages!)
         self.stack = QStackedWidget()
         self.pages: dict[str, QWidget] = {}
+
+        self.tracks_page = QWidget()
+        self.pages["tracks"] = _scroll_wrap(self.tracks_page)
 
         self.home_page = QWidget()
         self.pages["home"] = _scroll_wrap(self.home_page)
@@ -256,11 +269,12 @@ class FluidLabWindow(QMainWindow):
         self.settings_page = QWidget()
         self.pages["settings"] = _scroll_wrap(self.settings_page)
 
-        for key in ("home", "learn", "atlas", "sim", "practice", "calc", "labs", "standards", "settings"):
+        for key in ("tracks", "home", "learn", "atlas", "sim", "practice", "calc", "labs", "standards", "settings"):
             self.stack.addWidget(self.pages[key])
 
         outer.addWidget(self.stack, 1)
 
+        self._build_tracks_ui()
         self._build_learn_ui()
         self._build_atlas_ui()
         self._build_practice_ui()
@@ -322,6 +336,103 @@ class FluidLabWindow(QMainWindow):
             self._render_short_q()
         self.stack.setCurrentWidget(self.pages[key])
 
+    # ---------- TRACK SELECTOR LAUNCHER (Extendable for Future PLC App!) ----------
+    def _build_tracks_ui(self) -> None:
+        lay = QVBoxLayout(self.tracks_page)
+        lay.setContentsMargins(36, 36, 36, 36)
+        lay.setSpacing(22)
+
+        hdr = QLabel("Welcome to FluidLab Studio  👋")
+        hdr.setStyleSheet("font-size: 28px; font-weight: 800;")
+        hdr.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        sub = QLabel("Choose what you want to learn & simulate today — built to grow into a full Automation Suite!")
+        sub.setObjectName("Muted")
+        sub.setStyleSheet("font-size: 15px;")
+        sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        sub.setWordWrap(True)
+        lay.addWidget(hdr)
+        lay.addWidget(sub)
+        lay.addSpacing(8)
+
+        row = QHBoxLayout()
+        row.setSpacing(22)
+
+        # Track 1: Pneumatics & Hydraulics (LIVE!)
+        f_card = QFrame()
+        f_card.setObjectName("FormulaCard")
+        fl = QVBoxLayout(f_card)
+        fl.setContentsMargins(28, 28, 28, 28)
+        fl.setSpacing(12)
+        f_ico = QLabel("💧")
+        f_ico.setStyleSheet("font-size: 48px;")
+        f_ico.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        f_badge = QLabel("●  READY NOW — 100% OFFLINE")
+        f_badge.setObjectName("BadgeOk")
+        f_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        f_title = QLabel("Pneumatics & Hydraulics")
+        f_title.setStyleSheet("font-size: 21px; font-weight: 800;")
+        f_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        f_desc = QLabel(
+            f"•  {self.total_modules} Deep Student-Friendly Modules (5 Open Levels)\n"
+            "•  Complete Cylinders & DCVs Airflow Atlas (All PDF Types)\n"
+            "•  19 Labeled Diagrams + 6 Scientific Matplotlib Plots\n"
+            "•  Interactive Wire-Bending Simulator & Oscilloscope\n"
+            "•  40 Solved Examples + 12 Detailed Comparison Tables\n"
+            "•  5 Essential Hands-On Labs from Combined.pdf"
+        )
+        f_desc.setStyleSheet("font-size: 13.5px; line-height: 1.55;")
+        f_btn = QPushButton("🚀  Open Fluid Power Studio →")
+        f_btn.setObjectName("PrimaryBtn")
+        f_btn.setMinimumHeight(46)
+        f_btn.setStyleSheet("font-size: 15px; font-weight: 800;")
+        f_btn.clicked.connect(lambda: self._switch_page("home"))
+        fl.addWidget(f_ico)
+        fl.addWidget(f_badge, alignment=Qt.AlignmentFlag.AlignCenter)
+        fl.addWidget(f_title)
+        fl.addWidget(f_desc)
+        fl.addStretch()
+        fl.addWidget(f_btn)
+        row.addWidget(f_card, 1)
+
+        # Track 2: PLC & Industrial Automation (EXTENDABLE SLOT!)
+        p_card = QFrame()
+        p_card.setObjectName("ResearchCard")
+        pl = QVBoxLayout(p_card)
+        pl.setContentsMargins(28, 28, 28, 28)
+        pl.setSpacing(12)
+        p_ico = QLabel("🤖")
+        p_ico.setStyleSheet("font-size: 48px;")
+        p_ico.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        p_badge = QLabel("🚧  COMING SOON — PLUG-IN SLOT READY")
+        p_badge.setObjectName("BadgeWarm")
+        p_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        p_title = QLabel("PLC & Ladder Automation")
+        p_title.setStyleSheet("font-size: 21px; font-weight: 800;")
+        p_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        p_desc = QLabel(
+            "•  Architecture already decoupled via VirtualIOBus!\n"
+            "•  Planned: Full IEC 61131-3 Ladder Logic Simulator\n"
+            "•  Planned: Timers (TON / TOF / TONR) & Counters (CTU / CTD)\n"
+            "•  Planned: Memory Coils (M-bits) & Structured Text (ST)\n"
+            "•  Planned: Direct Siemens LOGO! Lab Import (UNIT-5 PDF)\n"
+            "•  Click below to jump to the PLC Bridge lesson today!"
+        )
+        p_desc.setStyleSheet("font-size: 13.5px; line-height: 1.55;")
+        p_btn = QPushButton("📖  Preview PLC Bridge Module")
+        p_btn.setMinimumHeight(46)
+        p_btn.setStyleSheet("font-size: 14px; font-weight: 700;")
+        p_btn.clicked.connect(lambda: self._open_module(5, "l5-m4"))
+        pl.addWidget(p_ico)
+        pl.addWidget(p_badge, alignment=Qt.AlignmentFlag.AlignCenter)
+        pl.addWidget(p_title)
+        pl.addWidget(p_desc)
+        pl.addStretch()
+        pl.addWidget(p_btn)
+        row.addWidget(p_card, 1)
+
+        lay.addLayout(row)
+        lay.addStretch()
+
     # ---------- PAGE 1: HOME DASHBOARD ----------
     def _render_home(self) -> None:
         if self.home_page.layout() is None:
@@ -369,7 +480,7 @@ class FluidLabWindow(QMainWindow):
         stats_grid = QGridLayout()
         stats_grid.setSpacing(12)
         stat_items = [
-            ("📚", f"{self.store.completed_count()} / 20", "Modules Learned", "BadgeOk"),
+            ("📚", f"{self.store.completed_count()} / {self.total_modules}", "Modules Learned", "BadgeOk"),
             ("🧠", f"{right_m} / {max(total_m, len(self.mcqs))}", "MCQs Solved", "Badge"),
             ("✍️", str(self.store.typed_attempts_count()), "Typed Answers Checked", "BadgeWarm"),
             ("🔥", f"{self.store.get_streak()} day(s)", "Study Streak", "BadgeWarm"),
@@ -688,9 +799,35 @@ class FluidLabWindow(QMainWindow):
                 pl.addWidget(img_lbl)
                 self.learn_content_lay.addWidget(pc)
 
-        # Comparison table
+        # Detailed 6–7 Point Differentiation Table (where available!)
+        cmp_key = MODULE_COMPARISON_MAP.get(mod["id"])
+        cmp_data = COMPARISONS.get(cmp_key) if cmp_key else None
+        if cmp_data:
+            cc_f = QFrame()
+            cc_f.setObjectName("Card")
+            cc_l = QVBoxLayout(cc_f)
+            cc_l.setContentsMargins(18, 14, 18, 14)
+            cc_h = QLabel(f"⚖️  {cmp_data['title']}")
+            cc_h.setObjectName("SectionTitle")
+            cc_l.addWidget(cc_h)
+            ctw = QTableWidget(len(cmp_data["rows"]), len(cmp_data["headers"]))
+            ctw.setHorizontalHeaderLabels(cmp_data["headers"])
+            ctw.verticalHeader().setVisible(False)
+            ctw.setWordWrap(True)
+            ctw.setTextElideMode(Qt.TextElideMode.ElideNone)
+            for r_i, row in enumerate(cmp_data["rows"]):
+                for c_i, val in enumerate(row):
+                    ctw.setItem(r_i, c_i, QTableWidgetItem(str(val)))
+            ctw.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+            for r_i in range(len(cmp_data["rows"])):
+                ctw.setRowHeight(r_i, 52)
+            ctw.setMinimumHeight(42 + 52 * len(cmp_data["rows"]))
+            cc_l.addWidget(ctw)
+            self.learn_content_lay.addWidget(cc_f)
+
+        # Comparison table (from curriculum seed if different)
         tbl_data = mod.get("table")
-        if tbl_data:
+        if tbl_data and not cmp_data:
             tc = QFrame()
             tc.setObjectName("Card")
             tl = QVBoxLayout(tc)
