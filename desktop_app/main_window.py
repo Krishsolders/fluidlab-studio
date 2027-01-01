@@ -44,6 +44,7 @@ from .deep_facts import DEEP_FACTS
 from .diagrams import MODULE_DIAGRAM_LIST, ModuleDiagramWidget
 from .fun_content import MODULE_GUIDES, SHORT_ANSWER_QUESTIONS, latex_to_readable
 from .math_render import clean_rich_text, render_equation_pixmap, sympy_rearranged_forms
+from .mastery_ladder import MASTERY_LADDERS
 from .plots import MODULE_PLOT_MAP, get_plot_pixmap
 from .textbook_content import CHAPTER_EXTRAS
 from .online_service import (
@@ -51,7 +52,12 @@ from .online_service import (
     call_ai_tutor,
     check_answer_offline,
     check_answer_online,
+    fetch_ddg_instant,
+    fetch_keyless_qa_from_web,
+    fetch_openalex_papers,
     fetch_wikipedia_summary,
+    open_google_search,
+    open_youtube_diagrams,
 )
 from .sim_widget import SimulatorTab
 from .storage import ProgressStore, rank_for_xp
@@ -548,7 +554,38 @@ class FluidLabWindow(QMainWindow):
             dl.addWidget(ModuleDiagramWidget(dkey, self.theme, height_px=296))
             self.learn_content_lay.addWidget(diag_card)
 
-        # Complete Textbook Chapter Extras (Objectives, Worked Example, Mistakes, Glossary, Rule of Thumb)
+        # Progressive Mastery Ladder (Basic -> Intermediate -> Master)
+        ladder = MASTERY_LADDERS.get(mod["id"])
+        if ladder:
+            lc = QFrame()
+            lc.setObjectName("Card")
+            ll = QVBoxLayout(lc)
+            ll.setContentsMargins(16, 12, 16, 12)
+            ll.setSpacing(6)
+            ll.addWidget(QLabel("<b>📶  Progressive Mastery Ladder (Basic → Intermediate → Master)</b>"))
+            tier_row = QHBoxLayout()
+            tier_row.setSpacing(8)
+            for lbl_t, txt_t, bg_t, bd_t in [
+                ("🟢 BASIC — Start Here", ladder[0], self.theme.success_soft, self.theme.success),
+                ("🟡 INTERMEDIATE — Exam & Lab", ladder[1], self.theme.warm_soft, self.theme.warm),
+                ("🟣 MASTER — Industry Pro", ladder[2], self.theme.purple_soft, self.theme.purple),
+            ]:
+                tb = QFrame()
+                tb.setStyleSheet(f"background:{bg_t}; border:1.5px solid {bd_t}; border-radius:10px;")
+                tbl = QVBoxLayout(tb)
+                tbl.setContentsMargins(10, 8, 10, 8)
+                th = QLabel(f"<b>{lbl_t}</b>")
+                th.setStyleSheet(f"color:{bd_t}; font-size:11px; border:none; background:transparent;")
+                tbody = QLabel(clean_rich_text(txt_t))
+                tbody.setTextFormat(Qt.TextFormat.RichText)
+                tbody.setWordWrap(True)
+                tbody.setStyleSheet("font-size:11.5px; border:none; background:transparent;")
+                tbl.addWidget(th)
+                tbl.addWidget(tbody)
+                tier_row.addWidget(tb, 1)
+            ll.addLayout(tier_row)
+            self.learn_content_lay.addWidget(lc)
+
         extra = CHAPTER_EXTRAS.get(mod["id"])
         if extra and extra.get("objectives"):
             oc = QFrame()
@@ -831,63 +868,81 @@ class FluidLabWindow(QMainWindow):
 
     def _open_online_lookup(self, topic: str) -> None:
         dlg = QDialog(self)
-        dlg.setWindowTitle(f"🌐 Online Deep Dive — {topic}")
-        dlg.resize(620, 420)
+        dlg.setWindowTitle(f"🌐 Free Online Study Boost (No API Key!) — {topic}")
+        dlg.resize(700, 520)
         lay = QVBoxLayout(dlg)
-        info = QLabel("Fetching clear extra reading from Wikipedia (free, no key needed)...")
+        info = QLabel("Fetching live Wikipedia summary, DuckDuckGo facts & OpenAlex research papers (100% free, NO API key needed)...")
         info.setWordWrap(True)
         lay.addWidget(info)
         txt = QPlainTextEdit()
         txt.setReadOnly(True)
         lay.addWidget(txt, 1)
+
+        btn_row = QHBoxLayout()
+        g_btn = QPushButton("🔎 Open in Google")
+        g_btn.clicked.connect(lambda: open_google_search(f"{topic} fluid power hydraulic pneumatic"))
+        gs_btn = QPushButton("🎓 Google Scholar")
+        gs_btn.clicked.connect(lambda: open_google_search(f"{topic} hydraulics pneumatics", scholar=True))
+        yt_btn = QPushButton("🎬 YouTube Animations")
+        yt_btn.clicked.connect(lambda: open_youtube_diagrams(topic))
         close_btn = QPushButton("Close")
         close_btn.clicked.connect(dlg.accept)
-        lay.addWidget(close_btn, alignment=Qt.AlignmentFlag.AlignRight)
+        for b in (g_btn, gs_btn, yt_btn):
+            btn_row.addWidget(b)
+        btn_row.addStretch()
+        btn_row.addWidget(close_btn)
+        lay.addLayout(btn_row)
 
         def worker():
-            res = fetch_wikipedia_summary(topic + " hydraulic pneumatic engineering")
-            self._online_result.emit("wiki", (dlg, info, txt, res))
+            wiki = fetch_wikipedia_summary(topic + " hydraulic pneumatic engineering")
+            ddg = fetch_ddg_instant(topic)
+            papers = fetch_openalex_papers(topic + " hydraulic pneumatic", limit=3)
+            self._online_result.emit("wiki", (dlg, info, txt, wiki, ddg, papers))
 
         threading.Thread(target=worker, daemon=True).start()
         dlg.exec()
 
     def _handle_online_result(self, kind: str, payload: Any) -> None:
         if kind == "wiki":
-            dlg, info, txt, res = payload
+            dlg, info, txt, wiki, ddg, papers = payload
             if not dlg.isVisible():
                 return
-            if res.get("ok"):
-                info.setText(f"✅ Found online article: {res['title']}  ({res.get('url', '')})")
-                extra = f"\n\nRelated topics: {', '.join(res.get('related', []))}" if res.get("related") else ""
-                txt.setPlainText(res.get("summary", "") + extra)
+            chunks: list[str] = []
+            if wiki.get("ok"):
+                info.setText(f"✅ Loaded live info (NO API key!): {wiki['title']}")
+                chunks.append(f"=== WIKIPEDIA SUMMARY: {wiki['title']} ===\n{wiki.get('summary', '')}\nSource: {wiki.get('url', '')}")
+            if ddg.get("ok"):
+                chunks.append("\n=== DUCKDUCKGO QUICK FACTS ===\n" + (ddg.get("abstract") or "\n• ".join(ddg.get("related", []))))
+            if papers:
+                chunks.append("\n=== REAL RESEARCH PAPERS (OpenAlex) ===")
+                for pp in papers:
+                    chunks.append(f"• [{pp['year']}] {pp['title']} ({pp['cites']} citations)\n  {pp['url']}")
+            if chunks:
+                txt.setPlainText("\n\n".join(chunks))
             else:
-                info.setText("⚠️ Could not reach internet right now")
-                txt.setPlainText(res.get("error", ""))
+                info.setText("⚠️ Offline or unreachable — click 'Open in Google' below or keep studying offline!")
+                txt.setPlainText(wiki.get("error", ""))
         elif kind == "grade":
             res: CheckResult = payload
             self._show_check_result(res)
         elif kind == "gen_q":
-            ok, text = payload
             self.gen_btn.setEnabled(True)
-            self.gen_btn.setText("🌐 Generate New Question (Online)")
-            if ok:
-                try:
-                    raw = text.strip()
-                    if raw.startswith("```"):
-                        raw = raw.split("\n", 1)[-1].rsplit("```", 1)[0]
-                    obj = json.loads(raw)
-                    qid = f"ai-{random.randint(1000,9999)}"
+            self.gen_btn.setText("🌐 Get New Q&&A (No Key!)")
+            if isinstance(payload, dict):
+                if payload.get("ok"):
+                    qid = f"web-{random.randint(1000,9999)}"
                     self.store.save_custom_question(
-                        qid, obj.get("topic", "Fluid Power"), obj["question"], obj["model_answer"], obj.get("keywords", [])
+                        qid, payload["topic"], payload["question"], payload["model_answer"], payload["keywords"]
                     )
                     qs = self._all_short_questions()
                     self.short_idx = len(qs) - 1
                     self._render_short_q()
-                    QMessageBox.information(self, "New Question Added!", "Fetched and saved a fresh practice question!")
-                except Exception as exc:
-                    QMessageBox.warning(self, "Parse note", f"Online response wasn't JSON:\n{text[:300]}\n({exc})")
-            else:
-                QMessageBox.warning(self, "Online Generator", text)
+                    QMessageBox.information(
+                        self, "New Q&A Saved Offline! 🎉",
+                        f"Fetched from live web (NO API key needed!):\n\n{payload['question']}\n\nSaved to your local database so you can practice anytime!"
+                    )
+                else:
+                    QMessageBox.warning(self, "Online Q&A", payload.get("error", "Could not fetch right now."))
 
     # ---------- PAGE 3: PRACTICE & TYPED ANSWER CHECKER ----------
     def _build_practice_ui(self) -> None:
@@ -933,12 +988,15 @@ class FluidLabWindow(QMainWindow):
         next_b.clicked.connect(lambda: self._step_short(1))
         self.sa_count_lbl = QLabel("1 / 7")
         self.sa_count_lbl.setObjectName("Badge")
-        self.gen_btn = QPushButton("🌐 Generate New Question (Online)")
+        self.gen_btn = QPushButton("🌐 Get New Q&&A (No Key!)")
         self.gen_btn.clicked.connect(self._generate_online_q)
+        web_btn = QPushButton("🔎 Search Google")
+        web_btn.clicked.connect(lambda: open_google_search(f"{self._all_short_questions()[self.short_idx]['question']}"))
         sa_top.addWidget(prev_b)
         sa_top.addWidget(self.sa_count_lbl)
         sa_top.addWidget(next_b)
         sa_top.addStretch()
+        sa_top.addWidget(web_btn)
         sa_top.addWidget(self.gen_btn)
         sa_lay.addLayout(sa_top)
 
@@ -1126,20 +1184,21 @@ class FluidLabWindow(QMainWindow):
         self.sa_fb_model.setText(q["model_answer"])
 
     def _generate_online_q(self) -> None:
-        provider = self.store.get_setting("ai_provider", "gemini")
-        api_key = self.store.get_setting("ai_key", "")
-        endpoint = self.store.get_setting("ai_endpoint", "")
-        model = self.store.get_setting("ai_model", "")
-        self.gen_btn.setEnabled(False)
-        self.gen_btn.setText("⏳ Generating...")
-        prompt = (
-            "Return ONLY raw JSON (no markdown) with keys: topic, question, model_answer, keywords (list of 5 short strings) "
-            "for one fun, practical fluid power, electro-pneumatics, or PLC engineering short-answer question."
+        from PyQt6.QtWidgets import QInputDialog
+        topic, ok = QInputDialog.getText(
+            self,
+            "🌐 Fetch Free Online Q&A (No API Key!)",
+            "Enter any fluid power, valve, pump, or PLC topic:\n(e.g., hydraulic accumulator, cavitation, PLC scan cycle, shuttle valve)",
+            text="hydraulic accumulator",
         )
+        if not ok or not topic.strip():
+            return
+        self.gen_btn.setEnabled(False)
+        self.gen_btn.setText("⏳ Fetching from Web...")
 
         def worker():
-            ok, text = call_ai_tutor(provider=provider, api_key=api_key, endpoint=endpoint, model=model, prompt=prompt)
-            self._online_result.emit("gen_q", (ok, text))
+            res = fetch_keyless_qa_from_web(topic.strip())
+            self._online_result.emit("gen_q", res)
 
         threading.Thread(target=worker, daemon=True).start()
 
