@@ -130,7 +130,7 @@ MODULE_GUIDES: dict[str, dict[str, Any]] = {
         "emoji": "🤖",
         "tldr": "PLCs scan in a neat loop: Read Inputs → Run Ladder → Write Outputs → Repeat in ~2 ms!",
         "analogy": "Imagine a super-fast referee checking every sensor clipboard (DI), deciding the rules (Ladder), and flipping every solenoid switch (DO) 500 times a second.",
-        "try_it": "Our Rust workspace keeps `fluid-core` behind `VirtualIOBus` so an IEC 61131-3 PLC engine can plug right in later!",
+        "try_it": "Our Rust workspace keeps fluid-core behind VirtualIOBus so an IEC 61131-3 PLC engine can plug right in later!",
     },
 }
 

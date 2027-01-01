@@ -40,8 +40,11 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from .deep_facts import DEEP_FACTS
 from .diagrams import MODULE_DIAGRAM_LIST, ModuleDiagramWidget
 from .fun_content import MODULE_GUIDES, SHORT_ANSWER_QUESTIONS, latex_to_readable
+from .math_render import clean_rich_text, render_equation_pixmap, sympy_rearranged_forms
+from .plots import MODULE_PLOT_MAP, get_plot_pixmap
 from .textbook_content import CHAPTER_EXTRAS
 from .online_service import (
     CheckResult,
@@ -559,7 +562,7 @@ class FluidLabWindow(QMainWindow):
                 ol.addWidget(ob)
             self.learn_content_lay.addWidget(oc)
 
-        # Clean theory cards
+        # Clean theory cards (with crisp rich-text HTML — ZERO backticks or ugly subscripts!)
         for sec in mod.get("sections", []):
             card = QFrame()
             card.setObjectName("Card")
@@ -567,31 +570,77 @@ class FluidLabWindow(QMainWindow):
             cl.setContentsMargins(18, 14, 18, 14)
             h = QLabel(sec["heading"])
             h.setObjectName("SectionTitle")
-            b = QLabel(sec["body"])
+            b = QLabel(clean_rich_text(sec["body"]))
+            b.setTextFormat(Qt.TextFormat.RichText)
             b.setWordWrap(True)
-            b.setStyleSheet("font-size: 13px; line-height: 1.5;")
+            b.setStyleSheet("font-size: 13px; line-height: 1.55;")
             cl.addWidget(h)
             cl.addWidget(b)
             self.learn_content_lay.addWidget(card)
 
-        # Human-readable Formulas (NO scary raw LaTeX!)
+        # REAL TEXTBOOK-TYPESET EQUATIONS (rendered via matplotlib mathtext + SymPy!)
         if mod.get("formulas"):
             fc = QFrame()
             fc.setObjectName("FormulaCard")
             fl = QVBoxLayout(fc)
             fl.setContentsMargins(18, 14, 18, 14)
-            fh = QLabel("🧮  Key Formulas (Plain & Readable)")
+            fl.setSpacing(6)
+            fh = QLabel("🧮  Key Equations (Typeset Textbook Math)")
             fh.setObjectName("SectionTitle")
             fl.addWidget(fh)
             for fm in mod["formulas"]:
-                lbl = QLabel(f"• {fm['label']}:")
-                lbl.setStyleSheet("font-weight: 700; font-size: 12px;")
-                eq = QLabel(latex_to_readable(fm["latex"]))
-                eq.setWordWrap(True)
-                eq.setStyleSheet("font-family: monospace; font-size: 14px; font-weight: 700; padding: 4px 10px;")
+                lbl = QLabel(f"<b>• {fm['label']}:</b>")
                 fl.addWidget(lbl)
-                fl.addWidget(eq)
+                pm = render_equation_pixmap(fm["latex"], fg_color=self.theme.text, fontsize=14)
+                if pm is not None:
+                    eq_lbl = QLabel()
+                    eq_lbl.setPixmap(pm)
+                    eq_lbl.setStyleSheet("padding: 4px 10px;")
+                    fl.addWidget(eq_lbl)
+                else:
+                    eq = QLabel(latex_to_readable(fm["latex"]))
+                    eq.setWordWrap(True)
+                    eq.setStyleSheet("font-family: monospace; font-size: 14px; font-weight: 700; padding: 4px 10px;")
+                    fl.addWidget(eq)
+
+            # Bonus SymPy rearranged algebra forms!
+            sym_forms = sympy_rearranged_forms().get(mod["id"])
+            if sym_forms:
+                sh = QLabel("<b>🔀 Rearranged Forms (Generated live with SymPy):</b>")
+                sh.setStyleSheet("margin-top: 6px; font-size: 12px;")
+                fl.addWidget(sh)
+                sr = QHBoxLayout()
+                for s_lbl, s_tex in sym_forms:
+                    box = QFrame()
+                    box.setObjectName("Card")
+                    bl = QVBoxLayout(box)
+                    bl.setContentsMargins(10, 6, 10, 6)
+                    sl = QLabel(s_lbl)
+                    sl.setObjectName("Muted")
+                    sl.setStyleSheet("font-size: 10px; font-weight: 700;")
+                    bl.addWidget(sl)
+                    spm = render_equation_pixmap(s_tex, fg_color=self.theme.accent, fontsize=12)
+                    if spm is not None:
+                        p_lbl = QLabel(); p_lbl.setPixmap(spm); bl.addWidget(p_lbl)
+                    sr.addWidget(box)
+                fl.addLayout(sr)
             self.learn_content_lay.addWidget(fc)
+
+        # REAL SCIENTIFIC MATPLOTLIB PLOT (where available!)
+        plot_key = MODULE_PLOT_MAP.get(mod["id"])
+        if plot_key:
+            ppm = get_plot_pixmap(plot_key)
+            if ppm is not None:
+                pc = QFrame()
+                pc.setObjectName("Card")
+                pl = QVBoxLayout(pc)
+                pl.setContentsMargins(14, 12, 14, 12)
+                pl.addWidget(QLabel("<b>📈  Interactive Engineering Graph (High-DPI Matplotlib Plot)</b>"))
+                img_lbl = QLabel()
+                img_lbl.setPixmap(ppm.scaledToWidth(760, Qt.TransformationMode.SmoothTransformation))
+                img_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                pl.addWidget(img_lbl)
+                self.learn_content_lay.addWidget(pc)
 
         # Comparison table
         tbl_data = mod.get("table")
@@ -647,15 +696,46 @@ class FluidLabWindow(QMainWindow):
                 wl.addWidget(wt)
                 wl.addWidget(wg)
                 for st in we["steps"]:
-                    sl = QLabel(st)
+                    sl = QLabel(clean_rich_text(st))
+                    sl.setTextFormat(Qt.TextFormat.RichText)
                     sl.setWordWrap(True)
                     sl.setStyleSheet("font-family: monospace; font-size: 12px; padding-left: 8px;")
                     wl.addWidget(sl)
-                wa = QLabel(f"✅ Answer:  {we['answer']}")
+                wa = QLabel(clean_rich_text(f"✅ Answer:  {we['answer']}"))
+                wa.setTextFormat(Qt.TextFormat.RichText)
                 wa.setWordWrap(True)
                 wa.setStyleSheet(f"color: {self.theme.success}; font-weight: 800; font-size: 13px; margin-top: 6px;")
                 wl.addWidget(wa)
                 self.learn_content_lay.addWidget(wc)
+
+            # DEEP HANDBOOK FACTS & STANDARDS NUMBERS!
+            df = DEEP_FACTS.get(mod["id"])
+            if df:
+                dfc = QFrame()
+                dfc.setObjectName("CardAlt")
+                dfl = QVBoxLayout(dfc)
+                dfl.setContentsMargins(18, 14, 18, 14)
+                dfl.setSpacing(5)
+                dft = QLabel(f"📘  {df['title']}")
+                dft.setObjectName("SectionTitle")
+                dfl.addWidget(dft)
+                for fact in df["facts"]:
+                    flb = QLabel(clean_rich_text(f"•  {fact}"))
+                    flb.setTextFormat(Qt.TextFormat.RichText)
+                    flb.setWordWrap(True)
+                    flb.setStyleSheet("font-size: 12.5px;")
+                    dfl.addWidget(flb)
+                mt = df.get("mini_table")
+                if mt:
+                    mtw = QTableWidget(len(mt["rows"]), len(mt["headers"]))
+                    mtw.setHorizontalHeaderLabels(mt["headers"])
+                    for r_i, row in enumerate(mt["rows"]):
+                        for c_i, val in enumerate(row):
+                            mtw.setItem(r_i, c_i, QTableWidgetItem(str(val)))
+                    mtw.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+                    mtw.setMinimumHeight(min(220, 42 + 30 * len(mt["rows"])))
+                    dfl.addWidget(mtw)
+                self.learn_content_lay.addWidget(dfc)
 
             if extra.get("mistakes"):
                 mc = QFrame()

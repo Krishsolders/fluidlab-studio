@@ -459,7 +459,7 @@ CHAPTER_EXTRAS: dict[str, dict[str, Any]] = {
             ("Signal Overlap", "Opposing pilots 14/X and 12/Y pressurized at the exact same instant on a bistable valve."),
             ("Motion-Step Diagram", "Graph plotting each cylinder's stroke (0 or 1) step-by-step across one full cycle."),
         ],
-        "rule_of_thumb": "Write the sequence out — if you see `B+ B−` or `A+ A−` side-by-side, reach for Cascade immediately!",
+        "rule_of_thumb": "Write the sequence out — if you see B+ B− or A+ A− side-by-side, reach for Cascade immediately!",
     },
     "l5-m2": {
         "objectives": [
@@ -470,7 +470,7 @@ CHAPTER_EXTRAS: dict[str, dict[str, Any]] = {
             "title": "Splitting a 3-Cylinder UNIT-3 Exam Sequence",
             "given": "Sequence:  A+ B+ B− C+ C− A−",
             "steps": [
-                "1. Scan left-to-right, draw a split bar `|` just before a letter repeats:",
+                "1. Scan left-to-right, draw a split bar | just before a letter repeats:",
                 "   Group 1:  A+ B+  |  Group 2:  B− C+  |  Group 3:  C− A−",
                 "2. Count groups:  N = 3 groups.",
                 "3. Reversing 5/2 memory valves needed = N − 1 = 3 − 1 = 2 reversing valves!",
