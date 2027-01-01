@@ -22,6 +22,7 @@ from PyQt6.QtWidgets import (
     QFrame,
     QGridLayout,
     QHBoxLayout,
+    QHeaderView,
     QLabel,
     QLineEdit,
     QMainWindow,
@@ -39,6 +40,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from .diagrams import MODULE_DIAGRAM_KEY, ModuleDiagramWidget
 from .fun_content import MODULE_GUIDES, SHORT_ANSWER_QUESTIONS, latex_to_readable
 from .online_service import (
     CheckResult,
@@ -428,11 +430,13 @@ class FluidLabWindow(QMainWindow):
         rail_sa.setFixedWidth(274)
         lay.addWidget(rail_sa)
 
+        self.learn_scroll = QScrollArea()
+        self.learn_scroll.setWidgetResizable(True)
+        self.learn_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.learn_content_w = QWidget()
         self.learn_content_lay = QVBoxLayout(self.learn_content_w)
-        self.learn_content_lay.setContentsMargins(24, 18, 28, 28)
-        self.learn_content_lay.setSpacing(14)
-        lay.addWidget(_scroll_wrap(self.learn_content_w), 1)
+        self.learn_scroll.setWidget(self.learn_content_w)
+        lay.addWidget(self.learn_scroll, 1)
 
     def _render_learn_content(self) -> None:
         _clear_layout(self.learn_rail_lay)
@@ -464,7 +468,10 @@ class FluidLabWindow(QMainWindow):
                     self.learn_rail_lay.addWidget(mb)
         self.learn_rail_lay.addStretch()
 
-        _clear_layout(self.learn_content_lay)
+        self.learn_content_w = QWidget()
+        self.learn_content_lay = QVBoxLayout(self.learn_content_w)
+        self.learn_content_lay.setContentsMargins(24, 18, 28, 28)
+        self.learn_content_lay.setSpacing(14)
         lv = next((x for x in self.levels if x["level"] == self.active_level), self.levels[0])
         mod = next((x for x in lv["modules"] if x["id"] == self.active_module_id), lv["modules"][0])
         guide = MODULE_GUIDES.get(mod["id"], {})
@@ -518,6 +525,25 @@ class FluidLabWindow(QMainWindow):
             al.addWidget(t2)
             self.learn_content_lay.addWidget(ac)
 
+        # BIG LABELED TEXTBOOK DIAGRAM right inside the lesson!
+        dkey = MODULE_DIAGRAM_KEY.get(mod["id"], "pascal")
+        diag_card = QFrame()
+        diag_card.setObjectName("Card")
+        dl = QVBoxLayout(diag_card)
+        dl.setContentsMargins(14, 12, 14, 12)
+        dl.setSpacing(6)
+        dh_row = QHBoxLayout()
+        dh = QLabel("🖼️  Visual Diagram (Labeled Step-by-Step)")
+        dh.setObjectName("SectionTitle")
+        zoom_btn = QPushButton("🔍 Zoom Full Screen")
+        zoom_btn.clicked.connect(lambda _c=False, dk=dkey, mt=mod["title"]: self._zoom_diagram(dk, mt))
+        dh_row.addWidget(dh)
+        dh_row.addStretch()
+        dh_row.addWidget(zoom_btn)
+        dl.addLayout(dh_row)
+        dl.addWidget(ModuleDiagramWidget(dkey, self.theme, height_px=296))
+        self.learn_content_lay.addWidget(diag_card)
+
         # Clean theory cards
         for sec in mod.get("sections", []):
             card = QFrame()
@@ -567,8 +593,7 @@ class FluidLabWindow(QMainWindow):
             for r_i, row in enumerate(tbl_data["rows"]):
                 for c_i, val in enumerate(row):
                     tw.setItem(r_i, c_i, QTableWidgetItem(str(val)))
-            tw.horizontalHeader().setStretchLastSection(True)
-            tw.resizeColumnsToContents()
+            tw.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
             tw.setMinimumHeight(min(220, 42 + 32 * len(tbl_data["rows"])))
             tl.addWidget(tw)
             self.learn_content_lay.addWidget(tc)
@@ -622,6 +647,21 @@ class FluidLabWindow(QMainWindow):
         nl.addWidget(note_edit)
         nl.addWidget(save_btn, alignment=Qt.AlignmentFlag.AlignRight)
         self.learn_content_lay.addWidget(nc)
+        self.learn_content_lay.addStretch()
+        self.learn_scroll.setWidget(self.learn_content_w)
+
+    def _zoom_diagram(self, diagram_key: str, title: str) -> None:
+        dlg = QDialog(self)
+        dlg.setWindowTitle(f"🔍 {title} — Labeled Engineering Diagram")
+        dlg.resize(1060, 460)
+        lay = QVBoxLayout(dlg)
+        w = ModuleDiagramWidget(diagram_key, self.theme, height_px=380)
+        w.setMaximumHeight(900)
+        lay.addWidget(w, 1)
+        close_b = QPushButton("Close")
+        close_b.clicked.connect(dlg.accept)
+        lay.addWidget(close_b, alignment=Qt.AlignmentFlag.AlignRight)
+        dlg.exec()
 
     def _mark_learned(self, mod_id: str) -> None:
         awarded = self.store.save_module(mod_id, completed=True)
