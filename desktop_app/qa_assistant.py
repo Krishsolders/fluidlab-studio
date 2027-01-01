@@ -16,7 +16,7 @@ from .online_service import fetch_ddg_instant, fetch_openalex_papers, fetch_wiki
 
 # (keywords, diagram_key, title, point-wise explanation)
 TOPIC_KB: list[tuple[list[str], str, str, list[str]]] = [
-    (["telescopic", "multi-stage", "multistage", "stage", "dump truck", "sleeves"], "cylinder", "Telescopic Pneumatic / Hydraulic Cylinder & Applications", [
+    (["telescopic", "multi-stage", "multistage", "stage", "dump truck", "sleeves"], "telescopic", "Telescopic Pneumatic / Hydraulic Cylinder & Applications", [
         "What It Is: A special cylinder made of 2 to 5 nested hollow tubes ('stages' or 'sleeves') that slide out one inside another — just like a pirate telescope or car radio antenna!",
         "Why Engineers Use It: It delivers a HUGE stroke length while folding down into a very SHORT retracted body (saves up to 60–70% mounting height!).",
         "How It Moves (Extend): Pressurized fluid (compressed air or hydraulic oil) enters the base cap port. The BIGGEST sleeve (Stage 1) has the largest area so it moves FIRST with maximum force. Once Stage 1 hits its stop, Stage 2 moves, then Stage 3 (smallest, fastest!).",
@@ -25,37 +25,37 @@ TOPIC_KB: list[tuple[list[str], str, str, list[str]]] = [
         "Real-World Applications (Pneumatic & Hydraulic): Dump/tipper truck beds, hydraulic mobile cranes, scissor/aerial work lifts, garbage compactors, fire-truck ladders, telescopic factory pick-and-place arms, and theater stage lifts.",
         "Important Fact: Hydraulic telescopic cylinders dominate heavy loads (tonnes); pneumatic telescopic cylinders are used for lighter, compact, clean vertical lifts and door/gate actuators at 4–8 bar.",
     ]),
-    (["single-acting", "single acting", "sac", "spring return"], "cylinder", "Single-Acting Cylinder (Spring Return) & Applications", [
+    (["single-acting", "single acting", "sac", "spring return"], "sac", "Single-Acting Cylinder (Spring Return) & Applications", [
         "What It Is: A cylinder driven by compressed air in ONE direction only; an internal coil spring pushes the piston back when air vents out.",
         "How Air Moves: Press valve → air enters cap port → pushes piston OUT against the spring. Release valve → cap port connects to exhaust → spring snaps piston BACK.",
         "Big Advantage: Uses roughly HALF the compressed air of a double-acting cylinder of the same size!",
         "Control Valve Needed: Simple 3/2-way NC spring-return valve.",
         "Applications: Light part clamping, stamping ejectors, labeling punches, diverter gates on conveyors.",
     ]),
-    (["tandem", "two piston", "double force"], "cylinder", "Tandem Double-Acting Cylinder & Applications", [
+    (["tandem", "two piston", "double force"], "tandem", "Tandem Double-Acting Cylinder & Applications", [
         "What It Is: Two double-acting pistons mounted on ONE common piston rod inside a longer barrel.",
         "How Air Moves: Extend fills BOTH cap chambers simultaneously (nearly 2× thrust!). Retract fills BOTH rod chambers together.",
         "Why Use It: When your machine frame is too narrow for a wide-bore cylinder — adds length instead of width!",
         "Applications: Compact sheet-metal punching, heavy workholding vises, multi-station presses.",
     ]),
-    (["through-rod", "through rod", "double-rod", "double rod"], "cylinder", "Through-Rod (Double-Rod) Cylinder & Applications", [
+    (["through-rod", "through rod", "double-rod", "double rod"], "through_rod", "Through-Rod (Double-Rod) Cylinder & Applications", [
         "What It Is: A cylinder whose piston rod sticks out equally from BOTH end caps.",
         "How Air/Oil Moves: Left port pushes right while right port exhausts (and vice versa). Both sides have the EXACT same annular area (A_p − A_r)!",
         "Big Advantage: Identical force AND identical speed in BOTH directions!",
         "Applications: Series hydraulic synchronization, grinder/shaper table reciprocation, dual-side pushers.",
     ]),
-    (["rodless", "magnetic", "sealing band", "carriage"], "cylinder", "Rodless Cylinder (Magnetic / Band) & Applications", [
+    (["rodless", "magnetic", "sealing band", "carriage"], "rodless", "Rodless Cylinder (Magnetic / Band) & Applications", [
         "What It Is: Has NO sticking-out rod — an internal piston moves an external carriage using strong magnets or a slotted steel sealing band.",
         "How Air Moves: Air enters the left end → internal piston slides right → drags outer carriage along with it while right end exhausts.",
         "Big Advantage: Saves nearly 50% machine space compared to a normal cylinder of the same stroke!",
         "Applications: Automatic sliding factory doors, packaging conveyors, gantry pick-and-place, CNC guards.",
     ]),
-    (["impact", "high speed", "hammer", "surge"], "cylinder", "Impact Cylinder (High-Speed Punch) & Applications", [
+    (["impact", "high speed", "hammer", "surge"], "impact", "Impact Cylinder (High-Speed Punch) & Applications", [
         "What It Is: A pneumatic cylinder with an internal air surge reservoir above a baffle plate that releases pressure suddenly.",
         "How Air Moves: Air charges the upper chamber first, then suddenly floods the full piston face → explosive acceleration up to 5–10 m/s (10× faster than normal!).",
         "Applications: Sheet-metal piercing, riveting, part stamping, embossing using standard 6 bar shop air.",
     ]),
-    (["rotary", "rack", "pinion", "torque", "angle"], "cylinder", "Rack-and-Pinion Rotary Actuator & Applications", [
+    (["rotary", "rack", "pinion", "torque", "angle"], "rotary", "Rack-and-Pinion Rotary Actuator & Applications", [
         "What It Is: A linear piston drives a toothed gear rack that meshes with a central pinion shaft.",
         "How Air/Oil Moves: Pressurizing the left side slides the rack right → spins the shaft clockwise (90°, 180°, or 360°). Pressurizing the right side reverses rotation.",
         "Big Advantage: Constant torque output through the entire rotation angle!",

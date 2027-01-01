@@ -531,6 +531,118 @@ def _draw_sync_regen(p: QPainter, w: float, h: float) -> None:
     _label(p, 435, 196, 305, 42, "Fluid is lazy! Moves lighter side FIRST.\nFix: flow divider, series matched area, or servo!", DARK_INK, 8, True)
 
 
+def _draw_telescopic_diag(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "TELESCOPIC MULTI-STAGE CYLINDER — Huge Stroke, Tiny Folded Height!", DARK_INK, 12)
+    # Stage 1 (outermost, biggest)
+    p.setBrush(BLUE_FILL); p.setPen(QPen(DARK_INK, 2.6))
+    p.drawRoundedRect(QRectF(70, 74, 210, 122), 6, 6)
+    _label(p, 72, 118, 206, 36, "Stage 1 (Biggest)\nMoves 1st — Strongest!", DARK_INK, 9)
+    # Stage 2 (middle)
+    p.setBrush(AMBER_FILL); p.setPen(QPen(DARK_INK, 2.4))
+    p.drawRect(QRectF(280, 92, 185, 86))
+    _label(p, 282, 118, 181, 36, "Stage 2 (Mid)\nMoves 2nd", DARK_INK, 9)
+    # Stage 3 (innermost, smallest, fastest)
+    p.setBrush(GREEN_FILL); p.setPen(QPen(DARK_INK, 2.2))
+    p.drawRect(QRectF(465, 110, 170, 50))
+    _label(p, 467, 118, 166, 34, "Stage 3 (Smallest)\nMoves 3rd — Fastest!", DARK_INK, 8)
+    # Pressure supply arrow at base
+    _arrow(p, 115, 232, 115, 198, RED_STROKE, 3.4, 10)
+    _pill(p, 120, 246, "Fluid IN (Base Port)", RED_FILL, RED_STROKE, RED_STROKE, 8)
+    # Push out arrow
+    _arrow(p, 642, 135, 726, 135, GREEN_STROKE, 3.8, 11)
+    _pill(p, 686, 98, "LOAD LIFT!", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 8)
+    # Retract note
+    _pill(p, 420, 246, "As area shrinks: Force ↓  |  Speed ↑  |  Folds down to ~35% length!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+    _callout(p, 280, 74, 300, 48, "Nested Hollow Sleeves", BLUE_STROKE)
+
+
+def _draw_tandem_diag(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "TANDEM DOUBLE-ACTING CYLINDER — 2× Force, Same Bore Width!", DARK_INK, 12)
+    p.setBrush(QColor("#F8FAFC")); p.setPen(QPen(DARK_INK, 2.6))
+    p.drawRoundedRect(QRectF(80, 86, 470, 96), 8, 8)
+    p.fillRect(QRectF(83, 89, 88, 90), RED_FILL)
+    p.fillRect(QRectF(315, 89, 88, 90), RED_FILL)
+    p.setBrush(QColor("#334155"))
+    p.drawRect(QRectF(171, 89, 20, 90)); p.drawRect(QRectF(403, 89, 20, 90))
+    p.drawRect(QRectF(191, 124, 420, 20))
+    p.setPen(QPen(DARK_INK, 3.2)); p.drawLine(QPointF(312, 86), QPointF(312, 182))
+    _arrow(p, 125, 224, 125, 184, RED_STROKE, 3.0, 9)
+    _arrow(p, 358, 224, 358, 184, RED_STROKE, 3.0, 9)
+    _arrow(p, 616, 134, 710, 134, GREEN_STROKE, 3.8, 10)
+    _pill(p, 240, 246, "Cap Chambers A1 & A2 BOTH Pressurized Together!", RED_FILL, RED_STROKE, RED_STROKE, 9)
+    _pill(p, 650, 96, "~2× THRUST!", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
+
+
+def _draw_through_rod_diag(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "THROUGH-ROD (DOUBLE-ROD) CYLINDER — Equal Force & Speed Both Ways!", DARK_INK, 12)
+    p.setBrush(BLUE_FILL); p.setPen(QPen(DARK_INK, 2.6))
+    p.drawRoundedRect(QRectF(230, 86, 340, 96), 8, 8)
+    p.fillRect(QRectF(233, 89, 152, 90), RED_FILL)
+    p.setBrush(QColor("#334155"))
+    p.drawRect(QRectF(385, 89, 24, 90))
+    p.drawRect(QRectF(80, 122, 640, 24))
+    _arrow(p, 280, 224, 280, 184, RED_STROKE, 3.0, 9)
+    _arrow(p, 520, 184, 520, 224, BLUE_STROKE, 3.0, 9)
+    _pill(p, 400, 250, "Same rod area on left AND right → EQUAL force & speed both directions!", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
+
+
+def _draw_rodless_diag(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "RODLESS CYLINDER (Magnetic / Sealing Band) — Zero Rod Stick-Out!", DARK_INK, 12)
+    p.setBrush(BLUE_FILL); p.setPen(QPen(DARK_INK, 2.6))
+    p.drawRoundedRect(QRectF(100, 118, 600, 68), 8, 8)
+    p.fillRect(QRectF(103, 121, 230, 62), RED_FILL)
+    p.setBrush(QColor("#334155")); p.drawRect(QRectF(333, 121, 46, 62))
+    p.setBrush(AMBER_FILL); p.setPen(QPen(AMBER_STROKE, 2.4))
+    p.drawRoundedRect(QRectF(314, 68, 84, 42), 8, 8)
+    _label(p, 314, 68, 84, 42, "CARRIAGE", DARK_INK, 9)
+    _arrow(p, 150, 224, 150, 188, RED_STROKE, 3.0, 9)
+    _arrow(p, 650, 188, 650, 224, BLUE_STROKE, 3.0, 9)
+    _arrow(p, 406, 89, 505, 89, GREEN_STROKE, 3.4, 10)
+    _pill(p, 400, 248, "Saves ~50% machine length — ideal for sliding doors, gantries & packaging!", PURPLE_FILL, PURPLE_STROKE, PURPLE_STROKE, 9)
+
+
+def _draw_impact_diag(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "IMPACT CYLINDER — Built-In Surge Tank for 5–10 m/s Punch Speed!", DARK_INK, 12)
+    p.setBrush(AMBER_FILL); p.setPen(QPen(DARK_INK, 2.6))
+    p.drawRoundedRect(QRectF(90, 74, 165, 126), 10, 10)
+    _label(p, 92, 114, 161, 46, "Upper Air\nSurge Reservoir", DARK_INK, 10)
+    p.setBrush(BLUE_FILL); p.setPen(QPen(DARK_INK, 2.6))
+    p.drawRoundedRect(QRectF(285, 86, 260, 102), 8, 8)
+    p.setBrush(QColor("#334155"))
+    p.drawRect(QRectF(320, 89, 26, 96)); p.drawRect(QRectF(346, 124, 250, 26))
+    _arrow(p, 255, 137, 290, 137, RED_STROKE, 4.5, 11)
+    _arrow(p, 604, 137, 710, 137, RED_STROKE, 4.5, 12)
+    _pill(p, 660, 96, "5–10 m/s!", RED_FILL, RED_STROKE, RED_STROKE, 9)
+    _pill(p, 400, 246, "Sudden dump of trapped air accelerates piston ~10× faster than normal cylinders!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+
+
+def _draw_rotary_diag(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "RACK-AND-PINION ROTARY ACTUATOR — Linear Air → Rotary Torque!", DARK_INK, 12)
+    p.setBrush(BLUE_FILL); p.setPen(QPen(DARK_INK, 2.6))
+    p.drawRoundedRect(QRectF(120, 146, 560, 62), 8, 8)
+    p.setBrush(QColor("#334155")); p.drawRect(QRectF(280, 150, 240, 20))
+    p.setBrush(AMBER_FILL); p.setPen(QPen(AMBER_STROKE, 2.8))
+    p.drawEllipse(QPointF(400, 102), 46, 46)
+    _label(p, 354, 80, 92, 44, "PINION\n↻ 90°/180°", DARK_INK, 9)
+    _arrow(p, 165, 240, 165, 210, RED_STROKE, 3.0, 9)
+    _arrow(p, 635, 210, 635, 240, BLUE_STROKE, 3.0, 9)
+    _arrow(p, 200, 177, 270, 177, RED_STROKE, 3.0, 9)
+    _pill(p, 400, 250, "Constant torque across full angle — great for valves & part-flipping!", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
+
+
+def _draw_sac_diag(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "SINGLE-ACTING CYLINDER (SAC) — One-Way Power + Spring Return!", DARK_INK, 12)
+    p.setBrush(BLUE_FILL); p.setPen(QPen(DARK_INK, 2.6))
+    p.drawRoundedRect(QRectF(160, 86, 320, 96), 8, 8)
+    p.fillRect(QRectF(163, 89, 130, 90), RED_FILL)
+    p.setBrush(QColor("#334155")); p.drawRect(QRectF(293, 89, 24, 90)); p.drawRect(QRectF(317, 122, 240, 24))
+    p.setPen(QPen(AMBER_STROKE, 3.0))
+    p.drawPolyline(QPolygonF([QPointF(320 + i * 24, 98 if i % 2 == 0 else 170) for i in range(7)]))
+    _arrow(p, 210, 226, 210, 184, RED_STROKE, 3.2, 10)
+    _pill(p, 210, 248, "Air IN (Port 1)", RED_FILL, RED_STROKE, RED_STROKE, 9)
+    _pill(p, 480, 248, "Spring pushes LEFT when vented (~50% less air!)", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+
+
 def _draw_pump_families(p: QPainter, w: float, h: float) -> None:
     _label(p, 0, 8, w, 24, "POSITIVE-DISPLACEMENT HYDRAULIC PUMP FAMILIES (Compare Cutaways!)", DARK_INK, 12)
     # 1. External Gear Pump
@@ -798,6 +910,13 @@ class ModuleDiagramWidget(QWidget):
             "dcv_5_2": _draw_dcv_5_2,
             "neutral_centers": _draw_neutral_centers,
             "cylinder": _draw_cylinder_cutaway,
+            "telescopic": _draw_telescopic_diag,
+            "tandem": _draw_tandem_diag,
+            "through_rod": _draw_through_rod_diag,
+            "rodless": _draw_rodless_diag,
+            "impact": _draw_impact_diag,
+            "rotary": _draw_rotary_diag,
+            "sac": _draw_sac_diag,
             "pump_families": _draw_pump_families,
             "logic": _draw_logic_valves,
             "check_qev": _draw_check_qev,

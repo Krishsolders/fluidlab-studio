@@ -158,11 +158,11 @@ class FluidLabWindow(QMainWindow):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
 
-        # Left cheerful sidebar
-        sidebar = QFrame()
-        sidebar.setObjectName("Sidebar")
-        sidebar.setFixedWidth(236)
-        sb = QVBoxLayout(sidebar)
+        # Left cheerful sidebar (shown ONLY inside the Pneumatics & Hydraulics track!)
+        self.sidebar = QFrame()
+        self.sidebar.setObjectName("Sidebar")
+        self.sidebar.setFixedWidth(236)
+        sb = QVBoxLayout(self.sidebar)
         sb.setContentsMargins(14, 16, 14, 14)
         sb.setSpacing(8)
 
@@ -202,8 +202,8 @@ class FluidLabWindow(QMainWindow):
 
         sb.addSpacing(4)
         nav_items = [
-            ("tracks", "✨  Choose Track"),
-            ("home", "🏠  Home"),
+            ("tracks", "←  Home (Tracks)"),
+            ("home", "📊  Overview"),
             ("learn", "📚  Learn (5 Levels)"),
             ("atlas", "🧭  Cylinders && DCVs"),
             ("sim", "⚡  Simulator Lab"),
@@ -233,14 +233,17 @@ class FluidLabWindow(QMainWindow):
         quick_theme.clicked.connect(self._cycle_theme)
         sb.addWidget(quick_theme)
 
-        outer.addWidget(sidebar)
+        outer.addWidget(self.sidebar)
 
-        # Page stack (initial Track Selector screen + all Fluid Power studio pages!)
+        # Page stack (Home Hub + Fluid Power track + Separate PLC Hub!)
         self.stack = QStackedWidget()
         self.pages: dict[str, QWidget] = {}
 
         self.tracks_page = QWidget()
         self.pages["tracks"] = _scroll_wrap(self.tracks_page)
+
+        self.plc_page = QWidget()
+        self.pages["plc"] = _scroll_wrap(self.plc_page)
 
         self.home_page = QWidget()
         self.pages["home"] = _scroll_wrap(self.home_page)
@@ -269,12 +272,13 @@ class FluidLabWindow(QMainWindow):
         self.settings_page = QWidget()
         self.pages["settings"] = _scroll_wrap(self.settings_page)
 
-        for key in ("tracks", "home", "learn", "atlas", "sim", "practice", "calc", "labs", "standards", "settings"):
+        for key in ("tracks", "plc", "home", "learn", "atlas", "sim", "practice", "calc", "labs", "standards", "settings"):
             self.stack.addWidget(self.pages[key])
 
         outer.addWidget(self.stack, 1)
 
         self._build_tracks_ui()
+        self._build_plc_ui()
         self._build_learn_ui()
         self._build_atlas_ui()
         self._build_practice_ui()
@@ -323,6 +327,8 @@ class FluidLabWindow(QMainWindow):
 
     def _switch_page(self, key: str) -> None:
         self.active_page = key
+        # True track isolation: hide Fluid Power sidebar on Home & PLC pages!
+        self.sidebar.setVisible(key not in ("tracks", "plc"))
         for k, btn in self.nav_buttons.items():
             btn.setObjectName("NavBtnActive" if k == key else "NavBtn")
             btn.style().unpolish(btn)
@@ -418,10 +424,10 @@ class FluidLabWindow(QMainWindow):
             "•  Click below to jump to the PLC Bridge lesson today!"
         )
         p_desc.setStyleSheet("font-size: 13.5px; line-height: 1.55;")
-        p_btn = QPushButton("📖  Preview PLC Bridge Module")
+        p_btn = QPushButton("🤖  Open PLC Workspace →")
         p_btn.setMinimumHeight(46)
         p_btn.setStyleSheet("font-size: 14px; font-weight: 700;")
-        p_btn.clicked.connect(lambda: self._open_module(5, "l5-m4"))
+        p_btn.clicked.connect(lambda: self._switch_page("plc"))
         pl.addWidget(p_ico)
         pl.addWidget(p_badge, alignment=Qt.AlignmentFlag.AlignCenter)
         pl.addWidget(p_title)
@@ -431,6 +437,63 @@ class FluidLabWindow(QMainWindow):
         row.addWidget(p_card, 1)
 
         lay.addLayout(row)
+        lay.addStretch()
+
+    # ---------- SEPARATE PLC TRACK WORKSPACE (ZERO Pneumatics Clutter!) ----------
+    def _build_plc_ui(self) -> None:
+        lay = QVBoxLayout(self.plc_page)
+        lay.setContentsMargins(36, 26, 36, 36)
+        lay.setSpacing(18)
+
+        top = QHBoxLayout()
+        back_b = QPushButton("←  Back to Home")
+        back_b.clicked.connect(lambda: self._switch_page("tracks"))
+        theme_b = QPushButton("🎨 Switch Theme")
+        theme_b.clicked.connect(self._cycle_theme)
+        top.addWidget(back_b)
+        top.addStretch()
+        top.addWidget(theme_b)
+        lay.addLayout(top)
+
+        hero = QFrame(); hero.setObjectName("ResearchCard")
+        hl = QVBoxLayout(hero); hl.setContentsMargins(28, 24, 28, 24); hl.setSpacing(10)
+        b = QLabel("🚧  PLC TRACK — READY TO BUILD & PLUG IN")
+        b.setObjectName("BadgeWarm")
+        ht = QLabel("🤖  PLC & Industrial Automation Workspace")
+        ht.setStyleSheet("font-size: 26px; font-weight: 800;")
+        hs = QLabel(
+            "This workspace is intentionally separate from Pneumatics & Hydraulics so each track stays focused! "
+            "Our Rust core already decouples physics behind VirtualIOBus + ControlEngine — ready for a full IEC 61131-3 PLC engine."
+        )
+        hs.setWordWrap(True); hs.setStyleSheet("font-size: 14.5px;")
+        hl.addWidget(b, alignment=Qt.AlignmentFlag.AlignLeft)
+        hl.addWidget(ht)
+        hl.addWidget(hs)
+        lay.addWidget(hero)
+
+        grid = QGridLayout(); grid.setSpacing(14)
+        cards = [
+            ("🔄 Deterministic Scan Cycle", "Input Image (DI/AI) → Execute Program → Output Image (DO/AO) → Watchdog in 1–10 ms."),
+            ("🪜 Ladder Logic Editor (Planned)", "Drag NO/NC contacts, coils, seal-in latches & live green power-rail highlighting."),
+            ("⏱️ Timers & Counters (Planned)", "TON, TOF, TONR retentive timers plus CTU, CTD, CTUD batch counters matching UNIT-5 LOGO! labs."),
+            ("🧩 Structured Text & M-Bits (Planned)", "Internal memory coils (%M0.0–%M15.7), IF/THEN/ELSE Structured Text, and saved .lld projects."),
+        ]
+        for idx, (ct, cb) in enumerate(cards):
+            c = QFrame(); c.setObjectName("Card")
+            cl = QVBoxLayout(c); cl.setContentsMargins(18, 16, 18, 16)
+            lbl_t = QLabel(f"<b>{ct}</b>"); lbl_t.setStyleSheet("font-size: 15px;")
+            lbl_b = QLabel(cb); lbl_b.setWordWrap(True); lbl_b.setObjectName("Muted")
+            cl.addWidget(lbl_t); cl.addWidget(lbl_b)
+            grid.addWidget(c, idx // 2, idx % 2)
+        lay.addLayout(grid)
+
+        go_row = QHBoxLayout()
+        home_btn = QPushButton("💧  Switch to Pneumatics && Hydraulics at Home")
+        home_btn.setObjectName("PrimaryBtn")
+        home_btn.clicked.connect(lambda: self._switch_page("tracks"))
+        go_row.addWidget(home_btn)
+        go_row.addStretch()
+        lay.addLayout(go_row)
         lay.addStretch()
 
     # ---------- PAGE 1: HOME DASHBOARD ----------
