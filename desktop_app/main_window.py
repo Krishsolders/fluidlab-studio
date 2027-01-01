@@ -40,8 +40,9 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from .diagrams import MODULE_DIAGRAM_KEY, ModuleDiagramWidget
+from .diagrams import MODULE_DIAGRAM_LIST, ModuleDiagramWidget
 from .fun_content import MODULE_GUIDES, SHORT_ANSWER_QUESTIONS, latex_to_readable
+from .textbook_content import CHAPTER_EXTRAS
 from .online_service import (
     CheckResult,
     call_ai_tutor,
@@ -524,24 +525,39 @@ class FluidLabWindow(QMainWindow):
             al.addWidget(t2)
             self.learn_content_lay.addWidget(ac)
 
-        # BIG LABELED TEXTBOOK DIAGRAM right inside the lesson!
-        dkey = MODULE_DIAGRAM_KEY.get(mod["id"], "pascal")
-        diag_card = QFrame()
-        diag_card.setObjectName("Card")
-        dl = QVBoxLayout(diag_card)
-        dl.setContentsMargins(14, 12, 14, 12)
-        dl.setSpacing(6)
-        dh_row = QHBoxLayout()
-        dh = QLabel("🖼️  Visual Diagram (Labeled Step-by-Step)")
-        dh.setObjectName("SectionTitle")
-        zoom_btn = QPushButton("🔍 Zoom Full Screen")
-        zoom_btn.clicked.connect(lambda _c=False, dk=dkey, mt=mod["title"]: self._zoom_diagram(dk, mt))
-        dh_row.addWidget(dh)
-        dh_row.addStretch()
-        dh_row.addWidget(zoom_btn)
-        dl.addLayout(dh_row)
-        dl.addWidget(ModuleDiagramWidget(dkey, self.theme, height_px=296))
-        self.learn_content_lay.addWidget(diag_card)
+        # BIG LABELED TEXTBOOK DIAGRAMS (1 or 2 per lesson!)
+        dkeys = MODULE_DIAGRAM_LIST.get(mod["id"], ["pascal"])
+        for d_idx, dkey in enumerate(dkeys, 1):
+            diag_card = QFrame()
+            diag_card.setObjectName("Card")
+            dl = QVBoxLayout(diag_card)
+            dl.setContentsMargins(14, 12, 14, 12)
+            dl.setSpacing(6)
+            dh_row = QHBoxLayout()
+            dh = QLabel(f"🖼️  Figure {lv['level']}.{d_idx} — Labeled Visual Diagram")
+            dh.setObjectName("SectionTitle")
+            zoom_btn = QPushButton("🔍 Zoom Full Screen")
+            zoom_btn.clicked.connect(lambda _c=False, dk=dkey, mt=mod["title"]: self._zoom_diagram(dk, mt))
+            dh_row.addWidget(dh)
+            dh_row.addStretch()
+            dh_row.addWidget(zoom_btn)
+            dl.addLayout(dh_row)
+            dl.addWidget(ModuleDiagramWidget(dkey, self.theme, height_px=296))
+            self.learn_content_lay.addWidget(diag_card)
+
+        # Complete Textbook Chapter Extras (Objectives, Worked Example, Mistakes, Glossary, Rule of Thumb)
+        extra = CHAPTER_EXTRAS.get(mod["id"])
+        if extra and extra.get("objectives"):
+            oc = QFrame()
+            oc.setObjectName("CardAlt")
+            ol = QVBoxLayout(oc)
+            ol.setContentsMargins(18, 12, 18, 12)
+            ol.addWidget(QLabel("<b>🎯 What You'll Master in This Lesson</b>"))
+            for obj in extra["objectives"]:
+                ob = QLabel(f"  ✓  {obj}")
+                ob.setWordWrap(True)
+                ol.addWidget(ob)
+            self.learn_content_lay.addWidget(oc)
 
         # Clean theory cards
         for sec in mod.get("sections", []):
@@ -614,6 +630,61 @@ class FluidLabWindow(QMainWindow):
             ti.setStyleSheet("font-weight: 700; margin-top: 6px;")
             rl.addWidget(ti)
         self.learn_content_lay.addWidget(rw)
+
+        # Worked Numerical Example + Common Mistakes + Glossary + Rule of Thumb!
+        if extra:
+            we = extra.get("worked_example")
+            if we:
+                wc = QFrame()
+                wc.setObjectName("Card")
+                wl = QVBoxLayout(wc)
+                wl.setContentsMargins(18, 14, 18, 14)
+                wl.setSpacing(4)
+                wt = QLabel(f"📝  Worked Example: {we['title']}")
+                wt.setObjectName("SectionTitle")
+                wg = QLabel(f"<b>Given:</b>  {we['given']}")
+                wg.setWordWrap(True)
+                wl.addWidget(wt)
+                wl.addWidget(wg)
+                for st in we["steps"]:
+                    sl = QLabel(st)
+                    sl.setWordWrap(True)
+                    sl.setStyleSheet("font-family: monospace; font-size: 12px; padding-left: 8px;")
+                    wl.addWidget(sl)
+                wa = QLabel(f"✅ Answer:  {we['answer']}")
+                wa.setWordWrap(True)
+                wa.setStyleSheet(f"color: {self.theme.success}; font-weight: 800; font-size: 13px; margin-top: 6px;")
+                wl.addWidget(wa)
+                self.learn_content_lay.addWidget(wc)
+
+            if extra.get("mistakes"):
+                mc = QFrame()
+                mc.setObjectName("AlertBanner")
+                ml = QVBoxLayout(mc)
+                ml.setContentsMargins(18, 12, 18, 12)
+                ml.addWidget(QLabel(f"<b style='color:{self.theme.danger}'>⚠️  Common Mistakes &amp; Exam Traps</b>"))
+                for ms in extra["mistakes"]:
+                    mlb = QLabel(f"  •  {ms}")
+                    mlb.setWordWrap(True)
+                    ml.addWidget(mlb)
+                self.learn_content_lay.addWidget(mc)
+
+            if extra.get("glossary"):
+                gc = QFrame()
+                gc.setObjectName("Card")
+                gl = QVBoxLayout(gc)
+                gl.setContentsMargins(18, 12, 18, 12)
+                gl.addWidget(QLabel("<b>📖  Key Terms Glossary (Plain English)</b>"))
+                for term, defn in extra["glossary"]:
+                    glb = QLabel(f"<b>{term}:</b>  {defn}")
+                    glb.setWordWrap(True)
+                    gl.addWidget(glb)
+                if extra.get("rule_of_thumb"):
+                    rot = QLabel(f"💡 Golden Rule of Thumb:  {extra['rule_of_thumb']}")
+                    rot.setWordWrap(True)
+                    rot.setStyleSheet(f"color: {self.theme.warm}; font-weight: 800; margin-top: 6px;")
+                    gl.addWidget(rot)
+                self.learn_content_lay.addWidget(gc)
 
         # Research spotlight
         rs = lv.get("research_spotlight")

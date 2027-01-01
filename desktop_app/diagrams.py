@@ -531,28 +531,233 @@ def _draw_sync_regen(p: QPainter, w: float, h: float) -> None:
     _label(p, 435, 196, 305, 42, "Fluid is lazy! Moves lighter side FIRST.\nFix: flow divider, series matched area, or servo!", DARK_INK, 8, True)
 
 
-MODULE_DIAGRAM_KEY: dict[str, str] = {
-    "l1-m1": "pascal",
-    "l1-m2": "continuity",
-    "l1-m3": "reynolds",
-    "l1-m4": "frl",
-    "l2-m1": "dcv_5_2",
-    "l2-m2": "cylinder",
-    "l2-m3": "logic",
-    "l2-m4": "accumulator",
-    "l3-m1": "meter_out",
-    "l3-m2": "dcv_5_2",
-    "l3-m3": "sync_regen",
-    "l3-m4": "sync_regen",
-    "l4-m1": "ladder",
-    "l4-m2": "ladder",
-    "l4-m3": "dcv_5_2",
-    "l4-m4": "ladder",
-    "l5-m1": "cascade",
-    "l5-m2": "cascade",
-    "l5-m3": "accumulator",
-    "l5-m4": "cascade",
+def _draw_pump_families(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "POSITIVE-DISPLACEMENT HYDRAULIC PUMP FAMILIES (Compare Cutaways!)", DARK_INK, 12)
+    # 1. External Gear Pump
+    p.setBrush(BLUE_FILL); p.setPen(QPen(BLUE_STROKE, 2.2))
+    p.drawRoundedRect(QRectF(36, 48, 224, 190), 12, 12)
+    _label(p, 40, 54, 216, 20, "1. External Gear Pump", BLUE_STROKE, 10)
+    p.setBrush(QColor("#FFFFFF")); p.setPen(QPen(DARK_INK, 2))
+    p.drawEllipse(QPointF(122, 134), 34, 34)
+    p.drawEllipse(QPointF(176, 134), 34, 34)
+    p.setBrush(AMBER_FILL)
+    p.drawEllipse(QPointF(122, 134), 12, 12)
+    p.drawEllipse(QPointF(176, 134), 12, 12)
+    _arrow(p, 149, 196, 149, 170, GREEN_STROKE, 2.8, 8)
+    _arrow(p, 149, 98, 149, 76, RED_STROKE, 2.8, 8)
+    _label(p, 42, 196, 212, 36, "Tough, low cost • Up to 250 bar\nOil carried around OUTER tooth edge", DARK_INK, 8, False)
+
+    # 2. Balanced Vane Pump
+    p.setBrush(GREEN_FILL); p.setPen(QPen(GREEN_STROKE, 2.2))
+    p.drawRoundedRect(QRectF(288, 48, 224, 190), 12, 12)
+    _label(p, 292, 54, 216, 20, "2. Balanced Vane Pump", GREEN_STROKE, 10)
+    p.setBrush(QColor("#FFFFFF")); p.setPen(QPen(DARK_INK, 2))
+    p.drawEllipse(QRectF(342, 92, 116, 86))
+    p.setBrush(AMBER_FILL)
+    p.drawEllipse(QPointF(400, 135), 26, 26)
+    for ang_deg in range(0, 360, 45):
+        a = math.radians(ang_deg)
+        p.setPen(QPen(DARK_INK, 2))
+        p.drawLine(QPointF(400 + 24 * math.cos(a), 135 + 24 * math.sin(a)), QPointF(400 + 48 * math.cos(a), 135 + 39 * math.sin(a)))
+    _label(p, 294, 196, 212, 36, "Quiet, low ripple • Up to 175 bar\nSliding vanes seal cam ring!", DARK_INK, 8, False)
+
+    # 3. Axial Piston Pump
+    p.setBrush(PURPLE_FILL); p.setPen(QPen(PURPLE_STROKE, 2.2))
+    p.drawRoundedRect(QRectF(540, 48, 224, 190), 12, 12)
+    _label(p, 544, 54, 216, 20, "3. Axial Piston (Swash-Plate)", PURPLE_STROKE, 10)
+    p.setBrush(QColor("#334155")); p.setPen(QPen(DARK_INK, 2))
+    p.drawPolygon(QPolygonF([QPointF(580, 96), QPointF(602, 86), QPointF(628, 174), QPointF(606, 184)]))
+    p.setBrush(QColor("#FFFFFF")); p.setPen(QPen(DARK_INK, 2))
+    p.drawRect(QRectF(636, 98, 92, 72))
+    p.setBrush(RED_FILL)
+    p.drawRect(QRectF(606, 108, 60, 12))
+    p.drawRect(QRectF(622, 148, 44, 12))
+    _label(p, 546, 196, 212, 36, "Efficiency > 90% • Up to 420 bar!\nTilt swash-plate → variable flow Q", DARK_INK, 8, False)
+    _pill(p, 400, 258, "Remember: Positive-Displacement pumps make FLOW — Load resistance creates PRESSURE!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+
+
+def _draw_neutral_centers(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "ALL 4 NEUTRAL CENTER POSITIONS (4/3 & 5/3 DCVs) — Memorize This!", DARK_INK, 12)
+    centers = [
+        (36, "CLOSED CENTER", "All ports blocked!\nHolds load rigidly;\nneeds relief/unload.", BLUE_FILL, BLUE_STROKE, "closed"),
+        (222, "OPEN CENTER", "P, A, B, T ALL linked!\nUnloads pump; load\ncoasts freely.", GREEN_FILL, GREEN_STROKE, "open"),
+        (408, "TANDEM CENTER ★", "P→T (unloads pump!)\nA & B blocked (holds\nload steady!).", AMBER_FILL, AMBER_STROKE, "tandem"),
+        (594, "FLOAT CENTER", "P blocked; A & B → T!\nExternal force moves\ncylinder easily.", PURPLE_FILL, PURPLE_STROKE, "float"),
+    ]
+    for x, ttl, desc, bg, bd, kind in centers:
+        p.setBrush(bg); p.setPen(QPen(bd, 2.2))
+        p.drawRoundedRect(QRectF(x, 48, 170, 200), 12, 12)
+        _label(p, x + 4, 54, 162, 22, ttl, bd, 9)
+        bx, by, bw, bh = x + 38, 86, 94, 72
+        p.setBrush(QColor("#FFFFFF")); p.setPen(QPen(DARK_INK, 2.2))
+        p.drawRect(QRectF(bx, by, bw, bh))
+        ax1, ax2 = bx + 26, bx + 68
+        p.setPen(QPen(DARK_INK, 2.4))
+        if kind == "closed":
+            for px in (ax1, ax2):
+                p.drawLine(QPointF(px, by), QPointF(px, by + 16)); p.drawLine(QPointF(px - 8, by + 16), QPointF(px + 8, by + 16))
+                p.drawLine(QPointF(px, by + bh), QPointF(px, by + bh - 16)); p.drawLine(QPointF(px - 8, by + bh - 16), QPointF(px + 8, by + bh - 16))
+        elif kind == "open":
+            p.drawLine(QPointF(ax1, by), QPointF(ax1, by + bh)); p.drawLine(QPointF(ax2, by), QPointF(ax2, by + bh))
+            p.drawLine(QPointF(ax1, by + bh / 2), QPointF(ax2, by + bh / 2))
+        elif kind == "tandem":
+            for px in (ax1, ax2):
+                p.drawLine(QPointF(px, by), QPointF(px, by + 16)); p.drawLine(QPointF(px - 8, by + 16), QPointF(px + 8, by + 16))
+            p.drawLine(QPointF(ax1, by + bh), QPointF(ax1, by + bh - 22))
+            p.drawLine(QPointF(ax1, by + bh - 22), QPointF(ax2, by + bh - 22))
+            p.drawLine(QPointF(ax2, by + bh - 22), QPointF(ax2, by + bh))
+        elif kind == "float":
+            p.drawLine(QPointF(ax1, by + bh), QPointF(ax1, by + bh - 16)); p.drawLine(QPointF(ax1 - 8, by + bh - 16), QPointF(ax1 + 8, by + bh - 16))
+            p.drawLine(QPointF(ax1, by), QPointF(ax1, by + 26))
+            p.drawLine(QPointF(ax2, by), QPointF(ax2, by + bh))
+            p.drawLine(QPointF(ax1, by + 26), QPointF(ax2, by + 26))
+        _label(p, bx + 16, by - 14, 20, 14, "A", DARK_INK, 8); _label(p, bx + 58, by - 14, 20, 14, "B", DARK_INK, 8)
+        _label(p, bx + 16, by + bh + 1, 20, 14, "P", DARK_INK, 8); _label(p, bx + 58, by + bh + 1, 20, 14, "T", DARK_INK, 8)
+        _label(p, x + 8, 178, 154, 62, desc, DARK_INK, 8, False)
+    _pill(p, 400, 265, "Excavators use TANDEM center — bucket holds steady while engine idles lightly!", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
+
+
+def _draw_check_qev(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "CHECK, PILOT-OPERATED CHECK (POC) & QUICK EXHAUST VALVES", DARK_INK, 12)
+    boxes = [
+        (36, "1. Check Valve", "Free flow →\nBlocks reverse ←\nCracks at 0.2–5 bar", BLUE_FILL, BLUE_STROKE),
+        (288, "2. Pilot Check (POC)", "Add pilot port X!\nUnlocks reverse flow\nfor vertical holding!", AMBER_FILL, AMBER_STROKE),
+        (540, "3. Quick Exhaust (QEV)", "Mounted AT cylinder!\nDumps exhaust port 3\n→ 2× faster return!", GREEN_FILL, GREEN_STROKE),
+    ]
+    for idx, (x, ttl, body, bg, bd) in enumerate(boxes):
+        p.setBrush(bg); p.setPen(QPen(bd, 2.2))
+        p.drawRoundedRect(QRectF(x, 50, 224, 195), 12, 12)
+        _label(p, x + 4, 56, 216, 22, ttl, bd, 10)
+        p.setBrush(QColor("#FFFFFF")); p.setPen(QPen(DARK_INK, 2))
+        p.drawRoundedRect(QRectF(x + 42, 96, 140, 62), 8, 8)
+        p.setBrush(RED_STROKE if idx != 2 else GREEN_STROKE)
+        p.drawEllipse(QPointF(x + 112, 127), 12, 12)
+        if idx == 0:
+            _arrow(p, x + 16, 127, x + 64, 127, GREEN_STROKE, 2.8, 8)
+            _arrow(p, x + 162, 127, x + 208, 127, GREEN_STROKE, 2.8, 8)
+        elif idx == 1:
+            _arrow(p, x + 112, 182, x + 112, 158, AMBER_STROKE, 2.8, 8)
+            _pill(p, x + 112, 174, "X pilot", AMBER_FILL, DARK_INK, AMBER_STROKE, 7)
+        else:
+            _arrow(p, x + 112, 158, x + 112, 186, RED_STROKE, 3.0, 9)
+            _pill(p, x + 112, 174, "Port 3 → Muffler!", RED_FILL, RED_STROKE, RED_STROKE, 7)
+        _label(p, x + 10, 186, 204, 52, body, DARK_INK, 8, False)
+    _pill(p, 400, 265, "Always add a silencer/muffler on QEV exhaust port 3 (< 85 dBA safety!)", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+
+
+def _draw_pressure_valves(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "4 PRESSURE CONTROL VALVES — Know The Exact Difference!", DARK_INK, 12)
+    items = [
+        (36, "RELIEF\n(Safety)", "NC • Internal Drain\nDumps excess P → T\nProtects the PUMP!", RED_FILL, RED_STROKE),
+        (222, "REDUCING\n(Lower Branch)", "NO • External Drain L\nKeeps branch at lower\nsteady pressure!", BLUE_FILL, BLUE_STROKE),
+        (408, "SEQUENCE\n(Order A → B)", "NC • External Drain L\nOpens to Cyl B AFTER\nCyl A clamps tight!", AMBER_FILL, AMBER_STROKE),
+        (594, "COUNTERBALANCE\n(Hold Vertical)", "NC • Prevents drop\nHolds gravity load\nagainst hose burst!", GREEN_FILL, GREEN_STROKE),
+    ]
+    for x, ttl, body, bg, bd in items:
+        p.setBrush(bg); p.setPen(QPen(bd, 2.2))
+        p.drawRoundedRect(QRectF(x, 52, 170, 192), 12, 12)
+        _label(p, x + 4, 58, 162, 36, ttl, bd, 9)
+        p.setBrush(QColor("#FFFFFF")); p.setPen(QPen(DARK_INK, 2))
+        p.drawRect(QRectF(x + 48, 102, 74, 58))
+        _arrow(p, x + 66, 152, x + 104, 110, bd, 2.6, 8)
+        _label(p, x + 8, 168, 154, 68, body, DARK_INK, 8, False)
+    _pill(p, 400, 265, "Exam Gold:  Relief = Internal Drain   |   Reducing & Sequence = External Drain (L / Y)!", PURPLE_FILL, PURPLE_STROKE, PURPLE_STROKE, 9)
+
+
+def _draw_direct_indirect(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "DIRECT vs. INDIRECT PILOT ACTUATION", DARK_INK, 12)
+    # Direct
+    p.setBrush(AMBER_FILL); p.setPen(QPen(AMBER_STROKE, 2.2))
+    p.drawRoundedRect(QRectF(40, 50, 340, 195), 12, 12)
+    _label(p, 45, 58, 330, 22, "DIRECT (Small Cyl ≤ 32 mm)", AMBER_STROKE, 10)
+    _pill(p, 110, 140, "Pushbutton\n3/2 Valve", QColor("#FFFFFF"), DARK_INK, DARK_INK, 9)
+    _arrow(p, 165, 140, 245, 140, RED_STROKE, 4.0, 10)
+    _pill(p, 300, 140, "Cylinder\n1A1", BLUE_FILL, BLUE_STROKE, BLUE_STROKE, 9)
+    _label(p, 55, 186, 310, 48, "Full heavy cylinder air runs through button!\nSimple & cheap — slow on long hoses.", DARK_INK, 8, False)
+
+    # Indirect
+    p.setBrush(GREEN_FILL); p.setPen(QPen(GREEN_STROKE, 2.2))
+    p.drawRoundedRect(QRectF(420, 50, 340, 195), 12, 12)
+    _label(p, 425, 58, 330, 22, "INDIRECT PILOT (Big Cyl > 32 mm) ★", GREEN_STROKE, 10)
+    _pill(p, 485, 140, "Tiny Pilot\nButton", QColor("#FFFFFF"), DARK_INK, DARK_INK, 8)
+    _arrow(p, 535, 140, 585, 140, AMBER_STROKE, 2.0, 7)
+    _pill(p, 628, 140, "Main 5/2\nDCV", PURPLE_FILL, PURPLE_STROKE, PURPLE_STROKE, 8)
+    _arrow(p, 672, 140, 706, 140, RED_STROKE, 4.2, 10)
+    _pill(p, 730, 140, "Big\nCyl", BLUE_FILL, BLUE_STROKE, BLUE_STROKE, 8)
+    _label(p, 435, 186, 310, 48, "Thin 4 mm pilot signal shifts huge valve\nmounted right next to the cylinder = snappy!", DARK_INK, 8, False)
+    _pill(p, 400, 265, "Think of indirect control like a light-switch pilot controlling a big factory relay!", BLUE_FILL, BLUE_STROKE, BLUE_STROKE, 9)
+
+
+def _draw_sensors_switches(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "IEC 60617 / IS 12032 TERMINAL NUMBERS & CYLINDER SENSORS", DARK_INK, 12)
+    cards = [
+        (40, "Coil\nA1 – A2", "24V DC input\n+ flyback diode!", PURPLE_FILL, PURPLE_STROKE),
+        (225, "NO Contact\n13 – 14", "OPEN at rest\nCloses when ON", GREEN_FILL, GREEN_STROKE),
+        (410, "NC Contact\n11 – 12", "CLOSED at rest\nOpens when ON", RED_FILL, RED_STROKE),
+        (595, "T-Slot Reed\nSensor (1S1/1S2)", "Detects piston\nmagnet — NO wear!", BLUE_FILL, BLUE_STROKE),
+    ]
+    for x, ttl, body, bg, bd in cards:
+        p.setBrush(bg); p.setPen(QPen(bd, 2.2))
+        p.drawRoundedRect(QRectF(x, 60, 165, 165), 12, 12)
+        _label(p, x + 8, 76, 149, 44, ttl, bd, 11)
+        p.setBrush(QColor("#FFFFFF")); p.setPen(QPen(DARK_INK, 1.5))
+        p.drawRoundedRect(QRectF(x + 18, 134, 129, 72), 8, 8)
+        _label(p, x + 22, 144, 121, 52, body, DARK_INK, 9, False)
+    _pill(p, 400, 252, "Memory Trick:   3–4 = NO (door open!)   •   1–2 = NC (door closed!)   •   A1–A2 = Coil!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+
+
+def _draw_solenoids_timers(p: QPainter, w: float, h: float) -> None:
+    _label(p, 0, 8, w, 24, "SINGLE vs. DOUBLE SOLENOID  &  TON / TOF TIMING WAVEFORMS", DARK_INK, 12)
+    # Single vs Double
+    p.setBrush(AMBER_FILL); p.setPen(QPen(AMBER_STROKE, 2.2))
+    p.drawRoundedRect(QRectF(36, 48, 344, 98), 12, 12)
+    _label(p, 44, 54, 328, 22, "Single-Solenoid (Spring Return SR)", AMBER_STROKE, 10)
+    _label(p, 48, 80, 320, 58, "Power cut → spring snaps spool HOME!\nFail-safe release, needs K1 electrical latch.", DARK_INK, 9, False)
+
+    p.setBrush(BLUE_FILL); p.setPen(QPen(BLUE_STROKE, 2.2))
+    p.drawRoundedRect(QRectF(420, 48, 344, 98), 12, 12)
+    _label(p, 428, 54, 328, 22, "Double-Solenoid (Bistable Memory)", BLUE_STROKE, 10)
+    _label(p, 432, 80, 320, 58, "Power cut → HOLDS last position!\nOnly needs a brief pulse (beware overlap!).", DARK_INK, 9, False)
+
+    # TON timing chart
+    p.setBrush(GREEN_FILL); p.setPen(QPen(GREEN_STROKE, 2.2))
+    p.drawRoundedRect(QRectF(36, 162, 728, 100), 12, 12)
+    _label(p, 46, 168, 708, 20, "TON (On-Delay Timer) Waveform — waits Preset Time PT (e.g. 5 s dwell) before output Q turns ON!", GREEN_STROKE, 10)
+    # Input wave
+    p.setPen(QPen(BLUE_STROKE, 3.0))
+    p.drawPolyline(QPolygonF([QPointF(100, 212), QPointF(180, 212), QPointF(180, 194), QPointF(540, 194), QPointF(540, 212), QPointF(700, 212)]))
+    _label(p, 44, 194, 52, 20, "IN", BLUE_STROKE, 9)
+    # Output wave delayed
+    p.setPen(QPen(RED_STROKE, 3.0))
+    p.drawPolyline(QPolygonF([QPointF(100, 246), QPointF(340, 246), QPointF(340, 228), QPointF(540, 228), QPointF(540, 246), QPointF(700, 246)]))
+    _label(p, 44, 228, 52, 20, "Q", RED_STROKE, 9)
+    _pill(p, 260, 226, "PT = 5 s delay!", AMBER_FILL, DARK_INK, AMBER_STROKE, 8)
+
+
+MODULE_DIAGRAM_LIST: dict[str, list[str]] = {
+    "l1-m1": ["pascal"],
+    "l1-m2": ["continuity"],
+    "l1-m3": ["reynolds"],
+    "l1-m4": ["frl"],
+    "l2-m1": ["dcv_5_2", "neutral_centers"],
+    "l2-m2": ["cylinder", "pump_families"],
+    "l2-m3": ["logic", "check_qev"],
+    "l2-m4": ["accumulator", "pressure_valves"],
+    "l3-m1": ["meter_out"],
+    "l3-m2": ["direct_indirect"],
+    "l3-m3": ["sync_regen", "pressure_valves"],
+    "l3-m4": ["sync_regen"],
+    "l4-m1": ["ladder"],
+    "l4-m2": ["sensors_switches"],
+    "l4-m3": ["solenoids_timers", "dcv_5_2"],
+    "l4-m4": ["solenoids_timers"],
+    "l5-m1": ["cascade"],
+    "l5-m2": ["cascade"],
+    "l5-m3": ["accumulator"],
+    "l5-m4": ["cascade", "ladder"],
 }
+
+MODULE_DIAGRAM_KEY: dict[str, str] = {k: v[0] for k, v in MODULE_DIAGRAM_LIST.items()}
 
 
 class ModuleDiagramWidget(QWidget):
@@ -586,12 +791,19 @@ class ModuleDiagramWidget(QWidget):
             "reynolds": _draw_reynolds_vg,
             "frl": _draw_frl_cavitation,
             "dcv_5_2": _draw_dcv_5_2,
+            "neutral_centers": _draw_neutral_centers,
             "cylinder": _draw_cylinder_cutaway,
+            "pump_families": _draw_pump_families,
             "logic": _draw_logic_valves,
+            "check_qev": _draw_check_qev,
             "accumulator": _draw_accumulator,
+            "pressure_valves": _draw_pressure_valves,
             "meter_out": _draw_meter_in_out,
+            "direct_indirect": _draw_direct_indirect,
             "sync_regen": _draw_sync_regen,
             "ladder": _draw_ladder_latch,
+            "sensors_switches": _draw_sensors_switches,
+            "solenoids_timers": _draw_solenoids_timers,
             "cascade": _draw_cascade_plc,
         }.get(self.diagram_key, _draw_pascal_law)
 
