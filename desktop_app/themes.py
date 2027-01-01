@@ -171,8 +171,8 @@ def build_stylesheet(t: Theme) -> str:
     QMainWindow, QWidget {{
         background-color: {t.bg_app};
         color: {t.text};
-        font-family: "Ubuntu", "Lato", "Noto Sans", "Segoe UI", sans-serif;
-        font-size: 13px;
+        font-family: "Lato", "Noto Sans", "Ubuntu", sans-serif;
+        font-size: 13.5px;
     }}
     QLabel, QCheckBox {{
         background-color: transparent;
@@ -343,13 +343,14 @@ def build_stylesheet(t: Theme) -> str:
         color: {t.text_muted};
     }}
     QLabel#Title {{
-        font-size: 22px;
+        font-size: 24px;
         font-weight: 800;
         color: {t.text};
+        letter-spacing: -0.3px;
     }}
     QLabel#SectionTitle {{
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 15.5px;
+        font-weight: 800;
         color: {t.text};
     }}
     QLabel#Badge {{

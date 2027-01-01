@@ -40,12 +40,15 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from .atlas_data import ATLAS_ENTRIES, AtlasDiagramWidget
 from .deep_facts import DEEP_FACTS
 from .diagrams import MODULE_DIAGRAM_LIST, ModuleDiagramWidget
+from .examples_bank import EXTRA_WORKED_EXAMPLES
 from .fun_content import MODULE_GUIDES, SHORT_ANSWER_QUESTIONS, latex_to_readable
 from .math_render import clean_rich_text, render_equation_pixmap, sympy_rearranged_forms
 from .mastery_ladder import MASTERY_LADDERS
 from .plots import MODULE_PLOT_MAP, get_plot_pixmap
+from .qa_assistant import answer_any_question, generate_context_questions
 from .textbook_content import CHAPTER_EXTRAS
 from .online_service import (
     CheckResult,
@@ -191,6 +194,7 @@ class FluidLabWindow(QMainWindow):
         nav_items = [
             ("home", "🏠  Home"),
             ("learn", "📚  Learn (5 Levels)"),
+            ("atlas", "🧭  Cylinders && DCVs"),
             ("sim", "⚡  Simulator Lab"),
             ("practice", "🧠  Practice && Q&&A"),
             ("calc", "🧮  Quick Calculators"),
@@ -229,6 +233,9 @@ class FluidLabWindow(QMainWindow):
         self.learn_page = QWidget()
         self.pages["learn"] = self.learn_page
 
+        self.atlas_page = QWidget()
+        self.pages["atlas"] = _scroll_wrap(self.atlas_page)
+
         self.sim_tab = SimulatorTab(self.theme, self.presets)
         self.pages["sim"] = self.sim_tab
 
@@ -244,12 +251,13 @@ class FluidLabWindow(QMainWindow):
         self.settings_page = QWidget()
         self.pages["settings"] = _scroll_wrap(self.settings_page)
 
-        for key in ("home", "learn", "sim", "practice", "calc", "labs", "settings"):
+        for key in ("home", "learn", "atlas", "sim", "practice", "calc", "labs", "settings"):
             self.stack.addWidget(self.pages[key])
 
         outer.addWidget(self.stack, 1)
 
         self._build_learn_ui()
+        self._build_atlas_ui()
         self._build_practice_ui()
         self._build_calc_ui()
         self._build_labs_ui()
@@ -927,22 +935,26 @@ class FluidLabWindow(QMainWindow):
             self._show_check_result(res)
         elif kind == "gen_q":
             self.gen_btn.setEnabled(True)
-            self.gen_btn.setText("🌐 Get New Q&&A (No Key!)")
-            if isinstance(payload, dict):
-                if payload.get("ok"):
-                    qid = f"web-{random.randint(1000,9999)}"
+            self.gen_btn.setText("🌐 Generate 3 Fluid-Power Qs")
+            if isinstance(payload, list) and payload:
+                for qobj in payload:
+                    qid = f"ctx-{random.randint(1000,9999)}"
                     self.store.save_custom_question(
-                        qid, payload["topic"], payload["question"], payload["model_answer"], payload["keywords"]
+                        qid, qobj["topic"], qobj["question"], qobj["model_answer"], qobj["keywords"]
                     )
-                    qs = self._all_short_questions()
-                    self.short_idx = len(qs) - 1
-                    self._render_short_q()
-                    QMessageBox.information(
-                        self, "New Q&A Saved Offline! 🎉",
-                        f"Fetched from live web (NO API key needed!):\n\n{payload['question']}\n\nSaved to your local database so you can practice anytime!"
-                    )
-                else:
-                    QMessageBox.warning(self, "Online Q&A", payload.get("error", "Could not fetch right now."))
+                qs = self._all_short_questions()
+                self.short_idx = len(qs) - len(payload)
+                self._render_short_q()
+                QMessageBox.information(
+                    self, "3 Context-Aware Q&As Added! 🎉",
+                    f"Generated {len(payload)} Fluid Power / Pneumatic / Hydraulic questions and saved them to your local DB!"
+                )
+            else:
+                QMessageBox.warning(self, "Online Q&A", "Could not generate questions right now.")
+        elif kind == "ask_ans":
+            self.ask_btn.setEnabled(True)
+            self.ask_btn.setText("💡 Answer + Diagram!")
+            self._render_ask_answer(payload)
 
     # ---------- PAGE 3: PRACTICE & TYPED ANSWER CHECKER ----------
     def _build_practice_ui(self) -> None:
@@ -988,7 +1000,7 @@ class FluidLabWindow(QMainWindow):
         next_b.clicked.connect(lambda: self._step_short(1))
         self.sa_count_lbl = QLabel("1 / 7")
         self.sa_count_lbl.setObjectName("Badge")
-        self.gen_btn = QPushButton("🌐 Get New Q&&A (No Key!)")
+        self.gen_btn = QPushButton("🌐 Generate 3 Fluid-Power Qs")
         self.gen_btn.clicked.connect(self._generate_online_q)
         web_btn = QPushButton("🔎 Search Google")
         web_btn.clicked.connect(lambda: open_google_search(f"{self._all_short_questions()[self.short_idx]['question']}"))
@@ -1054,6 +1066,63 @@ class FluidLabWindow(QMainWindow):
         sa_lay.addStretch()
 
         tabs.addTab(_scroll_wrap(sa_host), "✍️ Typed Answer Checker (Offline + Online)")
+        # Tab C: ASK ANY QUESTION -> Long Point-Wise Answer + Auto-Matched Diagram!
+        ask_host = QWidget()
+        ask_lay = QVBoxLayout(ask_host)
+        ask_lay.setContentsMargins(16, 14, 16, 14)
+        ask_lay.setSpacing(10)
+
+        ask_hdr = QLabel("<b>💬  Ask Any Fluid Power Question → Long Point-Wise Answer + Matching Diagram!</b>")
+        ask_hdr.setStyleSheet("font-size: 14px;")
+        ask_lay.addWidget(ask_hdr)
+
+        in_row = QHBoxLayout()
+        self.ask_input = QLineEdit()
+        self.ask_input.setPlaceholderText("Ask e.g.: How does air move in a 5/2 valve?  or  Explain tandem cylinder vs double acting...")
+        self.ask_input.returnPressed.connect(self._run_ask_question)
+        self.ask_btn = QPushButton("💡 Answer + Diagram!")
+        self.ask_btn.setObjectName("PrimaryBtn")
+        self.ask_btn.clicked.connect(self._run_ask_question)
+        in_row.addWidget(self.ask_input, 1)
+        in_row.addWidget(self.ask_btn)
+        ask_lay.addLayout(in_row)
+
+        self.ask_result_w = QWidget()
+        self.ask_result_lay = QVBoxLayout(self.ask_result_w)
+        self.ask_result_lay.setSpacing(10)
+        ask_lay.addWidget(_scroll_wrap(self.ask_result_w), 1)
+        tabs.addTab(ask_host, "💬 Ask Any Question (+ Diagram)")
+
+        # Tab D: Extra Solved Worked Examples Bank!
+        ex_host = QWidget()
+        ex_lay = QVBoxLayout(ex_host)
+        ex_lay.setContentsMargins(16, 14, 16, 14)
+        ex_lay.setSpacing(12)
+        ex_lay.addWidget(QLabel("<b>📝  Extra Step-by-Step Worked Numericals (Levels 1–5)</b>"))
+        for ex in EXTRA_WORKED_EXAMPLES:
+            ec = QFrame()
+            ec.setObjectName("Card")
+            el = QVBoxLayout(ec)
+            el.setContentsMargins(16, 12, 16, 12)
+            el.setSpacing(4)
+            eh = QLabel(f"Level {ex['level']}  •  {ex['title']}")
+            eh.setObjectName("Badge")
+            el.addWidget(eh)
+            eg = QLabel(clean_rich_text(f"<b>Given:</b>  {ex['given']}"))
+            eg.setTextFormat(Qt.TextFormat.RichText); eg.setWordWrap(True); el.addWidget(eg)
+            for st in ex["steps"]:
+                sl = QLabel(clean_rich_text(st))
+                sl.setTextFormat(Qt.TextFormat.RichText); sl.setWordWrap(True)
+                sl.setStyleSheet("padding-left: 10px; font-size: 12.5px;")
+                el.addWidget(sl)
+            ea = QLabel(clean_rich_text(f"✅  {ex['answer']}"))
+            ea.setTextFormat(Qt.TextFormat.RichText); ea.setWordWrap(True)
+            ea.setStyleSheet(f"color:{self.theme.success}; font-weight:800; margin-top:4px;")
+            el.addWidget(ea)
+            ex_lay.addWidget(ec)
+        ex_lay.addStretch()
+        tabs.addTab(_scroll_wrap(ex_host), f"📝 Worked Examples ({len(EXTRA_WORKED_EXAMPLES)})")
+
         root.addWidget(tabs)
 
     def _filter_mcqs(self, lv: int) -> None:
@@ -1183,21 +1252,129 @@ class FluidLabWindow(QMainWindow):
         self.sa_fb_body.setText(f"Key concepts: {', '.join(k.split('|')[0] for k in q.get('keywords', []))}")
         self.sa_fb_model.setText(q["model_answer"])
 
+    def _run_ask_question(self) -> None:
+        q = self.ask_input.text().strip()
+        if not q:
+            return
+        self.ask_btn.setEnabled(False)
+        self.ask_btn.setText("⏳ Thinking...")
+
+        def worker():
+            ans = answer_any_question(q)
+            self._online_result.emit("ask_ans", ans)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _render_ask_answer(self, ans: dict[str, Any]) -> None:
+        _clear_layout(self.ask_result_lay)
+        hdr = QLabel(f"📘  {ans['title']}")
+        hdr.setObjectName("SectionTitle")
+        self.ask_result_lay.addWidget(hdr)
+
+        src = QLabel(f"Source: {ans['source_note']}")
+        src.setObjectName("BadgeOk")
+        self.ask_result_lay.addWidget(src, alignment=Qt.AlignmentFlag.AlignLeft)
+
+        # Matching labeled diagram!
+        self.ask_result_lay.addWidget(ModuleDiagramWidget(ans["diagram_key"], self.theme, height_px=270))
+
+        # Structured point-wise breakdown card
+        pc = QFrame()
+        pc.setObjectName("Card")
+        pl = QVBoxLayout(pc)
+        pl.setContentsMargins(18, 14, 18, 14)
+        pl.setSpacing(6)
+        pl.addWidget(QLabel("<b>Point-Wise Explanation:</b>"))
+        for idx, pt in enumerate(ans["points"], 1):
+            lb = QLabel(clean_rich_text(f"<b>{idx}.</b>  {pt}"))
+            lb.setTextFormat(Qt.TextFormat.RichText)
+            lb.setWordWrap(True)
+            lb.setStyleSheet("font-size: 13px;")
+            pl.addWidget(lb)
+        if ans.get("live_extra"):
+            ex_l = QLabel(clean_rich_text(f"<b>🌐 Additional Live Web Context:</b>  {ans['live_extra'][:650]}"))
+            ex_l.setTextFormat(Qt.TextFormat.RichText)
+            ex_l.setWordWrap(True)
+            ex_l.setStyleSheet(f"margin-top:8px; padding:10px; background:{self.theme.accent_soft}; border-radius:8px; font-size:12px;")
+            pl.addWidget(ex_l)
+        self.ask_result_lay.addWidget(pc)
+        self.ask_result_lay.addStretch()
+
+    def _build_atlas_ui(self) -> None:
+        lay = QVBoxLayout(self.atlas_page)
+        lay.setContentsMargins(24, 18, 24, 28)
+        lay.setSpacing(14)
+
+        t = QLabel("🧭  Complete Cylinders & DCVs Airflow Atlas (From Your PDFs!)")
+        t.setObjectName("Title")
+        sub = QLabel("Every single cylinder & directional control valve from UNIT-1 & UNIT-2 — with cutaway diagrams showing EXACTLY how air/oil moves!")
+        sub.setObjectName("Muted")
+        sub.setWordWrap(True)
+        lay.addWidget(t)
+        lay.addWidget(sub)
+
+        for entry in ATLAS_ENTRIES:
+            card = QFrame()
+            card.setObjectName("Card")
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(18, 14, 18, 14)
+            cl.setSpacing(8)
+            hr = QHBoxLayout()
+            kb = QLabel(f"{entry['kind']}  •  {entry['pdf_ref']}")
+            kb.setObjectName("BadgeWarm" if entry["kind"] == "DCV" else "Badge")
+            nt = QLabel(entry["name"])
+            nt.setObjectName("SectionTitle")
+            hr.addWidget(kb)
+            hr.addWidget(nt)
+            hr.addStretch()
+            cl.addLayout(hr)
+
+            cl.addWidget(AtlasDiagramWidget(entry["id"]))
+
+            flow_row = QHBoxLayout()
+            f_in = QFrame()
+            f_in.setStyleSheet(f"background:{self.theme.danger_soft}; border:1px solid {self.theme.danger}; border-radius:8px;")
+            fil = QVBoxLayout(f_in); fil.setContentsMargins(10, 7, 10, 7)
+            lbl_in = QLabel(clean_rich_text(f"<b>🔴 Supply / Extend Path:</b>  {entry['air_in']}"))
+            lbl_in.setTextFormat(Qt.TextFormat.RichText); lbl_in.setWordWrap(True)
+            lbl_in.setStyleSheet("font-size:12px; border:none; background:transparent;")
+            fil.addWidget(lbl_in)
+
+            f_out = QFrame()
+            f_out.setStyleSheet(f"background:{self.theme.accent_soft}; border:1px solid {self.theme.accent}; border-radius:8px;")
+            fol = QVBoxLayout(f_out); fol.setContentsMargins(10, 7, 10, 7)
+            lbl_out = QLabel(clean_rich_text(f"<b>🔵 Return / Retract Path:</b>  {entry['air_out']}"))
+            lbl_out.setTextFormat(Qt.TextFormat.RichText); lbl_out.setWordWrap(True)
+            lbl_out.setStyleSheet("font-size:12px; border:none; background:transparent;")
+            fol.addWidget(lbl_out)
+
+            flow_row.addWidget(f_in, 1)
+            flow_row.addWidget(f_out, 1)
+            cl.addLayout(flow_row)
+
+            for pt in entry["points"]:
+                plb = QLabel(clean_rich_text(f"  •  {pt}"))
+                plb.setTextFormat(Qt.TextFormat.RichText); plb.setWordWrap(True)
+                plb.setStyleSheet("font-size: 12.5px;")
+                cl.addWidget(plb)
+            lay.addWidget(card)
+        lay.addStretch()
+
     def _generate_online_q(self) -> None:
         from PyQt6.QtWidgets import QInputDialog
         topic, ok = QInputDialog.getText(
             self,
-            "🌐 Fetch Free Online Q&A (No API Key!)",
-            "Enter any fluid power, valve, pump, or PLC topic:\n(e.g., hydraulic accumulator, cavitation, PLC scan cycle, shuttle valve)",
-            text="hydraulic accumulator",
+            "🌐 Generate 3 Context-Aware Fluid-Power Questions",
+            "Enter any pneumatic / hydraulic / PLC topic:\n(e.g., tandem cylinder, 5/2 DCV, meter-out, accumulator, cavitation)",
+            text="tandem cylinder",
         )
         if not ok or not topic.strip():
             return
         self.gen_btn.setEnabled(False)
-        self.gen_btn.setText("⏳ Fetching from Web...")
+        self.gen_btn.setText("⏳ Generating 3 Qs...")
 
         def worker():
-            res = fetch_keyless_qa_from_web(topic.strip())
+            res = generate_context_questions(topic.strip())
             self._online_result.emit("gen_q", res)
 
         threading.Thread(target=worker, daemon=True).start()
