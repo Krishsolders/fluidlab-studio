@@ -477,8 +477,7 @@ class FluidLabWindow(QMainWindow):
         guide = MODULE_GUIDES.get(mod["id"], {})
         state = self.store.get_module(mod["id"])
 
-        # Header + Action buttons
-        top = QHBoxLayout()
+        # Header + Action buttons (two clean rows so badges never clip!)
         badges = QHBoxLayout()
         b_lv = QLabel(f"Level {lv['level']}")
         b_lv.setObjectName("Badge")
@@ -488,26 +487,26 @@ class FluidLabWindow(QMainWindow):
             sb.setObjectName("BadgeWarm")
             badges.addWidget(sb)
         badges.addStretch()
-        top.addLayout(badges, 1)
-
-        btn_online = QPushButton("🌐 Dig Deeper Online")
-        btn_online.clicked.connect(lambda: self._open_online_lookup(mod["title"]))
-        top.addWidget(btn_online)
-
-        btn_bm = QPushButton("★ Saved" if state["bookmarked"] else "☆ Bookmark")
-        btn_bm.clicked.connect(lambda: self._toggle_bookmark(mod["id"]))
-        top.addWidget(btn_bm)
-
-        btn_done = QPushButton("✅ Learned!" if state["completed"] else "Mark Learned (+25 XP)")
-        btn_done.setObjectName("SuccessBtn" if not state["completed"] else "")
-        btn_done.clicked.connect(lambda: self._mark_learned(mod["id"]))
-        top.addWidget(btn_done)
-        self.learn_content_lay.addLayout(top)
+        self.learn_content_lay.addLayout(badges)
 
         title = QLabel(f"{guide.get('emoji', '📖')}  {mod['title']}")
         title.setObjectName("Title")
         title.setWordWrap(True)
         self.learn_content_lay.addWidget(title)
+
+        actions = QHBoxLayout()
+        btn_online = QPushButton("🌐 Dig Deeper Online")
+        btn_online.clicked.connect(lambda: self._open_online_lookup(mod["title"]))
+        btn_bm = QPushButton("★ Saved" if state["bookmarked"] else "☆ Bookmark")
+        btn_bm.clicked.connect(lambda: self._toggle_bookmark(mod["id"]))
+        btn_done = QPushButton("✅ Learned!" if state["completed"] else "Mark Learned (+25 XP)")
+        btn_done.setObjectName("SuccessBtn" if not state["completed"] else "")
+        btn_done.clicked.connect(lambda: self._mark_learned(mod["id"]))
+        actions.addWidget(btn_online)
+        actions.addWidget(btn_bm)
+        actions.addWidget(btn_done)
+        actions.addStretch()
+        self.learn_content_lay.addLayout(actions)
 
         # Fun TL;DR + Everyday Analogy!
         if guide:
