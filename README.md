@@ -26,7 +26,22 @@ data/labs/               # Pluggable lab manifests + lab_schema.json
 docs/                    # Architecture, PLC roadmap, extending labs, standards ref
 ```
 
-## Quick Start
+## Quick Start (One Python Command — Native Desktop App!)
+
+Download/clone the repo and run **one script**:
+```bash
+python3 run_fluidlab.py
+```
+This opens a real, bright, interactive **PyQt6 native desktop window** (no browser, no localhost server!):
+- **4 cheerful themes:** `☀️ Solar Lab` (default daylight), `🌿 Studio Mint`, `📐 Drafting Table`, `🌇 Cozy Dusk`.
+- **Saved progress:** XP, rank badges, streaks, completed modules, bookmarks, personal notes, MCQ history, and typed-answer attempts stored locally in SQLite (`~/.fluidlab_studio/progress.db`).
+- **Offline-first + Optional Online Boost:** Works 100% offline, with built-in buttons to toggle online mode for **Wikipedia deep-dive reading**, **AI-graded typed answers**, and **fresh generated practice questions** (Gemini / OpenAI-compatible / local Ollama).
+
+If PyQt6 isn't installed on another machine yet: `pip install PyQt6`.
+
+---
+
+## Developer / Optional Rust Engine & Web Bundle
 
 ### 1. Run Rust core unit tests
 ```bash
@@ -38,12 +53,11 @@ cargo test
 python3 scripts/ingest_pdfs.py --source "/run/media/krishna/Remain_ssd/Fluid project" --output data/seed
 ```
 
-### 3. Build or preview the frontend
+### 3. Build or preview the optional Tauri/Vite frontend
 ```bash
 cd frontend
 npm install
 npm run build        # TypeScript check + Vite production bundle
-npm run dev          # Live browser preview on http://localhost:5173
 ```
 
 ### 4. Build the Tauri v2 desktop app (Ubuntu / Debian)

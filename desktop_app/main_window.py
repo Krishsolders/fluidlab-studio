@@ -1,0 +1,1198 @@
+"""
+Main native PyQt6 window for FluidLab Studio.
+Cheerful, readable, fun to use, 100% offline-first with optional Online Boost!
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import threading
+from pathlib import Path
+from typing import Any
+
+from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QDialog,
+    QDoubleSpinBox,
+    QFileDialog,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QMainWindow,
+    QMessageBox,
+    QPlainTextEdit,
+    QProgressBar,
+    QPushButton,
+    QScrollArea,
+    QSpinBox,
+    QStackedWidget,
+    QTableWidget,
+    QTableWidgetItem,
+    QTabWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from .fun_content import MODULE_GUIDES, SHORT_ANSWER_QUESTIONS, latex_to_readable
+from .online_service import (
+    CheckResult,
+    call_ai_tutor,
+    check_answer_offline,
+    check_answer_online,
+    fetch_wikipedia_summary,
+)
+from .sim_widget import SimulatorTab
+from .storage import ProgressStore, rank_for_xp
+from .themes import DEFAULT_THEME, THEMES, Theme, build_stylesheet
+
+
+def _scroll_wrap(inner: QWidget) -> QScrollArea:
+    sa = QScrollArea()
+    sa.setWidgetResizable(True)
+    sa.setWidget(inner)
+    return sa
+
+
+def _clear_layout(lay) -> None:
+    while lay.count():
+        item = lay.takeAt(0)
+        w = item.widget()
+        if w is not None:
+            w.hide()
+            w.setParent(None)
+            w.deleteLater()
+        elif item.layout() is not None:
+            _clear_layout(item.layout())
+
+
+class FluidLabWindow(QMainWindow):
+    _online_result = pyqtSignal(str, object)
+
+    def __init__(self, repo_root: Path) -> None:
+        super().__init__()
+        self.repo_root = repo_root
+        self.store = ProgressStore()
+        saved_theme = self.store.get_setting("theme", DEFAULT_THEME)
+        self.theme: Theme = THEMES.get(saved_theme, THEMES[DEFAULT_THEME])
+
+        # Load local JSON data (offline-first!)
+        self.curriculum = self._load_json(repo_root / "data/seed/curriculum.json", {"levels": []})
+        self.levels: list[dict[str, Any]] = self.curriculum.get("levels", [])
+        self.mcqs: list[dict[str, Any]] = self._load_json(repo_root / "data/seed/mcqs.json", [])
+        self.presets: list[dict[str, Any]] = self._load_json(repo_root / "data/presets/presets.json", [])
+        self.labs: list[dict[str, Any]] = self._discover_labs(repo_root / "data/labs")
+
+        self.active_level = 1
+        self.active_module_id = "l1-m1"
+        self.mcq_filter = 0
+        self.mcq_order = list(self.mcqs)
+        self.short_idx = 0
+        self.nav_buttons: dict[str, QPushButton] = {}
+        self.active_page = "home"
+
+        self.setWindowTitle("FluidLab Studio — Fun Fluid Power & Automation Lab")
+        self.resize(1320, 840)
+        self.setMinimumSize(1020, 660)
+
+        self._online_result.connect(self._handle_online_result)
+        self._build_shell()
+        self.apply_theme(self.theme.key)
+        self._switch_page("home")
+
+    def _load_json(self, path: Path, default: Any) -> Any:
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return default
+
+    def _discover_labs(self, labs_dir: Path) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        if not labs_dir.exists():
+            return out
+        for p in sorted(labs_dir.glob("*.json")):
+            if p.name == "lab_schema.json":
+                continue
+            data = self._load_json(p, None)
+            if isinstance(data, dict) and "title" in data:
+                out.append(data)
+        return out
+
+    def _all_short_questions(self) -> list[dict[str, Any]]:
+        return list(SHORT_ANSWER_QUESTIONS) + self.store.list_custom_questions()
+
+    def _build_shell(self) -> None:
+        central = QWidget()
+        self.setCentralWidget(central)
+        outer = QHBoxLayout(central)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+
+        # Left cheerful sidebar
+        sidebar = QFrame()
+        sidebar.setObjectName("Sidebar")
+        sidebar.setFixedWidth(236)
+        sb = QVBoxLayout(sidebar)
+        sb.setContentsMargins(14, 16, 14, 14)
+        sb.setSpacing(8)
+
+        brand_row = QHBoxLayout()
+        logo = QLabel("💧")
+        logo.setStyleSheet("font-size: 26px;")
+        brand_col = QVBoxLayout()
+        brand_col.setSpacing(0)
+        b_name = QLabel("FluidLab Studio")
+        b_name.setStyleSheet("font-size: 16px; font-weight: 800;")
+        b_sub = QLabel("ISO 1219 • BIS IS 7513")
+        b_sub.setObjectName("Muted")
+        b_sub.setStyleSheet("font-size: 11px;")
+        brand_col.addWidget(b_name)
+        brand_col.addWidget(b_sub)
+        brand_row.addWidget(logo)
+        brand_row.addLayout(brand_col, 1)
+        sb.addLayout(brand_row)
+
+        # Compact XP & Rank card
+        self.rank_card = QFrame()
+        self.rank_card.setObjectName("CardAlt")
+        rc = QVBoxLayout(self.rank_card)
+        rc.setContentsMargins(10, 8, 10, 8)
+        rc.setSpacing(4)
+        self.rank_lbl = QLabel("🔧 Apprentice Wrench")
+        self.rank_lbl.setStyleSheet("font-weight: 700; font-size: 12px;")
+        self.xp_lbl = QLabel("0 XP  •  🔥 1 day streak")
+        self.xp_lbl.setObjectName("Muted")
+        self.xp_lbl.setStyleSheet("font-size: 11px;")
+        self.xp_bar = QProgressBar()
+        self.xp_bar.setTextVisible(False)
+        rc.addWidget(self.rank_lbl)
+        rc.addWidget(self.xp_lbl)
+        rc.addWidget(self.xp_bar)
+        sb.addWidget(self.rank_card)
+
+        sb.addSpacing(4)
+        nav_items = [
+            ("home", "🏠  Home"),
+            ("learn", "📚  Learn (5 Levels)"),
+            ("sim", "⚡  Simulator Lab"),
+            ("practice", "🧠  Practice && Q&&A"),
+            ("calc", "🧮  Quick Calculators"),
+            ("labs", "🧪  Hands-On Labs"),
+            ("settings", "🌐  Online && Themes"),
+        ]
+        for key, label in nav_items:
+            btn = QPushButton(label)
+            btn.setObjectName("NavBtn")
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn.clicked.connect(lambda _checked=False, k=key: self._switch_page(k))
+            self.nav_buttons[key] = btn
+            sb.addWidget(btn)
+
+        sb.addStretch()
+
+        # Quick theme pill & online status badge
+        self.online_pill = QLabel("● Offline Ready")
+        self.online_pill.setObjectName("BadgeOk")
+        self.online_pill.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        sb.addWidget(self.online_pill)
+
+        quick_theme = QPushButton("🎨 Switch Theme")
+        quick_theme.clicked.connect(self._cycle_theme)
+        sb.addWidget(quick_theme)
+
+        outer.addWidget(sidebar)
+
+        # Page stack
+        self.stack = QStackedWidget()
+        self.pages: dict[str, QWidget] = {}
+
+        self.home_page = QWidget()
+        self.pages["home"] = _scroll_wrap(self.home_page)
+
+        self.learn_page = QWidget()
+        self.pages["learn"] = self.learn_page
+
+        self.sim_tab = SimulatorTab(self.theme, self.presets)
+        self.pages["sim"] = self.sim_tab
+
+        self.practice_page = QWidget()
+        self.pages["practice"] = self.practice_page
+
+        self.calc_page = QWidget()
+        self.pages["calc"] = _scroll_wrap(self.calc_page)
+
+        self.labs_page = QWidget()
+        self.pages["labs"] = _scroll_wrap(self.labs_page)
+
+        self.settings_page = QWidget()
+        self.pages["settings"] = _scroll_wrap(self.settings_page)
+
+        for key in ("home", "learn", "sim", "practice", "calc", "labs", "settings"):
+            self.stack.addWidget(self.pages[key])
+
+        outer.addWidget(self.stack, 1)
+
+        self._build_learn_ui()
+        self._build_practice_ui()
+        self._build_calc_ui()
+        self._build_labs_ui()
+        self._build_settings_ui()
+        self._refresh_xp_widgets()
+
+    def apply_theme(self, theme_key: str) -> None:
+        if theme_key not in THEMES:
+            theme_key = DEFAULT_THEME
+        self.theme = THEMES[theme_key]
+        self.store.set_setting("theme", theme_key)
+        self.setStyleSheet(build_stylesheet(self.theme))
+        self.sim_tab.apply_theme(self.theme)
+        self._update_online_pill()
+        if self.active_page == "home":
+            self._render_home()
+
+    def _cycle_theme(self) -> None:
+        keys = list(THEMES.keys())
+        nxt = keys[(keys.index(self.theme.key) + 1) % len(keys)]
+        self.apply_theme(nxt)
+
+    def _is_online_enabled(self) -> bool:
+        return self.store.get_setting("online_enabled", "0") == "1"
+
+    def _update_online_pill(self) -> None:
+        if self._is_online_enabled():
+            self.online_pill.setText("🌐 Online Boost ON")
+            self.online_pill.setObjectName("Badge")
+        else:
+            self.online_pill.setText("● Offline Ready")
+            self.online_pill.setObjectName("BadgeOk")
+        self.online_pill.style().unpolish(self.online_pill)
+        self.online_pill.style().polish(self.online_pill)
+
+    def _refresh_xp_widgets(self) -> None:
+        xp = self.store.get_xp()
+        streak = self.store.get_streak()
+        rank, emoji, floor, nxt = rank_for_xp(xp)
+        self.rank_lbl.setText(f"{emoji} {rank}")
+        self.xp_lbl.setText(f"{xp} XP  •  🔥 {streak}d streak")
+        self.xp_bar.setRange(0, max(1, nxt - floor))
+        self.xp_bar.setValue(min(nxt - floor, xp - floor))
+
+    def _switch_page(self, key: str) -> None:
+        self.active_page = key
+        for k, btn in self.nav_buttons.items():
+            btn.setObjectName("NavBtnActive" if k == key else "NavBtn")
+            btn.style().unpolish(btn)
+            btn.style().polish(btn)
+        if key == "home":
+            self._render_home()
+        elif key == "learn":
+            self._render_learn_content()
+        elif key == "practice":
+            self._render_mcqs()
+            self._render_short_q()
+        self.stack.setCurrentWidget(self.pages[key])
+
+    # ---------- PAGE 1: HOME DASHBOARD ----------
+    def _render_home(self) -> None:
+        if self.home_page.layout() is None:
+            QVBoxLayout(self.home_page)
+        lay = self.home_page.layout()
+        _clear_layout(lay)
+        lay.setContentsMargins(28, 24, 28, 28)
+        lay.setSpacing(18)
+
+        # Cheerful Hero Card
+        hero = QFrame()
+        hero.setObjectName("FormulaCard")
+        hl = QHBoxLayout(hero)
+        hl.setContentsMargins(22, 18, 22, 18)
+        left = QVBoxLayout()
+        title = QLabel("Welcome back, Future Automation Wizard! 👋")
+        title.setObjectName("Title")
+        sub = QLabel(
+            "Engineering is hard enough — learning hydraulics, pneumatics & PLCs should feel clear, "
+            "visual, and actually fun. Every level is open right now, zero locks!"
+        )
+        sub.setWordWrap(True)
+        sub.setStyleSheet("font-size: 13px;")
+        btn_row = QHBoxLayout()
+        b_sim = QPushButton("⚡ Play in Simulator")
+        b_sim.setObjectName("PrimaryBtn")
+        b_sim.clicked.connect(lambda: self._switch_page("sim"))
+        b_learn = QPushButton("📚 Jump to Lessons")
+        b_learn.clicked.connect(lambda: self._switch_page("learn"))
+        b_qa = QPushButton("🧠 Practice && Check Answers")
+        b_qa.clicked.connect(lambda: self._switch_page("practice"))
+        btn_row.addWidget(b_sim)
+        btn_row.addWidget(b_learn)
+        btn_row.addWidget(b_qa)
+        btn_row.addStretch()
+        left.addWidget(title)
+        left.addWidget(sub)
+        left.addSpacing(6)
+        left.addLayout(btn_row)
+        hl.addLayout(left, 1)
+        lay.addWidget(hero)
+
+        # Stats Row
+        right_m, total_m = self.store.mcq_stats()
+        stats_grid = QGridLayout()
+        stats_grid.setSpacing(12)
+        stat_items = [
+            ("📚", f"{self.store.completed_count()} / 20", "Modules Learned", "BadgeOk"),
+            ("🧠", f"{right_m} / {max(total_m, len(self.mcqs))}", "MCQs Solved", "Badge"),
+            ("✍️", str(self.store.typed_attempts_count()), "Typed Answers Checked", "BadgeWarm"),
+            ("🔥", f"{self.store.get_streak()} day(s)", "Study Streak", "BadgeWarm"),
+        ]
+        for col, (ico, val, lbl, badge) in enumerate(stat_items):
+            card = QFrame()
+            card.setObjectName("Card")
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(16, 14, 16, 14)
+            v = QLabel(f"{ico}  {val}")
+            v.setStyleSheet("font-size: 20px; font-weight: 800;")
+            lb = QLabel(lbl)
+            lb.setObjectName(badge)
+            lb.setMaximumWidth(170)
+            cl.addWidget(v)
+            cl.addWidget(lb)
+            stats_grid.addWidget(card, 0, col)
+        lay.addLayout(stats_grid)
+
+        # Open 5 Levels Grid
+        sec = QLabel("🗺️  Pick Any Level — All 5 Are Open!")
+        sec.setObjectName("SectionTitle")
+        lay.addWidget(sec)
+
+        lvl_colors = ["💧", "⚙️", "🔄", "🔌", "🚀"]
+        grid = QGridLayout()
+        grid.setSpacing(14)
+        for idx, lv in enumerate(self.levels):
+            card = QFrame()
+            card.setObjectName("Card")
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(16, 14, 16, 14)
+            cl.setSpacing(6)
+            top = QHBoxLayout()
+            badge = QLabel(f"{lvl_colors[idx % 5]}  LEVEL {lv['level']}")
+            badge.setObjectName("Badge")
+            done_in_lv = sum(1 for m in lv["modules"] if self.store.get_module(m["id"])["completed"])
+            cnt = QLabel(f"{done_in_lv}/{len(lv['modules'])} done")
+            cnt.setObjectName("Muted")
+            cnt.setStyleSheet("font-size: 11px; font-weight: 700;")
+            top.addWidget(badge)
+            top.addStretch()
+            top.addWidget(cnt)
+            t = QLabel(lv["title"])
+            t.setStyleSheet("font-size: 14px; font-weight: 700;")
+            t.setWordWrap(True)
+            s = QLabel(lv["subtitle"])
+            s.setObjectName("Muted")
+            s.setWordWrap(True)
+            s.setStyleSheet("font-size: 12px;")
+            go = QPushButton(f"Explore Level {lv['level']} →")
+            go.clicked.connect(
+                lambda _c=False, ln=lv["level"], mid=lv["modules"][0]["id"]: self._open_module(ln, mid)
+            )
+            cl.addLayout(top)
+            cl.addWidget(t)
+            cl.addWidget(s)
+            cl.addStretch()
+            cl.addWidget(go)
+            grid.addWidget(card, idx // 3, idx % 3)
+        lay.addLayout(grid)
+        lay.addStretch()
+
+    def _open_module(self, level_num: int, module_id: str) -> None:
+        self.active_level = level_num
+        self.active_module_id = module_id
+        self._switch_page("learn")
+
+    # ---------- PAGE 2: LEARN ----------
+    def _build_learn_ui(self) -> None:
+        lay = QHBoxLayout(self.learn_page)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(0)
+
+        rail_wrap = QWidget()
+        rail_wrap.setFixedWidth(268)
+        self.learn_rail_lay = QVBoxLayout(rail_wrap)
+        self.learn_rail_lay.setContentsMargins(12, 14, 10, 14)
+        self.learn_rail_lay.setSpacing(6)
+        rail_sa = _scroll_wrap(rail_wrap)
+        rail_sa.setFixedWidth(274)
+        lay.addWidget(rail_sa)
+
+        self.learn_content_w = QWidget()
+        self.learn_content_lay = QVBoxLayout(self.learn_content_w)
+        self.learn_content_lay.setContentsMargins(24, 18, 28, 28)
+        self.learn_content_lay.setSpacing(14)
+        lay.addWidget(_scroll_wrap(self.learn_content_w), 1)
+
+    def _render_learn_content(self) -> None:
+        _clear_layout(self.learn_rail_lay)
+        hdr = QLabel("All 5 Levels (Open)")
+        hdr.setStyleSheet("font-weight: 800; font-size: 13px;")
+        self.learn_rail_lay.addWidget(hdr)
+
+        for lv in self.levels:
+            is_cur = lv["level"] == self.active_level
+            lb = QPushButton(f"L{lv['level']}: {lv['title'][:26].replace('&', '&&')}")
+            lb.setObjectName("NavBtnActive" if is_cur else "NavBtn")
+            lb.clicked.connect(
+                lambda _c=False, ln=lv["level"], mid=lv["modules"][0]["id"]: self._open_module(ln, mid)
+            )
+            self.learn_rail_lay.addWidget(lb)
+            if is_cur:
+                for m in lv["modules"]:
+                    done = self.store.get_module(m["id"])["completed"]
+                    mark = "✅ " if done else "○ "
+                    mb = QPushButton(f"   {mark}{m['title'][:28].replace('&', '&&')}")
+                    mb.setStyleSheet(
+                        f"text-align:left; font-size:11px; padding:5px 8px; border-radius:8px; "
+                        f"border:1px solid {self.theme.accent if m['id'] == self.active_module_id else 'transparent'}; "
+                        f"background:{self.theme.accent_soft if m['id'] == self.active_module_id else 'transparent'};"
+                    )
+                    mb.clicked.connect(
+                        lambda _c=False, ln=lv["level"], mid=m["id"]: self._open_module(ln, mid)
+                    )
+                    self.learn_rail_lay.addWidget(mb)
+        self.learn_rail_lay.addStretch()
+
+        _clear_layout(self.learn_content_lay)
+        lv = next((x for x in self.levels if x["level"] == self.active_level), self.levels[0])
+        mod = next((x for x in lv["modules"] if x["id"] == self.active_module_id), lv["modules"][0])
+        guide = MODULE_GUIDES.get(mod["id"], {})
+        state = self.store.get_module(mod["id"])
+
+        # Header + Action buttons
+        top = QHBoxLayout()
+        badges = QHBoxLayout()
+        b_lv = QLabel(f"Level {lv['level']}")
+        b_lv.setObjectName("Badge")
+        badges.addWidget(b_lv)
+        for std in mod.get("standards", []):
+            sb = QLabel(std)
+            sb.setObjectName("BadgeWarm")
+            badges.addWidget(sb)
+        badges.addStretch()
+        top.addLayout(badges, 1)
+
+        btn_online = QPushButton("🌐 Dig Deeper Online")
+        btn_online.clicked.connect(lambda: self._open_online_lookup(mod["title"]))
+        top.addWidget(btn_online)
+
+        btn_bm = QPushButton("★ Saved" if state["bookmarked"] else "☆ Bookmark")
+        btn_bm.clicked.connect(lambda: self._toggle_bookmark(mod["id"]))
+        top.addWidget(btn_bm)
+
+        btn_done = QPushButton("✅ Learned!" if state["completed"] else "Mark Learned (+25 XP)")
+        btn_done.setObjectName("SuccessBtn" if not state["completed"] else "")
+        btn_done.clicked.connect(lambda: self._mark_learned(mod["id"]))
+        top.addWidget(btn_done)
+        self.learn_content_lay.addLayout(top)
+
+        title = QLabel(f"{guide.get('emoji', '📖')}  {mod['title']}")
+        title.setObjectName("Title")
+        title.setWordWrap(True)
+        self.learn_content_lay.addWidget(title)
+
+        # Fun TL;DR + Everyday Analogy!
+        if guide:
+            ac = QFrame()
+            ac.setObjectName("AnalogyCard")
+            al = QVBoxLayout(ac)
+            al.setContentsMargins(18, 14, 18, 14)
+            t1 = QLabel(f"⚡ TL;DR in 10 seconds:  {guide.get('tldr', '')}")
+            t1.setWordWrap(True)
+            t1.setStyleSheet("font-size: 14px; font-weight: 800;")
+            t2 = QLabel(f"💡 Everyday Analogy:  {guide.get('analogy', '')}")
+            t2.setWordWrap(True)
+            t2.setStyleSheet("font-size: 13px; margin-top: 4px;")
+            al.addWidget(t1)
+            al.addWidget(t2)
+            self.learn_content_lay.addWidget(ac)
+
+        # Clean theory cards
+        for sec in mod.get("sections", []):
+            card = QFrame()
+            card.setObjectName("Card")
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(18, 14, 18, 14)
+            h = QLabel(sec["heading"])
+            h.setObjectName("SectionTitle")
+            b = QLabel(sec["body"])
+            b.setWordWrap(True)
+            b.setStyleSheet("font-size: 13px; line-height: 1.5;")
+            cl.addWidget(h)
+            cl.addWidget(b)
+            self.learn_content_lay.addWidget(card)
+
+        # Human-readable Formulas (NO scary raw LaTeX!)
+        if mod.get("formulas"):
+            fc = QFrame()
+            fc.setObjectName("FormulaCard")
+            fl = QVBoxLayout(fc)
+            fl.setContentsMargins(18, 14, 18, 14)
+            fh = QLabel("🧮  Key Formulas (Plain & Readable)")
+            fh.setObjectName("SectionTitle")
+            fl.addWidget(fh)
+            for fm in mod["formulas"]:
+                lbl = QLabel(f"• {fm['label']}:")
+                lbl.setStyleSheet("font-weight: 700; font-size: 12px;")
+                eq = QLabel(latex_to_readable(fm["latex"]))
+                eq.setWordWrap(True)
+                eq.setStyleSheet("font-family: monospace; font-size: 14px; font-weight: 700; padding: 4px 10px;")
+                fl.addWidget(lbl)
+                fl.addWidget(eq)
+            self.learn_content_lay.addWidget(fc)
+
+        # Comparison table
+        tbl_data = mod.get("table")
+        if tbl_data:
+            tc = QFrame()
+            tc.setObjectName("Card")
+            tl = QVBoxLayout(tc)
+            tl.setContentsMargins(18, 14, 18, 14)
+            th = QLabel(f"📊  {tbl_data['caption']}")
+            th.setObjectName("SectionTitle")
+            tl.addWidget(th)
+            tw = QTableWidget(len(tbl_data["rows"]), len(tbl_data["headers"]))
+            tw.setHorizontalHeaderLabels(tbl_data["headers"])
+            for r_i, row in enumerate(tbl_data["rows"]):
+                for c_i, val in enumerate(row):
+                    tw.setItem(r_i, c_i, QTableWidgetItem(str(val)))
+            tw.horizontalHeader().setStretchLastSection(True)
+            tw.resizeColumnsToContents()
+            tw.setMinimumHeight(min(220, 42 + 32 * len(tbl_data["rows"])))
+            tl.addWidget(tw)
+            self.learn_content_lay.addWidget(tc)
+
+        # Real-world card
+        rw = QFrame()
+        rw.setObjectName("RealWorldCard")
+        rl = QVBoxLayout(rw)
+        rl.setContentsMargins(18, 14, 18, 14)
+        rh = QLabel("🏭  Where You Actually See This in Real Life")
+        rh.setStyleSheet("font-weight: 800; font-size: 13px;")
+        rb = QLabel(mod.get("real_world", ""))
+        rb.setWordWrap(True)
+        rl.addWidget(rh)
+        rl.addWidget(rb)
+        if guide.get("try_it"):
+            ti = QLabel(f"🎯 Try it right now: {guide['try_it']}")
+            ti.setWordWrap(True)
+            ti.setStyleSheet("font-weight: 700; margin-top: 6px;")
+            rl.addWidget(ti)
+        self.learn_content_lay.addWidget(rw)
+
+        # Research spotlight
+        rs = lv.get("research_spotlight")
+        if rs:
+            rc = QFrame()
+            rc.setObjectName("ResearchCard")
+            rcl = QVBoxLayout(rc)
+            rcl.setContentsMargins(18, 14, 18, 14)
+            rh = QLabel(f"🔭  Cool Research Spotlight — {rs['title']}")
+            rh.setStyleSheet("font-weight: 800; font-size: 13px;")
+            rb = QLabel(rs["summary"])
+            rb.setWordWrap(True)
+            rcl.addWidget(rh)
+            rcl.addWidget(rb)
+            self.learn_content_lay.addWidget(rc)
+
+        # Personal notes (SQLite saved!)
+        nc = QFrame()
+        nc.setObjectName("Card")
+        nl = QVBoxLayout(nc)
+        nl.setContentsMargins(18, 14, 18, 14)
+        nh = QLabel("📝  Your Personal Study Notes (Saved Automatically)")
+        nh.setObjectName("SectionTitle")
+        note_edit = QPlainTextEdit(state["notes"])
+        note_edit.setPlaceholderText("Jot down your own shortcut, exam hint, or lab observation...")
+        note_edit.setFixedHeight(86)
+        save_btn = QPushButton("Save Note")
+        save_btn.clicked.connect(lambda: self._save_note(mod["id"], note_edit.toPlainText()))
+        nl.addWidget(nh)
+        nl.addWidget(note_edit)
+        nl.addWidget(save_btn, alignment=Qt.AlignmentFlag.AlignRight)
+        self.learn_content_lay.addWidget(nc)
+
+    def _mark_learned(self, mod_id: str) -> None:
+        awarded = self.store.save_module(mod_id, completed=True)
+        self._refresh_xp_widgets()
+        self._render_learn_content()
+        if awarded:
+            QMessageBox.information(self, "Awesome! 🎉", "Module marked learned! +25 XP earned!")
+
+    def _toggle_bookmark(self, mod_id: str) -> None:
+        cur = self.store.get_module(mod_id)["bookmarked"]
+        self.store.save_module(mod_id, bookmarked=not cur)
+        self._render_learn_content()
+
+    def _save_note(self, mod_id: str, text: str) -> None:
+        self.store.save_module(mod_id, notes=text)
+        QMessageBox.information(self, "Saved ✓", "Your notes are saved locally in SQLite!")
+
+    def _open_online_lookup(self, topic: str) -> None:
+        dlg = QDialog(self)
+        dlg.setWindowTitle(f"🌐 Online Deep Dive — {topic}")
+        dlg.resize(620, 420)
+        lay = QVBoxLayout(dlg)
+        info = QLabel("Fetching clear extra reading from Wikipedia (free, no key needed)...")
+        info.setWordWrap(True)
+        lay.addWidget(info)
+        txt = QPlainTextEdit()
+        txt.setReadOnly(True)
+        lay.addWidget(txt, 1)
+        close_btn = QPushButton("Close")
+        close_btn.clicked.connect(dlg.accept)
+        lay.addWidget(close_btn, alignment=Qt.AlignmentFlag.AlignRight)
+
+        def worker():
+            res = fetch_wikipedia_summary(topic + " hydraulic pneumatic engineering")
+            self._online_result.emit("wiki", (dlg, info, txt, res))
+
+        threading.Thread(target=worker, daemon=True).start()
+        dlg.exec()
+
+    def _handle_online_result(self, kind: str, payload: Any) -> None:
+        if kind == "wiki":
+            dlg, info, txt, res = payload
+            if not dlg.isVisible():
+                return
+            if res.get("ok"):
+                info.setText(f"✅ Found online article: {res['title']}  ({res.get('url', '')})")
+                extra = f"\n\nRelated topics: {', '.join(res.get('related', []))}" if res.get("related") else ""
+                txt.setPlainText(res.get("summary", "") + extra)
+            else:
+                info.setText("⚠️ Could not reach internet right now")
+                txt.setPlainText(res.get("error", ""))
+        elif kind == "grade":
+            res: CheckResult = payload
+            self._show_check_result(res)
+        elif kind == "gen_q":
+            ok, text = payload
+            self.gen_btn.setEnabled(True)
+            self.gen_btn.setText("🌐 Generate New Question (Online)")
+            if ok:
+                try:
+                    raw = text.strip()
+                    if raw.startswith("```"):
+                        raw = raw.split("\n", 1)[-1].rsplit("```", 1)[0]
+                    obj = json.loads(raw)
+                    qid = f"ai-{random.randint(1000,9999)}"
+                    self.store.save_custom_question(
+                        qid, obj.get("topic", "Fluid Power"), obj["question"], obj["model_answer"], obj.get("keywords", [])
+                    )
+                    qs = self._all_short_questions()
+                    self.short_idx = len(qs) - 1
+                    self._render_short_q()
+                    QMessageBox.information(self, "New Question Added!", "Fetched and saved a fresh practice question!")
+                except Exception as exc:
+                    QMessageBox.warning(self, "Parse note", f"Online response wasn't JSON:\n{text[:300]}\n({exc})")
+            else:
+                QMessageBox.warning(self, "Online Generator", text)
+
+    # ---------- PAGE 3: PRACTICE & TYPED ANSWER CHECKER ----------
+    def _build_practice_ui(self) -> None:
+        root = QVBoxLayout(self.practice_page)
+        root.setContentsMargins(18, 14, 18, 14)
+
+        tabs = QTabWidget()
+        # Tab A: MCQs
+        mcq_host = QWidget()
+        mh_lay = QVBoxLayout(mcq_host)
+        top = QHBoxLayout()
+        self.mcq_score_lbl = QLabel("Score: 0/0")
+        self.mcq_score_lbl.setObjectName("BadgeOk")
+        top.addWidget(self.mcq_score_lbl)
+        top.addStretch()
+        for lv in (0, 1, 2, 3, 4, 5):
+            b = QPushButton("All" if lv == 0 else f"L{lv}")
+            b.clicked.connect(lambda _c=False, l=lv: self._filter_mcqs(l))
+            top.addWidget(b)
+        shuf = QPushButton("🔀 Shuffle")
+        shuf.clicked.connect(self._shuffle_mcqs)
+        top.addWidget(shuf)
+        mh_lay.addLayout(top)
+
+        self.mcq_list_w = QWidget()
+        self.mcq_list_lay = QVBoxLayout(self.mcq_list_w)
+        self.mcq_list_lay.setSpacing(12)
+        mcq_sa = _scroll_wrap(self.mcq_list_w)
+        mcq_sa.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        mh_lay.addWidget(mcq_sa, 1)
+        tabs.addTab(mcq_host, "🎯 Quick Quiz (MCQs)")
+
+        # Tab B: Typed Short-Answer Checker (Offline Smart Rubric OR Online AI Tutor!)
+        sa_host = QWidget()
+        sa_lay = QVBoxLayout(sa_host)
+        sa_lay.setContentsMargins(16, 14, 16, 14)
+        sa_lay.setSpacing(10)
+
+        sa_top = QHBoxLayout()
+        prev_b = QPushButton("← Prev")
+        prev_b.clicked.connect(lambda: self._step_short(-1))
+        next_b = QPushButton("Next →")
+        next_b.clicked.connect(lambda: self._step_short(1))
+        self.sa_count_lbl = QLabel("1 / 7")
+        self.sa_count_lbl.setObjectName("Badge")
+        self.gen_btn = QPushButton("🌐 Generate New Question (Online)")
+        self.gen_btn.clicked.connect(self._generate_online_q)
+        sa_top.addWidget(prev_b)
+        sa_top.addWidget(self.sa_count_lbl)
+        sa_top.addWidget(next_b)
+        sa_top.addStretch()
+        sa_top.addWidget(self.gen_btn)
+        sa_lay.addLayout(sa_top)
+
+        q_card = QFrame()
+        q_card.setObjectName("FormulaCard")
+        ql = QVBoxLayout(q_card)
+        ql.setContentsMargins(18, 14, 18, 14)
+        self.sa_topic_lbl = QLabel("")
+        self.sa_topic_lbl.setObjectName("BadgeWarm")
+        self.sa_topic_lbl.setMaximumWidth(260)
+        self.sa_q_lbl = QLabel("")
+        self.sa_q_lbl.setWordWrap(True)
+        self.sa_q_lbl.setStyleSheet("font-size: 16px; font-weight: 800; margin-top: 4px;")
+        ql.addWidget(self.sa_topic_lbl)
+        ql.addWidget(self.sa_q_lbl)
+        sa_lay.addWidget(q_card)
+
+        self.sa_input = QPlainTextEdit()
+        self.sa_input.setPlaceholderText("Type your explanation here in plain English (no need to sound like a textbook!)...")
+        self.sa_input.setMinimumHeight(90)
+        self.sa_input.setMaximumHeight(125)
+        sa_lay.addWidget(self.sa_input)
+
+        chk_row = QHBoxLayout()
+        b_off = QPushButton("🧠 Check My Answer (Offline Smart)")
+        b_off.setObjectName("PrimaryBtn")
+        b_off.clicked.connect(self._check_typed_offline)
+        b_on = QPushButton("🌐 Check with Online AI Tutor")
+        b_on.setObjectName("WarmBtn")
+        b_on.clicked.connect(self._check_typed_online)
+        b_show = QPushButton("👀 Show Model Answer")
+        b_show.clicked.connect(self._reveal_model_answer)
+        chk_row.addWidget(b_off)
+        chk_row.addWidget(b_on)
+        chk_row.addWidget(b_show)
+        chk_row.addStretch()
+        sa_lay.addLayout(chk_row)
+
+        self.sa_feedback_card = QFrame()
+        self.sa_feedback_card.setObjectName("Card")
+        fl = QVBoxLayout(self.sa_feedback_card)
+        fl.setContentsMargins(16, 12, 16, 12)
+        self.sa_fb_title = QLabel("")
+        self.sa_fb_title.setStyleSheet("font-size: 15px; font-weight: 800;")
+        self.sa_fb_body = QLabel("")
+        self.sa_fb_body.setWordWrap(True)
+        self.sa_fb_model = QLabel("")
+        self.sa_fb_model.setWordWrap(True)
+        self.sa_fb_model.setStyleSheet("margin-top: 6px; padding: 8px; border-radius: 8px; font-size: 12px;")
+        fl.addWidget(self.sa_fb_title)
+        fl.addWidget(self.sa_fb_body)
+        fl.addWidget(self.sa_fb_model)
+        self.sa_feedback_card.setVisible(False)
+        sa_lay.addWidget(self.sa_feedback_card)
+        sa_lay.addStretch()
+
+        tabs.addTab(_scroll_wrap(sa_host), "✍️ Typed Answer Checker (Offline + Online)")
+        root.addWidget(tabs)
+
+    def _filter_mcqs(self, lv: int) -> None:
+        self.mcq_filter = lv
+        self._render_mcqs()
+
+    def _shuffle_mcqs(self) -> None:
+        random.shuffle(self.mcq_order)
+        self._render_mcqs()
+
+    def _render_mcqs(self) -> None:
+        _clear_layout(self.mcq_list_lay)
+        r_c, tot_c = self.store.mcq_stats()
+        self.mcq_score_lbl.setText(f"🏆 Solved: {r_c} / {tot_c} attempted  (+15 XP each)")
+        prev_map = self.store.get_mcq_map()
+        items = self.mcq_order if self.mcq_filter == 0 else [q for q in self.mcq_order if q["level"] == self.mcq_filter]
+        for idx, q in enumerate(items, 1):
+            card = QFrame()
+            card.setObjectName("Card")
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(16, 12, 16, 12)
+            cl.setSpacing(8)
+            hdr = QLabel(f"Q{idx} • Level {q['level']}  |  {', '.join(q.get('standards', []))}")
+            hdr.setObjectName("Badge")
+            hdr.setMaximumWidth(280)
+            qt = QLabel(q["question"])
+            qt.setWordWrap(True)
+            qt.setStyleSheet("font-size: 13px; font-weight: 700;")
+            cl.addWidget(hdr)
+            cl.addWidget(qt)
+
+            attempt = prev_map.get(q["id"])
+            opts_lay = QVBoxLayout()
+            opts_lay.setSpacing(6)
+            for oi, opt in enumerate(q["options"]):
+                safe_opt = opt.replace("&", "&&")
+                btn = QPushButton(f"{chr(65+oi)}.  {safe_opt}")
+                btn.setStyleSheet("text-align: left; padding: 8px 12px;")
+                if attempt is not None:
+                    if oi == q["correct_index"]:
+                        btn.setStyleSheet(f"text-align: left; padding: 8px 12px; background:{self.theme.success_soft}; border:2px solid {self.theme.success}; color:{self.theme.success}; font-weight:700;")
+                    elif oi == attempt["selected_index"]:
+                        btn.setStyleSheet(f"text-align: left; padding: 8px 12px; background:{self.theme.danger_soft}; border:2px solid {self.theme.danger}; color:{self.theme.danger}; font-weight:700;")
+                btn.clicked.connect(lambda _c=False, qq=q, chosen=oi: self._answer_mcq(qq, chosen))
+                opts_lay.addWidget(btn)
+            cl.addLayout(opts_lay)
+
+            if attempt is not None:
+                ok = attempt["correct"]
+                exp = QLabel(("✅ Spot on! " if ok else "💡 Good try! ") + q["explanation"])
+                exp.setWordWrap(True)
+                exp.setStyleSheet(f"color:{self.theme.success if ok else self.theme.text_muted}; font-size:12px;")
+                cl.addWidget(exp)
+
+            self.mcq_list_lay.addWidget(card)
+        self.mcq_list_lay.addStretch()
+
+    def _answer_mcq(self, q: dict[str, Any], chosen: int) -> None:
+        self.store.record_mcq(q["id"], q["level"], chosen == q["correct_index"], chosen)
+        self._refresh_xp_widgets()
+        self._render_mcqs()
+
+    def _step_short(self, delta: int) -> None:
+        qs = self._all_short_questions()
+        self.short_idx = (self.short_idx + delta) % len(qs)
+        self.sa_input.clear()
+        self.sa_feedback_card.setVisible(False)
+        self._render_short_q()
+
+    def _render_short_q(self) -> None:
+        qs = self._all_short_questions()
+        if not qs:
+            return
+        self.short_idx = min(self.short_idx, len(qs) - 1)
+        q = qs[self.short_idx]
+        self.sa_count_lbl.setText(f"{self.short_idx + 1} / {len(qs)}")
+        self.sa_topic_lbl.setText(f"Level {q.get('level', 1)} • {q['topic']}")
+        self.sa_q_lbl.setText(q["question"])
+
+    def _check_typed_offline(self) -> None:
+        q = self._all_short_questions()[self.short_idx]
+        res = check_answer_offline(self.sa_input.toPlainText(), q["model_answer"], q.get("keywords", []))
+        self.store.record_typed_attempt(q["id"], self.sa_input.toPlainText(), res.score_pct, res.mode, res.feedback)
+        self._refresh_xp_widgets()
+        self._show_check_result(res)
+
+    def _check_typed_online(self) -> None:
+        q = self._all_short_questions()[self.short_idx]
+        provider = self.store.get_setting("ai_provider", "gemini")
+        api_key = self.store.get_setting("ai_key", "")
+        endpoint = self.store.get_setting("ai_endpoint", "")
+        model = self.store.get_setting("ai_model", "")
+        self.sa_feedback_card.setVisible(True)
+        self.sa_fb_title.setText("⏳ Checking with Online AI Tutor...")
+        self.sa_fb_body.setText("If offline or no key is set, I'll automatically fall back to Offline Smart Check!")
+        self.sa_fb_model.setText("")
+
+        def worker():
+            res = check_answer_online(
+                provider=provider, api_key=api_key, endpoint=endpoint, model=model,
+                question=q["question"], user_answer=self.sa_input.toPlainText(),
+                model_answer=q["model_answer"], keywords=q.get("keywords", []),
+            )
+            self._online_result.emit("grade", res)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _show_check_result(self, res: CheckResult) -> None:
+        q = self._all_short_questions()[self.short_idx]
+        self.store.record_typed_attempt(q["id"], self.sa_input.toPlainText(), res.score_pct, res.mode, res.feedback)
+        self._refresh_xp_widgets()
+        color = self.theme.success if res.score_pct >= 75 else (self.theme.warm if res.score_pct >= 50 else self.theme.danger)
+        self.sa_feedback_card.setVisible(True)
+        self.sa_fb_title.setText(f"{res.score_pct}%  —  {res.verdict}  [{res.mode}]")
+        self.sa_fb_title.setStyleSheet(f"font-size: 15px; font-weight: 800; color: {color};")
+        self.sa_fb_body.setText(res.feedback)
+        self.sa_fb_model.setText(f"✅ Model Answer:\n{res.model_answer}")
+        self.sa_fb_model.setStyleSheet(f"background:{self.theme.bg_card_alt}; padding:10px; border-radius:8px; font-size:12px;")
+        self.sa_fb_model.setMinimumHeight(68)
+        self.sa_feedback_card.adjustSize()
+
+    def _reveal_model_answer(self) -> None:
+        q = self._all_short_questions()[self.short_idx]
+        self.sa_feedback_card.setVisible(True)
+        self.sa_fb_title.setText("📖 Reference Model Answer")
+        self.sa_fb_title.setStyleSheet(f"font-size: 14px; font-weight: 800; color: {self.theme.accent};")
+        self.sa_fb_body.setText(f"Key concepts: {', '.join(k.split('|')[0] for k in q.get('keywords', []))}")
+        self.sa_fb_model.setText(q["model_answer"])
+
+    def _generate_online_q(self) -> None:
+        provider = self.store.get_setting("ai_provider", "gemini")
+        api_key = self.store.get_setting("ai_key", "")
+        endpoint = self.store.get_setting("ai_endpoint", "")
+        model = self.store.get_setting("ai_model", "")
+        self.gen_btn.setEnabled(False)
+        self.gen_btn.setText("⏳ Generating...")
+        prompt = (
+            "Return ONLY raw JSON (no markdown) with keys: topic, question, model_answer, keywords (list of 5 short strings) "
+            "for one fun, practical fluid power, electro-pneumatics, or PLC engineering short-answer question."
+        )
+
+        def worker():
+            ok, text = call_ai_tutor(provider=provider, api_key=api_key, endpoint=endpoint, model=model, prompt=prompt)
+            self._online_result.emit("gen_q", (ok, text))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    # ---------- PAGE 4: CALCULATORS ----------
+    def _build_calc_ui(self) -> None:
+        lay = QVBoxLayout(self.calc_page)
+        lay.setContentsMargins(26, 22, 26, 28)
+        lay.setSpacing(16)
+
+        t = QLabel("🧮  Quick Visual Engineering Calculators")
+        t.setObjectName("Title")
+        lay.addWidget(t)
+
+        grid = QGridLayout()
+        grid.setSpacing(14)
+
+        # 1. Pascal's Law
+        pc = QFrame()
+        pc.setObjectName("Card")
+        pl = QVBoxLayout(pc)
+        pl.setContentsMargins(16, 14, 16, 14)
+        pl.addWidget(QLabel("<b>💪 Pascal's Law — Cylinder Force</b>"))
+        p_bar = QDoubleSpinBox(); p_bar.setRange(1, 500); p_bar.setValue(100); p_bar.setSuffix(" bar")
+        p_bore = QDoubleSpinBox(); p_bore.setRange(10, 400); p_bore.setValue(80); p_bore.setSuffix(" mm bore")
+        p_rod = QDoubleSpinBox(); p_rod.setRange(4, 250); p_rod.setValue(36); p_rod.setSuffix(" mm rod")
+        p_out = QLabel("")
+        p_out.setStyleSheet("font-size: 16px; font-weight: 800;")
+        def upd_pascal():
+            import math
+            ac = math.pi * (p_bore.value() * 1e-3) ** 2 / 4
+            aa = max(0.0, math.pi * ((p_bore.value() * 1e-3) ** 2 - (p_rod.value() * 1e-3) ** 2) / 4)
+            p_out.setText(f"Extend: {p_bar.value()*1e5*ac/1000:.2f} kN  |  Retract: {p_bar.value()*1e5*aa/1000:.2f} kN")
+        for w in (p_bar, p_bore, p_rod):
+            w.valueChanged.connect(upd_pascal); pl.addWidget(w)
+        pl.addWidget(p_out); upd_pascal()
+        grid.addWidget(pc, 0, 0)
+
+        # 2. Continuity Q = Av
+        cc = QFrame()
+        cc.setObjectName("Card")
+        cl = QVBoxLayout(cc)
+        cl.setContentsMargins(16, 14, 16, 14)
+        cl.addWidget(QLabel("<b>🌊 Continuity — Pipe Velocity (Q = Av)</b>"))
+        c_q = QDoubleSpinBox(); c_q.setRange(1, 500); c_q.setValue(30); c_q.setSuffix(" L/min")
+        c_d = QDoubleSpinBox(); c_d.setRange(2, 120); c_d.setValue(12); c_d.setSuffix(" mm ID")
+        c_out = QLabel("")
+        c_out.setStyleSheet("font-size: 16px; font-weight: 800;")
+        def upd_cont():
+            import math
+            v = (c_q.value() / 60000.0) / (math.pi * (c_d.value() * 1e-3) ** 2 / 4)
+            tag = "✅ Great!" if v <= 6.0 else "⚠️ Too fast (loss/heat!)"
+            c_out.setText(f"v = {v:.2f} m/s   {tag}")
+        c_q.valueChanged.connect(upd_cont); c_d.valueChanged.connect(upd_cont)
+        cl.addWidget(c_q); cl.addWidget(c_d); cl.addWidget(c_out); upd_cont()
+        grid.addWidget(cc, 0, 1)
+
+        # 3. Reynolds & ISO VG
+        rc = QFrame()
+        rc.setObjectName("Card")
+        rl = QVBoxLayout(rc)
+        rl.setContentsMargins(16, 14, 16, 14)
+        rl.addWidget(QLabel("<b>🍯 Reynolds Number &amp; ISO VG Grade</b>"))
+        r_vg = QComboBox()
+        for g in (22, 32, 46, 68, 100):
+            r_vg.addItem(f"ISO VG {g} ({g} cSt @ 40°C)", g)
+        r_vg.setCurrentIndex(2)
+        r_v = QDoubleSpinBox(); r_v.setRange(0.1, 20); r_v.setValue(3.2); r_v.setSuffix(" m/s")
+        r_d = QDoubleSpinBox(); r_d.setRange(2, 100); r_d.setValue(16); r_d.setSuffix(" mm ID")
+        r_bar = QProgressBar(); r_bar.setRange(0, 6000); r_bar.setTextVisible(False)
+        r_out = QLabel("")
+        r_out.setStyleSheet("font-size: 15px; font-weight: 800;")
+        def upd_re():
+            nu = float(r_vg.currentData()) * 1e-6
+            re = (r_v.value() * r_d.value() * 1e-3) / nu
+            reg = "Laminar (Smooth)" if re < 2000 else ("Transitional" if re <= 4000 else "Turbulent (Lossy)")
+            r_bar.setValue(min(6000, int(re)))
+            r_out.setText(f"Re = {int(re)}  —  {reg}")
+        r_vg.currentIndexChanged.connect(upd_re); r_v.valueChanged.connect(upd_re); r_d.valueChanged.connect(upd_re)
+        rl.addWidget(r_vg); rl.addWidget(r_v); rl.addWidget(r_d); rl.addWidget(r_bar); rl.addWidget(r_out); upd_re()
+        grid.addWidget(rc, 1, 0)
+
+        # 4. Accumulator Sizing
+        ac = QFrame()
+        ac.setObjectName("Card")
+        al = QVBoxLayout(ac)
+        al.setContentsMargins(16, 14, 16, 14)
+        al.addWidget(QLabel("<b>🔋 Accumulator Sizing (N₂ Gas Law)</b>"))
+        a_dv = QDoubleSpinBox(); a_dv.setRange(0.1, 50); a_dv.setValue(2.0); a_dv.setSuffix(" L usable ΔV")
+        a_p1 = QDoubleSpinBox(); a_p1.setRange(10, 300); a_p1.setValue(80); a_p1.setSuffix(" bar p₁ min")
+        a_p2 = QDoubleSpinBox(); a_p2.setRange(20, 400); a_p2.setValue(140); a_p2.setSuffix(" bar p₂ max")
+        a_n = QComboBox(); a_n.addItem("Adiabatic (fast, n = 1.4)", 1.4); a_n.addItem("Isothermal (slow, n = 1.0)", 1.0)
+        a_out = QLabel("")
+        a_out.setStyleSheet("font-size: 16px; font-weight: 800;")
+        def upd_acc():
+            dv, p1, p2, n = a_dv.value(), a_p1.value(), a_p2.value(), float(a_n.currentData())
+            if p2 <= p1:
+                a_out.setText("⚠️ p₂ must be > p₁!")
+                return
+            p0 = 0.9 * p1
+            v0 = (dv * (p1 / p0) ** (1.0 / n)) / (1.0 - (p1 / p2) ** (1.0 / n))
+            a_out.setText(f"Pre-charge p₀ = {p0:.1f} bar   |   V₀ = {v0:.2f} L")
+        for w in (a_dv, a_p1, a_p2):
+            w.valueChanged.connect(upd_acc); al.addWidget(w)
+        a_n.currentIndexChanged.connect(upd_acc); al.addWidget(a_n); al.addWidget(a_out); upd_acc()
+        grid.addWidget(ac, 1, 1)
+
+        lay.addLayout(grid)
+        lay.addStretch()
+
+    # ---------- PAGE 5: HANDS-ON LABS ----------
+    def _build_labs_ui(self) -> None:
+        lay = QVBoxLayout(self.labs_page)
+        lay.setContentsMargins(26, 22, 26, 28)
+        lay.setSpacing(14)
+
+        t = QLabel("🧪  Hands-On Labs (Pluggable JSON Manifests)")
+        t.setObjectName("Title")
+        sub = QLabel("Drop any new lab JSON file into data/labs/ (matching lab_schema.json) and it pops up right here!")
+        sub.setObjectName("Muted")
+        lay.addWidget(t)
+        lay.addWidget(sub)
+
+        for lab in self.labs:
+            card = QFrame()
+            card.setObjectName("Card")
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(18, 16, 18, 16)
+            hdr = QLabel(f"Level {lab['level']}  •  {lab.get('domain', 'fluid')}  •  ~{lab.get('estimated_minutes', 20)} min")
+            hdr.setObjectName("Badge")
+            hdr.setMaximumWidth(300)
+            lt = QLabel(lab["title"])
+            lt.setStyleSheet("font-size: 16px; font-weight: 800;")
+            cl.addWidget(hdr)
+            cl.addWidget(lt)
+            for obj in lab.get("objectives", []):
+                o = QLabel(f"  ✓  {obj}")
+                o.setWordWrap(True)
+                cl.addWidget(o)
+            go = QPushButton("⚡ Launch Starter Circuit in Simulator")
+            go.setObjectName("PrimaryBtn")
+            go.clicked.connect(lambda _c=False, pid=lab["starter_circuit"]: (self.sim_tab.load_preset(pid), self._switch_page("sim")))
+            cl.addWidget(go, alignment=Qt.AlignmentFlag.AlignRight)
+            lay.addWidget(card)
+        lay.addStretch()
+
+    # ---------- PAGE 6: ONLINE & THEMES ----------
+    def _build_settings_ui(self) -> None:
+        lay = QVBoxLayout(self.settings_page)
+        lay.setContentsMargins(26, 22, 26, 28)
+        lay.setSpacing(16)
+
+        t = QLabel("🎨  Themes, Progress & Optional Online Boost")
+        t.setObjectName("Title")
+        lay.addWidget(t)
+
+        # Theme picker
+        tc = QFrame()
+        tc.setObjectName("Card")
+        tl = QVBoxLayout(tc)
+        tl.setContentsMargins(18, 16, 18, 16)
+        tl.addWidget(QLabel("<b>Pick a Vibe You Actually Like Studying In!</b>"))
+        tgrid = QGridLayout()
+        for i, th in enumerate(THEMES.values()):
+            b = QPushButton(f"{th.emoji}  {th.name}\n{th.tagline[:38]}")
+            b.setMinimumHeight(56)
+            b.clicked.connect(lambda _c=False, k=th.key: self.apply_theme(k))
+            tgrid.addWidget(b, i // 2, i % 2)
+        tl.addLayout(tgrid)
+        lay.addWidget(tc)
+
+        # Online Boost settings
+        oc = QFrame()
+        oc.setObjectName("Card")
+        ol = QVBoxLayout(oc)
+        ol.setContentsMargins(18, 16, 18, 16)
+        ol.setSpacing(8)
+        ol.addWidget(QLabel("<b>🌐 Optional Online Features (Keep App 100% Offline Until You Want More!)</b>"))
+        on_chk = QCheckBox("Enable Online Boost (Wikipedia deep-dive always works free without any key!)")
+        on_chk.setChecked(self._is_online_enabled())
+        on_chk.toggled.connect(lambda checked: (self.store.set_setting("online_enabled", "1" if checked else "0"), self._update_online_pill()))
+        ol.addWidget(on_chk)
+
+        prov = QComboBox()
+        prov.addItem("Google Gemini API", "gemini")
+        prov.addItem("OpenAI / Compatible API", "openai")
+        prov.addItem("Local Ollama (Free, no key!)", "ollama")
+        cur_p = self.store.get_setting("ai_provider", "gemini")
+        idx = prov.findData(cur_p)
+        if idx >= 0:
+            prov.setCurrentIndex(idx)
+        key_in = QLineEdit(self.store.get_setting("ai_key", ""))
+        key_in.setEchoMode(QLineEdit.EchoMode.Password)
+        key_in.setPlaceholderText("Optional API key for AI typed-answer tutoring & question generation")
+        ep_in = QLineEdit(self.store.get_setting("ai_endpoint", ""))
+        ep_in.setPlaceholderText("Optional custom endpoint (e.g., http://localhost:11434 for Ollama)")
+        mod_in = QLineEdit(self.store.get_setting("ai_model", ""))
+        mod_in.setPlaceholderText("Optional model (default: gemini-2.0-flash / gpt-4o-mini / llama3.2)")
+
+        save_ai = QPushButton("Save Online Settings")
+        save_ai.setObjectName("PrimaryBtn")
+        def do_save_ai():
+            self.store.set_setting("ai_provider", prov.currentData())
+            self.store.set_setting("ai_key", key_in.text().strip())
+            self.store.set_setting("ai_endpoint", ep_in.text().strip())
+            self.store.set_setting("ai_model", mod_in.text().strip())
+            QMessageBox.information(self, "Saved ✓", "Online Tutor settings saved locally.")
+        save_ai.clicked.connect(do_save_ai)
+
+        ol.addWidget(QLabel("AI Tutor Provider (optional):"))
+        ol.addWidget(prov)
+        ol.addWidget(key_in)
+        ol.addWidget(ep_in)
+        ol.addWidget(mod_in)
+        ol.addWidget(save_ai, alignment=Qt.AlignmentFlag.AlignRight)
+        lay.addWidget(oc)
+
+        # Progress management
+        pc = QFrame()
+        pc.setObjectName("Card")
+        pl = QHBoxLayout(pc)
+        pl.setContentsMargins(18, 14, 18, 14)
+        pl.addWidget(QLabel(f"<b>💾 Local Progress DB:</b>  {self.store.path}"))
+        pl.addStretch()
+        exp_b = QPushButton("Export JSON")
+        exp_b.clicked.connect(self._export_progress)
+        rst_b = QPushButton("Reset Progress")
+        rst_b.setObjectName("DangerBtn")
+        rst_b.clicked.connect(self._reset_progress)
+        pl.addWidget(exp_b)
+        pl.addWidget(rst_b)
+        lay.addWidget(pc)
+        lay.addStretch()
+
+    def _export_progress(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(self, "Export Progress JSON", "fluidlab_progress.json", "JSON (*.json)")
+        if not path:
+            return
+        Path(path).write_text(json.dumps(self.store.export_progress(), indent=2), encoding="utf-8")
+        QMessageBox.information(self, "Exported ✓", f"Saved progress to {path}")
+
+    def _reset_progress(self) -> None:
+        reply = QMessageBox.question(self, "Reset Progress?", "Clear all XP, completed modules, notes & MCQ history?")
+        if reply == QMessageBox.StandardButton.Yes:
+            self.store.reset_progress()
+            self._refresh_xp_widgets()
+            self._render_home()
