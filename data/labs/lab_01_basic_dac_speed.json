@@ -4,7 +4,12 @@
   "title": "Meter-Out Speed Control of a Double-Acting Cylinder",
   "domain": "pneumatic",
   "estimated_minutes": 20,
-  "standards": ["ISO 1219-1", "IS 7513", "ISO 5599", "IS 12994"],
+  "standards": [
+    "ISO 1219-1",
+    "IS 7513",
+    "ISO 5599",
+    "IS 12994"
+  ],
   "objectives": [
     "Configure a 5/2-way directional control valve with a double-acting cylinder (ISO 5599 ports 1, 2, 3, 4, 5).",
     "Compare actuator extension smoothness when restricting exhaust flow (meter-out) versus supply flow (meter-in).",

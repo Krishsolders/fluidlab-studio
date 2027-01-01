@@ -190,7 +190,7 @@ class FluidLabWindow(QMainWindow):
         rc.setSpacing(4)
         self.rank_lbl = QLabel("🔧 Apprentice Wrench")
         self.rank_lbl.setStyleSheet("font-weight: 700; font-size: 12px;")
-        self.xp_lbl = QLabel("0 XP  •  🔥 1 day streak")
+        self.xp_lbl = QLabel("0 XP • 🔥 1 day streak")
         self.xp_lbl.setObjectName("Muted")
         self.xp_lbl.setStyleSheet("font-size: 11px;")
         self.xp_bar = QProgressBar()
@@ -202,16 +202,16 @@ class FluidLabWindow(QMainWindow):
 
         sb.addSpacing(4)
         nav_items = [
-            ("tracks", "←  Home (Tracks)"),
-            ("home", "📊  Overview"),
-            ("learn", "📚  Learn (5 Levels)"),
-            ("atlas", "🧭  Cylinders && DCVs"),
-            ("sim", "⚡  Simulator Lab"),
-            ("practice", "🧠  Practice && Q&&A"),
-            ("calc", "🧮  Quick Calculators"),
-            ("labs", "🧪  Hands-On Labs"),
-            ("standards", "📏  Standards Ref"),
-            ("settings", "🌐  Online && Themes"),
+            ("tracks", "← Home (Tracks)"),
+            ("home", "📊 Overview"),
+            ("learn", "📚 Learn (5 Levels)"),
+            ("atlas", "🧭 Cylinders && DCVs"),
+            ("sim", "⚡ Simulator Lab"),
+            ("practice", "🧠 Practice && Q&&A"),
+            ("calc", "🧮 Quick Calculators"),
+            ("labs", "🧪 Hands-On Labs"),
+            ("standards", "📏 Standards Ref"),
+            ("settings", "🌐 Online && Themes"),
         ]
         for key, label in nav_items:
             btn = QPushButton(label)
@@ -321,7 +321,7 @@ class FluidLabWindow(QMainWindow):
         streak = self.store.get_streak()
         rank, emoji, floor, nxt = rank_for_xp(xp)
         self.rank_lbl.setText(f"{emoji} {rank}")
-        self.xp_lbl.setText(f"{xp} XP  •  🔥 {streak}d streak")
+        self.xp_lbl.setText(f"{xp} XP • 🔥 {streak}d streak")
         self.xp_bar.setRange(0, max(1, nxt - floor))
         self.xp_bar.setValue(min(nxt - floor, xp - floor))
 
@@ -348,7 +348,7 @@ class FluidLabWindow(QMainWindow):
         lay.setContentsMargins(36, 36, 36, 36)
         lay.setSpacing(22)
 
-        hdr = QLabel("Welcome to FluidLab Studio  👋")
+        hdr = QLabel("Welcome to FluidLab Studio 👋")
         hdr.setStyleSheet("font-size: 28px; font-weight: 800;")
         hdr.setAlignment(Qt.AlignmentFlag.AlignCenter)
         sub = QLabel("Choose what you want to learn & simulate today — built to grow into a full Automation Suite!")
@@ -372,22 +372,22 @@ class FluidLabWindow(QMainWindow):
         f_ico = QLabel("💧")
         f_ico.setStyleSheet("font-size: 48px;")
         f_ico.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        f_badge = QLabel("●  READY NOW — 100% OFFLINE")
+        f_badge = QLabel("● READY NOW — 100% OFFLINE")
         f_badge.setObjectName("BadgeOk")
         f_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
         f_title = QLabel("Pneumatics & Hydraulics")
         f_title.setStyleSheet("font-size: 21px; font-weight: 800;")
         f_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         f_desc = QLabel(
-            f"•  {self.total_modules} Deep Student-Friendly Modules (5 Open Levels)\n"
-            "•  Complete Cylinders & DCVs Airflow Atlas (All PDF Types)\n"
-            "•  19 Labeled Diagrams + 6 Scientific Matplotlib Plots\n"
-            "•  Interactive Wire-Bending Simulator & Oscilloscope\n"
-            "•  40 Solved Examples + 12 Detailed Comparison Tables\n"
-            "•  5 Essential Hands-On Labs from Combined.pdf"
+            f"• {self.total_modules} Deep Student-Friendly Modules (5 Open Levels)\n"
+            "• Complete Cylinders & DCVs Airflow Atlas (All Cylinder & Valve Types)\n"
+            "• 19 Labeled Diagrams + 6 Scientific Matplotlib Plots\n"
+            "• Interactive Wire-Bending Simulator & Oscilloscope\n"
+            "• 40 Solved Examples + 12 Detailed Comparison Tables\n"
+            "• 6 Essential Hands-On Labs (Pneumatic & Electro-Pneumatic)"
         )
         f_desc.setStyleSheet("font-size: 13.5px; line-height: 1.55;")
-        f_btn = QPushButton("🚀  Open Fluid Power Studio →")
+        f_btn = QPushButton("🚀 Open Fluid Power Studio →")
         f_btn.setObjectName("PrimaryBtn")
         f_btn.setMinimumHeight(46)
         f_btn.setStyleSheet("font-size: 15px; font-weight: 800;")
@@ -409,22 +409,22 @@ class FluidLabWindow(QMainWindow):
         p_ico = QLabel("🤖")
         p_ico.setStyleSheet("font-size: 48px;")
         p_ico.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        p_badge = QLabel("🚧  COMING SOON — PLUG-IN SLOT READY")
+        p_badge = QLabel("🚧 COMING SOON — PLUG-IN SLOT READY")
         p_badge.setObjectName("BadgeWarm")
         p_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
         p_title = QLabel("PLC & Ladder Automation")
         p_title.setStyleSheet("font-size: 21px; font-weight: 800;")
         p_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         p_desc = QLabel(
-            "•  Architecture already decoupled via VirtualIOBus!\n"
-            "•  Planned: Full IEC 61131-3 Ladder Logic Simulator\n"
-            "•  Planned: Timers (TON / TOF / TONR) & Counters (CTU / CTD)\n"
-            "•  Planned: Memory Coils (M-bits) & Structured Text (ST)\n"
-            "•  Planned: Direct Siemens LOGO! Lab Import (UNIT-5 PDF)\n"
-            "•  Click below to jump to the PLC Bridge lesson today!"
+            "• Architecture already decoupled via VirtualIOBus!\n"
+            "• Planned: Full IEC 61131-3 Ladder Logic Simulator\n"
+            "• Planned: Timers (TON / TOF / TONR) & Counters (CTU / CTD)\n"
+            "• Planned: Memory Coils (M-bits) & Structured Text (ST)\n"
+            "• Planned: Direct Ladder Logic Project Import (.lld)\n"
+            "• Click below to jump to the PLC Bridge lesson today!"
         )
         p_desc.setStyleSheet("font-size: 13.5px; line-height: 1.55;")
-        p_btn = QPushButton("🤖  Open PLC Workspace →")
+        p_btn = QPushButton("🤖 Open PLC Workspace →")
         p_btn.setMinimumHeight(46)
         p_btn.setStyleSheet("font-size: 14px; font-weight: 700;")
         p_btn.clicked.connect(lambda: self._switch_page("plc"))
@@ -446,7 +446,7 @@ class FluidLabWindow(QMainWindow):
         lay.setSpacing(18)
 
         top = QHBoxLayout()
-        back_b = QPushButton("←  Back to Home")
+        back_b = QPushButton("← Back to Home")
         back_b.clicked.connect(lambda: self._switch_page("tracks"))
         theme_b = QPushButton("🎨 Switch Theme")
         theme_b.clicked.connect(self._cycle_theme)
@@ -457,9 +457,9 @@ class FluidLabWindow(QMainWindow):
 
         hero = QFrame(); hero.setObjectName("ResearchCard")
         hl = QVBoxLayout(hero); hl.setContentsMargins(28, 24, 28, 24); hl.setSpacing(10)
-        b = QLabel("🚧  PLC TRACK — READY TO BUILD & PLUG IN")
+        b = QLabel("🚧 PLC TRACK — READY TO BUILD & PLUG IN")
         b.setObjectName("BadgeWarm")
-        ht = QLabel("🤖  PLC & Industrial Automation Workspace")
+        ht = QLabel("🤖 PLC & Industrial Automation Workspace")
         ht.setStyleSheet("font-size: 26px; font-weight: 800;")
         hs = QLabel(
             "This workspace is intentionally separate from Pneumatics & Hydraulics so each track stays focused! "
@@ -475,7 +475,7 @@ class FluidLabWindow(QMainWindow):
         cards = [
             ("🔄 Deterministic Scan Cycle", "Input Image (DI/AI) → Execute Program → Output Image (DO/AO) → Watchdog in 1–10 ms."),
             ("🪜 Ladder Logic Editor (Planned)", "Drag NO/NC contacts, coils, seal-in latches & live green power-rail highlighting."),
-            ("⏱️ Timers & Counters (Planned)", "TON, TOF, TONR retentive timers plus CTU, CTD, CTUD batch counters matching UNIT-5 LOGO! labs."),
+            ("⏱️ Timers & Counters (Planned)", "TON, TOF, TONR retentive timers plus CTU, CTD, CTUD batch counters for industrial automation labs."),
             ("🧩 Structured Text & M-Bits (Planned)", "Internal memory coils (%M0.0–%M15.7), IF/THEN/ELSE Structured Text, and saved .lld projects."),
         ]
         for idx, (ct, cb) in enumerate(cards):
@@ -488,7 +488,7 @@ class FluidLabWindow(QMainWindow):
         lay.addLayout(grid)
 
         go_row = QHBoxLayout()
-        home_btn = QPushButton("💧  Switch to Pneumatics && Hydraulics at Home")
+        home_btn = QPushButton("💧 Switch to Pneumatics && Hydraulics at Home")
         home_btn.setObjectName("PrimaryBtn")
         home_btn.clicked.connect(lambda: self._switch_page("tracks"))
         go_row.addWidget(home_btn)
@@ -553,7 +553,7 @@ class FluidLabWindow(QMainWindow):
             card.setObjectName("Card")
             cl = QVBoxLayout(card)
             cl.setContentsMargins(16, 14, 16, 14)
-            v = QLabel(f"{ico}  {val}")
+            v = QLabel(f"{ico} {val}")
             v.setStyleSheet("font-size: 20px; font-weight: 800;")
             lb = QLabel(lbl)
             lb.setObjectName(badge)
@@ -564,7 +564,7 @@ class FluidLabWindow(QMainWindow):
         lay.addLayout(stats_grid)
 
         # Open 5 Levels Grid
-        sec = QLabel("🗺️  Pick Any Level — All 5 Are Open!")
+        sec = QLabel("🗺️ Pick Any Level — All 5 Are Open!")
         sec.setObjectName("SectionTitle")
         lay.addWidget(sec)
 
@@ -578,7 +578,7 @@ class FluidLabWindow(QMainWindow):
             cl.setContentsMargins(16, 14, 16, 14)
             cl.setSpacing(6)
             top = QHBoxLayout()
-            badge = QLabel(f"{lvl_colors[idx % 5]}  LEVEL {lv['level']}")
+            badge = QLabel(f"{lvl_colors[idx % 5]} LEVEL {lv['level']}")
             badge.setObjectName("Badge")
             done_in_lv = sum(1 for m in lv["modules"] if self.store.get_module(m["id"])["completed"])
             cnt = QLabel(f"{done_in_lv}/{len(lv['modules'])} done")
@@ -653,7 +653,7 @@ class FluidLabWindow(QMainWindow):
                 for m in lv["modules"]:
                     done = self.store.get_module(m["id"])["completed"]
                     mark = "✅ " if done else "○ "
-                    mb = QPushButton(f"   {mark}{m['title'][:28].replace('&', '&&')}")
+                    mb = QPushButton(f" {mark}{m['title'][:28].replace('&', '&&')}")
                     mb.setStyleSheet(
                         f"text-align:left; font-size:11px; padding:5px 8px; border-radius:8px; "
                         f"border:1px solid {self.theme.accent if m['id'] == self.active_module_id else 'transparent'}; "
@@ -676,13 +676,13 @@ class FluidLabWindow(QMainWindow):
 
         # Header + Action buttons (clean, jargon-free — standards live in the Standards tab!)
         badges = QHBoxLayout()
-        b_lv = QLabel(f"Level {lv['level']}  •  Student-Friendly Guide")
+        b_lv = QLabel(f"Level {lv['level']} • Student-Friendly Guide")
         b_lv.setObjectName("Badge")
         badges.addWidget(b_lv)
         badges.addStretch()
         self.learn_content_lay.addLayout(badges)
 
-        title = QLabel(f"{guide.get('emoji', '📖')}  {mod['title']}")
+        title = QLabel(f"{guide.get('emoji', '📖')} {mod['title']}")
         title.setObjectName("Title")
         title.setWordWrap(True)
         self.learn_content_lay.addWidget(title)
@@ -707,10 +707,10 @@ class FluidLabWindow(QMainWindow):
             ac.setObjectName("AnalogyCard")
             al = QVBoxLayout(ac)
             al.setContentsMargins(18, 14, 18, 14)
-            t1 = QLabel(f"⚡ TL;DR in 10 seconds:  {guide.get('tldr', '')}")
+            t1 = QLabel(f"⚡ TL;DR in 10 seconds: {guide.get('tldr', '')}")
             t1.setWordWrap(True)
             t1.setStyleSheet("font-size: 14px; font-weight: 800;")
-            t2 = QLabel(f"💡 Everyday Analogy:  {guide.get('analogy', '')}")
+            t2 = QLabel(f"💡 Everyday Analogy: {guide.get('analogy', '')}")
             t2.setWordWrap(True)
             t2.setStyleSheet("font-size: 13px; margin-top: 4px;")
             al.addWidget(t1)
@@ -726,7 +726,7 @@ class FluidLabWindow(QMainWindow):
             dl.setContentsMargins(14, 12, 14, 12)
             dl.setSpacing(6)
             dh_row = QHBoxLayout()
-            dh = QLabel(f"🖼️  Figure {lv['level']}.{d_idx} — Labeled Visual Diagram")
+            dh = QLabel(f"🖼️ Figure {lv['level']}.{d_idx} — Labeled Visual Diagram")
             dh.setObjectName("SectionTitle")
             zoom_btn = QPushButton("🔍 Zoom Full Screen")
             zoom_btn.clicked.connect(lambda _c=False, dk=dkey, mt=mod["title"]: self._zoom_diagram(dk, mt))
@@ -745,7 +745,7 @@ class FluidLabWindow(QMainWindow):
             ll = QVBoxLayout(lc)
             ll.setContentsMargins(16, 12, 16, 12)
             ll.setSpacing(6)
-            ll.addWidget(QLabel("<b>📶  Progressive Mastery Ladder (Basic → Intermediate → Master)</b>"))
+            ll.addWidget(QLabel("<b>📶 Progressive Mastery Ladder (Basic → Intermediate → Master)</b>"))
             tier_row = QHBoxLayout()
             tier_row.setSpacing(8)
             for lbl_t, txt_t, bg_t, bd_t in [
@@ -777,7 +777,7 @@ class FluidLabWindow(QMainWindow):
             ol.setContentsMargins(18, 12, 18, 12)
             ol.addWidget(QLabel("<b>🎯 What You'll Master in This Lesson</b>"))
             for obj in extra["objectives"]:
-                ob = QLabel(f"  ✓  {obj}")
+                ob = QLabel(f" ✓ {obj}")
                 ob.setWordWrap(True)
                 ol.addWidget(ob)
             self.learn_content_lay.addWidget(oc)
@@ -805,7 +805,7 @@ class FluidLabWindow(QMainWindow):
             fl = QVBoxLayout(fc)
             fl.setContentsMargins(18, 14, 18, 14)
             fl.setSpacing(6)
-            fh = QLabel("🧮  Key Equations (Typeset Textbook Math)")
+            fh = QLabel("🧮 Key Equations (Typeset Textbook Math)")
             fh.setObjectName("SectionTitle")
             fl.addWidget(fh)
             for fm in mod["formulas"]:
@@ -855,7 +855,7 @@ class FluidLabWindow(QMainWindow):
                 pc.setObjectName("Card")
                 pl = QVBoxLayout(pc)
                 pl.setContentsMargins(14, 12, 14, 12)
-                pl.addWidget(QLabel("<b>📈  Interactive Engineering Graph (High-DPI Matplotlib Plot)</b>"))
+                pl.addWidget(QLabel("<b>📈 Interactive Engineering Graph (High-DPI Matplotlib Plot)</b>"))
                 img_lbl = QLabel()
                 img_lbl.setPixmap(ppm.scaledToWidth(760, Qt.TransformationMode.SmoothTransformation))
                 img_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -870,7 +870,7 @@ class FluidLabWindow(QMainWindow):
             cc_f.setObjectName("Card")
             cc_l = QVBoxLayout(cc_f)
             cc_l.setContentsMargins(18, 14, 18, 14)
-            cc_h = QLabel(f"⚖️  {cmp_data['title']}")
+            cc_h = QLabel(f"⚖️ {cmp_data['title']}")
             cc_h.setObjectName("SectionTitle")
             cc_l.addWidget(cc_h)
             ctw = QTableWidget(len(cmp_data["rows"]), len(cmp_data["headers"]))
@@ -895,7 +895,7 @@ class FluidLabWindow(QMainWindow):
             tc.setObjectName("Card")
             tl = QVBoxLayout(tc)
             tl.setContentsMargins(18, 14, 18, 14)
-            th = QLabel(f"📊  {tbl_data['caption']}")
+            th = QLabel(f"📊 {tbl_data['caption']}")
             th.setObjectName("SectionTitle")
             tl.addWidget(th)
             tw = QTableWidget(len(tbl_data["rows"]), len(tbl_data["headers"]))
@@ -913,7 +913,7 @@ class FluidLabWindow(QMainWindow):
         rw.setObjectName("RealWorldCard")
         rl = QVBoxLayout(rw)
         rl.setContentsMargins(18, 14, 18, 14)
-        rh = QLabel("🏭  Where You Actually See This in Real Life")
+        rh = QLabel("🏭 Where You Actually See This in Real Life")
         rh.setStyleSheet("font-weight: 800; font-size: 13px;")
         rb = QLabel(mod.get("real_world", ""))
         rb.setWordWrap(True)
@@ -935,9 +935,9 @@ class FluidLabWindow(QMainWindow):
                 wl = QVBoxLayout(wc)
                 wl.setContentsMargins(18, 14, 18, 14)
                 wl.setSpacing(4)
-                wt = QLabel(f"📝  Worked Example: {we['title']}")
+                wt = QLabel(f"📝 Worked Example: {we['title']}")
                 wt.setObjectName("SectionTitle")
-                wg = QLabel(f"<b>Given:</b>  {we['given']}")
+                wg = QLabel(f"<b>Given:</b> {we['given']}")
                 wg.setWordWrap(True)
                 wl.addWidget(wt)
                 wl.addWidget(wg)
@@ -947,7 +947,7 @@ class FluidLabWindow(QMainWindow):
                     sl.setWordWrap(True)
                     sl.setStyleSheet("font-family: monospace; font-size: 12px; padding-left: 8px;")
                     wl.addWidget(sl)
-                wa = QLabel(clean_rich_text(f"✅ Answer:  {we['answer']}"))
+                wa = QLabel(clean_rich_text(f"✅ Answer: {we['answer']}"))
                 wa.setTextFormat(Qt.TextFormat.RichText)
                 wa.setWordWrap(True)
                 wa.setStyleSheet(f"color: {self.theme.success}; font-weight: 800; font-size: 13px; margin-top: 6px;")
@@ -962,11 +962,11 @@ class FluidLabWindow(QMainWindow):
                 dfl = QVBoxLayout(dfc)
                 dfl.setContentsMargins(18, 14, 18, 14)
                 dfl.setSpacing(5)
-                dft = QLabel(f"📘  {df['title']}")
+                dft = QLabel(f"📘 {df['title']}")
                 dft.setObjectName("SectionTitle")
                 dfl.addWidget(dft)
                 for fact in df["facts"]:
-                    flb = QLabel(clean_rich_text(f"•  {fact}"))
+                    flb = QLabel(clean_rich_text(f"• {fact}"))
                     flb.setTextFormat(Qt.TextFormat.RichText)
                     flb.setWordWrap(True)
                     flb.setStyleSheet("font-size: 12.5px;")
@@ -988,9 +988,9 @@ class FluidLabWindow(QMainWindow):
                 mc.setObjectName("AlertBanner")
                 ml = QVBoxLayout(mc)
                 ml.setContentsMargins(18, 12, 18, 12)
-                ml.addWidget(QLabel(f"<b style='color:{self.theme.danger}'>⚠️  Common Mistakes &amp; Exam Traps</b>"))
+                ml.addWidget(QLabel(f"<b style='color:{self.theme.danger}'>⚠️ Common Mistakes &amp; Exam Traps</b>"))
                 for ms in extra["mistakes"]:
-                    mlb = QLabel(f"  •  {ms}")
+                    mlb = QLabel(f" • {ms}")
                     mlb.setWordWrap(True)
                     ml.addWidget(mlb)
                 self.learn_content_lay.addWidget(mc)
@@ -1000,13 +1000,13 @@ class FluidLabWindow(QMainWindow):
                 gc.setObjectName("Card")
                 gl = QVBoxLayout(gc)
                 gl.setContentsMargins(18, 12, 18, 12)
-                gl.addWidget(QLabel("<b>📖  Key Terms Glossary (Plain English)</b>"))
+                gl.addWidget(QLabel("<b>📖 Key Terms Glossary (Plain English)</b>"))
                 for term, defn in extra["glossary"]:
-                    glb = QLabel(f"<b>{term}:</b>  {defn}")
+                    glb = QLabel(f"<b>{term}:</b> {defn}")
                     glb.setWordWrap(True)
                     gl.addWidget(glb)
                 if extra.get("rule_of_thumb"):
-                    rot = QLabel(f"💡 Golden Rule of Thumb:  {extra['rule_of_thumb']}")
+                    rot = QLabel(f"💡 Golden Rule of Thumb: {extra['rule_of_thumb']}")
                     rot.setWordWrap(True)
                     rot.setStyleSheet(f"color: {self.theme.warm}; font-weight: 800; margin-top: 6px;")
                     gl.addWidget(rot)
@@ -1019,7 +1019,7 @@ class FluidLabWindow(QMainWindow):
             rc.setObjectName("ResearchCard")
             rcl = QVBoxLayout(rc)
             rcl.setContentsMargins(18, 14, 18, 14)
-            rh = QLabel(f"🔭  Cool Research Spotlight — {rs['title']}")
+            rh = QLabel(f"🔭 Cool Research Spotlight — {rs['title']}")
             rh.setStyleSheet("font-weight: 800; font-size: 13px;")
             rb = QLabel(rs["summary"])
             rb.setWordWrap(True)
@@ -1047,7 +1047,7 @@ class FluidLabWindow(QMainWindow):
         scl = QHBoxLayout(sim_cta)
         scl.setContentsMargins(18, 14, 18, 14)
         sc_txt = QVBoxLayout()
-        sc_h = QLabel("🛠️  Build & Test It Yourself in the Simulator!")
+        sc_h = QLabel("🛠️ Build & Test It Yourself in the Simulator!")
         sc_h.setStyleSheet("font-weight: 800; font-size: 14.5px;")
         sc_p = QLabel(suggestion)
         sc_p.setWordWrap(True)
@@ -1066,7 +1066,7 @@ class FluidLabWindow(QMainWindow):
         nc.setObjectName("Card")
         nl = QVBoxLayout(nc)
         nl.setContentsMargins(18, 14, 18, 14)
-        nh = QLabel("📝  Your Personal Study Notes (Saved Automatically)")
+        nh = QLabel("📝 Your Personal Study Notes (Saved Automatically)")
         nh.setObjectName("SectionTitle")
         note_edit = QPlainTextEdit(state["notes"])
         note_edit.setPlaceholderText("Jot down your own shortcut, exam hint, or lab observation...")
@@ -1159,7 +1159,7 @@ class FluidLabWindow(QMainWindow):
             if papers:
                 chunks.append("\n=== REAL RESEARCH PAPERS (OpenAlex) ===")
                 for pp in papers:
-                    chunks.append(f"• [{pp['year']}] {pp['title']} ({pp['cites']} citations)\n  {pp['url']}")
+                    chunks.append(f"• [{pp['year']}] {pp['title']} ({pp['cites']} citations)\n {pp['url']}")
             if chunks:
                 txt.setPlainText("\n\n".join(chunks))
             else:
@@ -1307,13 +1307,13 @@ class FluidLabWindow(QMainWindow):
         ask_lay.setContentsMargins(16, 14, 16, 14)
         ask_lay.setSpacing(10)
 
-        ask_hdr = QLabel("<b>💬  Ask Any Fluid Power Question → Long Point-Wise Answer + Matching Diagram!</b>")
+        ask_hdr = QLabel("<b>💬 Ask Any Fluid Power Question → Long Point-Wise Answer + Matching Diagram!</b>")
         ask_hdr.setStyleSheet("font-size: 14px;")
         ask_lay.addWidget(ask_hdr)
 
         in_row = QHBoxLayout()
         self.ask_input = QLineEdit()
-        self.ask_input.setPlaceholderText("Ask e.g.: How does air move in a 5/2 valve?  or  Explain tandem cylinder vs double acting...")
+        self.ask_input.setPlaceholderText("Ask e.g.: How does air move in a 5/2 valve? or Explain tandem cylinder vs double acting...")
         self.ask_input.returnPressed.connect(self._run_ask_question)
         self.ask_btn = QPushButton("💡 Answer + Diagram!")
         self.ask_btn.setObjectName("PrimaryBtn")
@@ -1333,24 +1333,24 @@ class FluidLabWindow(QMainWindow):
         ex_lay = QVBoxLayout(ex_host)
         ex_lay.setContentsMargins(16, 14, 16, 14)
         ex_lay.setSpacing(12)
-        ex_lay.addWidget(QLabel("<b>📝  Extra Step-by-Step Worked Numericals (Levels 1–5)</b>"))
+        ex_lay.addWidget(QLabel("<b>📝 Extra Step-by-Step Worked Numericals (Levels 1–5)</b>"))
         for ex in EXTRA_WORKED_EXAMPLES:
             ec = QFrame()
             ec.setObjectName("Card")
             el = QVBoxLayout(ec)
             el.setContentsMargins(16, 12, 16, 12)
             el.setSpacing(4)
-            eh = QLabel(f"Level {ex['level']}  •  {ex['title']}")
+            eh = QLabel(f"Level {ex['level']} • {ex['title']}")
             eh.setObjectName("Badge")
             el.addWidget(eh)
-            eg = QLabel(clean_rich_text(f"<b>Given:</b>  {ex['given']}"))
+            eg = QLabel(clean_rich_text(f"<b>Given:</b> {ex['given']}"))
             eg.setTextFormat(Qt.TextFormat.RichText); eg.setWordWrap(True); el.addWidget(eg)
             for st in ex["steps"]:
                 sl = QLabel(clean_rich_text(st))
                 sl.setTextFormat(Qt.TextFormat.RichText); sl.setWordWrap(True)
                 sl.setStyleSheet("padding-left: 10px; font-size: 12.5px;")
                 el.addWidget(sl)
-            ea = QLabel(clean_rich_text(f"✅  {ex['answer']}"))
+            ea = QLabel(clean_rich_text(f"✅ {ex['answer']}"))
             ea.setTextFormat(Qt.TextFormat.RichText); ea.setWordWrap(True)
             ea.setStyleSheet(f"color:{self.theme.success}; font-weight:800; margin-top:4px;")
             el.addWidget(ea)
@@ -1371,7 +1371,7 @@ class FluidLabWindow(QMainWindow):
     def _render_mcqs(self) -> None:
         _clear_layout(self.mcq_list_lay)
         r_c, tot_c = self.store.mcq_stats()
-        self.mcq_score_lbl.setText(f"🏆 Solved: {r_c} / {tot_c} attempted  (+15 XP each)")
+        self.mcq_score_lbl.setText(f"🏆 Solved: {r_c} / {tot_c} attempted (+15 XP each)")
         prev_map = self.store.get_mcq_map()
         items = self.mcq_order if self.mcq_filter == 0 else [q for q in self.mcq_order if q["level"] == self.mcq_filter]
         for idx, q in enumerate(items, 1):
@@ -1380,7 +1380,7 @@ class FluidLabWindow(QMainWindow):
             cl = QVBoxLayout(card)
             cl.setContentsMargins(16, 12, 16, 12)
             cl.setSpacing(8)
-            hdr = QLabel(f"Q{idx} • Level {q['level']}  |  {', '.join(q.get('standards', []))}")
+            hdr = QLabel(f"Q{idx} • Level {q['level']} | {', '.join(q.get('standards', []))}")
             hdr.setObjectName("Badge")
             hdr.setMaximumWidth(280)
             qt = QLabel(q["question"])
@@ -1394,7 +1394,7 @@ class FluidLabWindow(QMainWindow):
             opts_lay.setSpacing(6)
             for oi, opt in enumerate(q["options"]):
                 safe_opt = opt.replace("&", "&&")
-                btn = QPushButton(f"{chr(65+oi)}.  {safe_opt}")
+                btn = QPushButton(f"{chr(65+oi)}. {safe_opt}")
                 btn.setStyleSheet("text-align: left; padding: 8px 12px;")
                 if attempt is not None:
                     if oi == q["correct_index"]:
@@ -1471,7 +1471,7 @@ class FluidLabWindow(QMainWindow):
         self._refresh_xp_widgets()
         color = self.theme.success if res.score_pct >= 75 else (self.theme.warm if res.score_pct >= 50 else self.theme.danger)
         self.sa_feedback_card.setVisible(True)
-        self.sa_fb_title.setText(f"{res.score_pct}%  —  {res.verdict}  [{res.mode}]")
+        self.sa_fb_title.setText(f"{res.score_pct}% — {res.verdict} [{res.mode}]")
         self.sa_fb_title.setStyleSheet(f"font-size: 15px; font-weight: 800; color: {color};")
         self.sa_fb_body.setText(res.feedback)
         self.sa_fb_model.setText(f"✅ Model Answer:\n{res.model_answer}")
@@ -1502,7 +1502,7 @@ class FluidLabWindow(QMainWindow):
 
     def _render_ask_answer(self, ans: dict[str, Any]) -> None:
         _clear_layout(self.ask_result_lay)
-        hdr = QLabel(f"📘  {ans['title']}")
+        hdr = QLabel(f"📘 {ans['title']}")
         hdr.setObjectName("SectionTitle")
         self.ask_result_lay.addWidget(hdr)
 
@@ -1516,8 +1516,9 @@ class FluidLabWindow(QMainWindow):
         src_row.addWidget(g_open)
         self.ask_result_lay.addLayout(src_row)
 
-        # Matching labeled diagram!
-        self.ask_result_lay.addWidget(ModuleDiagramWidget(ans["diagram_key"], self.theme, height_px=270))
+        # Matching labeled diagram ONLY when relevant (skip if text-only or no exact match!)
+        if ans.get("diagram_key"):
+            self.ask_result_lay.addWidget(ModuleDiagramWidget(ans["diagram_key"], self.theme, height_px=270))
 
         # Structured point-wise breakdown card
         pc = QFrame()
@@ -1527,13 +1528,13 @@ class FluidLabWindow(QMainWindow):
         pl.setSpacing(6)
         pl.addWidget(QLabel("<b>Point-Wise Explanation:</b>"))
         for idx, pt in enumerate(ans["points"], 1):
-            lb = QLabel(clean_rich_text(f"<b>{idx}.</b>  {pt}"))
+            lb = QLabel(clean_rich_text(f"<b>{idx}.</b> {pt}"))
             lb.setTextFormat(Qt.TextFormat.RichText)
             lb.setWordWrap(True)
             lb.setStyleSheet("font-size: 13px;")
             pl.addWidget(lb)
         if ans.get("live_extra"):
-            ex_l = QLabel(clean_rich_text(f"<b>🌐 Additional Live Web Context:</b>  {ans['live_extra'][:650]}"))
+            ex_l = QLabel(clean_rich_text(f"<b>🌐 Additional Live Web Context:</b> {ans['live_extra'][:650]}"))
             ex_l.setTextFormat(Qt.TextFormat.RichText)
             ex_l.setWordWrap(True)
             ex_l.setStyleSheet(f"margin-top:8px; padding:10px; background:{self.theme.accent_soft}; border-radius:8px; font-size:12px;")
@@ -1546,9 +1547,9 @@ class FluidLabWindow(QMainWindow):
         lay.setContentsMargins(24, 18, 24, 28)
         lay.setSpacing(14)
 
-        t = QLabel("🧭  Complete Cylinders & DCVs Airflow Atlas (From Your PDFs!)")
+        t = QLabel("🧭 Complete Cylinders & DCVs Airflow Atlas")
         t.setObjectName("Title")
-        sub = QLabel("Every single cylinder & directional control valve from UNIT-1 & UNIT-2 — with cutaway diagrams showing EXACTLY how air/oil moves!")
+        sub = QLabel("Every single cylinder & directional control valve in Hydraulics & Pneumatics — with cutaway diagrams showing EXACTLY how air/oil moves!")
         sub.setObjectName("Muted")
         sub.setWordWrap(True)
         lay.addWidget(t)
@@ -1561,7 +1562,7 @@ class FluidLabWindow(QMainWindow):
             cl.setContentsMargins(18, 14, 18, 14)
             cl.setSpacing(8)
             hr = QHBoxLayout()
-            kb = QLabel(f"{entry['kind']}  •  {entry['pdf_ref']}")
+            kb = QLabel(f"{entry['kind']} • {entry['pdf_ref']}")
             kb.setObjectName("BadgeWarm" if entry["kind"] == "DCV" else "Badge")
             nt = QLabel(entry["name"])
             nt.setObjectName("SectionTitle")
@@ -1576,7 +1577,7 @@ class FluidLabWindow(QMainWindow):
             f_in = QFrame()
             f_in.setStyleSheet(f"background:{self.theme.danger_soft}; border:1px solid {self.theme.danger}; border-radius:8px;")
             fil = QVBoxLayout(f_in); fil.setContentsMargins(10, 7, 10, 7)
-            lbl_in = QLabel(clean_rich_text(f"<b>🔴 Supply / Extend Path:</b>  {entry['air_in']}"))
+            lbl_in = QLabel(clean_rich_text(f"<b>🔴 Supply / Extend Path:</b> {entry['air_in']}"))
             lbl_in.setTextFormat(Qt.TextFormat.RichText); lbl_in.setWordWrap(True)
             lbl_in.setStyleSheet("font-size:12px; border:none; background:transparent;")
             fil.addWidget(lbl_in)
@@ -1584,7 +1585,7 @@ class FluidLabWindow(QMainWindow):
             f_out = QFrame()
             f_out.setStyleSheet(f"background:{self.theme.accent_soft}; border:1px solid {self.theme.accent}; border-radius:8px;")
             fol = QVBoxLayout(f_out); fol.setContentsMargins(10, 7, 10, 7)
-            lbl_out = QLabel(clean_rich_text(f"<b>🔵 Return / Retract Path:</b>  {entry['air_out']}"))
+            lbl_out = QLabel(clean_rich_text(f"<b>🔵 Return / Retract Path:</b> {entry['air_out']}"))
             lbl_out.setTextFormat(Qt.TextFormat.RichText); lbl_out.setWordWrap(True)
             lbl_out.setStyleSheet("font-size:12px; border:none; background:transparent;")
             fol.addWidget(lbl_out)
@@ -1594,7 +1595,7 @@ class FluidLabWindow(QMainWindow):
             cl.addLayout(flow_row)
 
             for pt in entry["points"]:
-                plb = QLabel(clean_rich_text(f"  •  {pt}"))
+                plb = QLabel(clean_rich_text(f" • {pt}"))
                 plb.setTextFormat(Qt.TextFormat.RichText); plb.setWordWrap(True)
                 plb.setStyleSheet("font-size: 12.5px;")
                 cl.addWidget(plb)
@@ -1626,7 +1627,7 @@ class FluidLabWindow(QMainWindow):
         lay.setContentsMargins(26, 22, 26, 28)
         lay.setSpacing(16)
 
-        t = QLabel("🧮  Quick Visual Engineering Calculators")
+        t = QLabel("🧮 Quick Visual Engineering Calculators")
         t.setObjectName("Title")
         lay.addWidget(t)
 
@@ -1648,7 +1649,7 @@ class FluidLabWindow(QMainWindow):
             import math
             ac = math.pi * (p_bore.value() * 1e-3) ** 2 / 4
             aa = max(0.0, math.pi * ((p_bore.value() * 1e-3) ** 2 - (p_rod.value() * 1e-3) ** 2) / 4)
-            p_out.setText(f"Extend: {p_bar.value()*1e5*ac/1000:.2f} kN  |  Retract: {p_bar.value()*1e5*aa/1000:.2f} kN")
+            p_out.setText(f"Extend: {p_bar.value()*1e5*ac/1000:.2f} kN | Retract: {p_bar.value()*1e5*aa/1000:.2f} kN")
         for w in (p_bar, p_bore, p_rod):
             w.valueChanged.connect(upd_pascal); pl.addWidget(w)
         pl.addWidget(p_out); upd_pascal()
@@ -1668,7 +1669,7 @@ class FluidLabWindow(QMainWindow):
             import math
             v = (c_q.value() / 60000.0) / (math.pi * (c_d.value() * 1e-3) ** 2 / 4)
             tag = "✅ Great!" if v <= 6.0 else "⚠️ Too fast (loss/heat!)"
-            c_out.setText(f"v = {v:.2f} m/s   {tag}")
+            c_out.setText(f"v = {v:.2f} m/s {tag}")
         c_q.valueChanged.connect(upd_cont); c_d.valueChanged.connect(upd_cont)
         cl.addWidget(c_q); cl.addWidget(c_d); cl.addWidget(c_out); upd_cont()
         grid.addWidget(cc, 0, 1)
@@ -1693,7 +1694,7 @@ class FluidLabWindow(QMainWindow):
             re = (r_v.value() * r_d.value() * 1e-3) / nu
             reg = "Laminar (Smooth)" if re < 2000 else ("Transitional" if re <= 4000 else "Turbulent (Lossy)")
             r_bar.setValue(min(6000, int(re)))
-            r_out.setText(f"Re = {int(re)}  —  {reg}")
+            r_out.setText(f"Re = {int(re)} — {reg}")
         r_vg.currentIndexChanged.connect(upd_re); r_v.valueChanged.connect(upd_re); r_d.valueChanged.connect(upd_re)
         rl.addWidget(r_vg); rl.addWidget(r_v); rl.addWidget(r_d); rl.addWidget(r_bar); rl.addWidget(r_out); upd_re()
         grid.addWidget(rc, 1, 0)
@@ -1717,7 +1718,7 @@ class FluidLabWindow(QMainWindow):
                 return
             p0 = 0.9 * p1
             v0 = (dv * (p1 / p0) ** (1.0 / n)) / (1.0 - (p1 / p2) ** (1.0 / n))
-            a_out.setText(f"Pre-charge p₀ = {p0:.1f} bar   |   V₀ = {v0:.2f} L")
+            a_out.setText(f"Pre-charge p₀ = {p0:.1f} bar | V₀ = {v0:.2f} L")
         for w in (a_dv, a_p1, a_p2):
             w.valueChanged.connect(upd_acc); al.addWidget(w)
         a_n.currentIndexChanged.connect(upd_acc); al.addWidget(a_n); al.addWidget(a_out); upd_acc()
@@ -1732,7 +1733,7 @@ class FluidLabWindow(QMainWindow):
         lay.setContentsMargins(26, 22, 26, 28)
         lay.setSpacing(14)
 
-        t = QLabel("🧪  Hands-On Labs (Pluggable JSON Manifests)")
+        t = QLabel("🧪 Hands-On Labs (Pluggable JSON Manifests)")
         t.setObjectName("Title")
         sub = QLabel("Drop any new lab JSON file into data/labs/ (matching lab_schema.json) and it pops up right here!")
         sub.setObjectName("Muted")
@@ -1744,7 +1745,7 @@ class FluidLabWindow(QMainWindow):
             card.setObjectName("Card")
             cl = QVBoxLayout(card)
             cl.setContentsMargins(18, 16, 18, 16)
-            hdr = QLabel(f"Level {lab['level']}  •  {lab.get('domain', 'fluid')}  •  ~{lab.get('estimated_minutes', 20)} min")
+            hdr = QLabel(f"Level {lab['level']} • {lab.get('domain', 'fluid')} • ~{lab.get('estimated_minutes', 20)} min")
             hdr.setObjectName("Badge")
             hdr.setMaximumWidth(300)
             lt = QLabel(lab["title"])
@@ -1752,7 +1753,7 @@ class FluidLabWindow(QMainWindow):
             cl.addWidget(hdr)
             cl.addWidget(lt)
             for obj in lab.get("objectives", []):
-                o = QLabel(f"  ✓  {obj}")
+                o = QLabel(f" ✓ {obj}")
                 o.setWordWrap(True)
                 cl.addWidget(o)
             go = QPushButton("⚡ Launch Starter Circuit in Simulator")
@@ -1768,7 +1769,7 @@ class FluidLabWindow(QMainWindow):
         lay.setContentsMargins(26, 22, 26, 28)
         lay.setSpacing(16)
 
-        t = QLabel("🎨  Themes, Progress & Optional Online Boost")
+        t = QLabel("🎨 Themes, Progress & Optional Online Boost")
         t.setObjectName("Title")
         lay.addWidget(t)
 
@@ -1780,7 +1781,7 @@ class FluidLabWindow(QMainWindow):
         tl.addWidget(QLabel("<b>Pick a Vibe You Actually Like Studying In!</b>"))
         tgrid = QGridLayout()
         for i, th in enumerate(THEMES.values()):
-            b = QPushButton(f"{th.emoji}  {th.name}\n{th.tagline[:38]}")
+            b = QPushButton(f"{th.emoji} {th.name}\n{th.tagline[:38]}")
             b.setMinimumHeight(56)
             b.clicked.connect(lambda _c=False, k=th.key: self.apply_theme(k))
             tgrid.addWidget(b, i // 2, i % 2)
@@ -1838,7 +1839,7 @@ class FluidLabWindow(QMainWindow):
         pc.setObjectName("Card")
         pl = QHBoxLayout(pc)
         pl.setContentsMargins(18, 14, 18, 14)
-        pl.addWidget(QLabel(f"<b>💾 Local Progress DB:</b>  {self.store.path}"))
+        pl.addWidget(QLabel(f"<b>💾 Local Progress DB:</b> {self.store.path}"))
         pl.addStretch()
         exp_b = QPushButton("Export JSON")
         exp_b.clicked.connect(self._export_progress)

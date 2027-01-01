@@ -16,6 +16,34 @@ from .online_service import fetch_ddg_instant, fetch_openalex_papers, fetch_wiki
 
 # (keywords, diagram_key, title, point-wise explanation)
 TOPIC_KB: list[tuple[list[str], str, str, list[str]]] = [
+    (["race condition", "race", "hazard", "timing conflict", "simultaneous signal", "double trigger", "misstep"], None, "What Is a Race Condition in Pneumatics & Electro-Pneumatics?", [
+        "Definition: A race condition happens when TWO competing signals (air pilots, roller limit switches, or relay contacts) change or arrive at nearly the same instant — so the circuit's behavior depends unpredictably on whichever signal wins by a few milliseconds!",
+        "Classic Pneumatic Example (Opposing Pilots / Overlap): In A+ B+ B− A−, cylinder B must retract while limit switch a1 is still holding pilot 14 ON. As soon as b1 flips pilot 12 ON, both pilots race against each other on the 5/2 spool — causing chatter, mid-stroke stalling, or frozen deadlock.",
+        "Classic Electro-Pneumatic Example (Relay Race): Two relays K1 and K2 toggle each other directly without interlocking or group separation — because mechanical relays take 5–20 ms to pull in/drop out, one relay briefly overlaps the other, skipping a step or energizing both solenoids 1M1 & 1M2 together!",
+        "Why Compressed Air Makes It Worse: Air travels down tubes at finite acoustic/pressure-wave speed (delays depend on hose length & volume). A shorter 1 m hose beats a 4 m hose by tens of milliseconds, turning a circuit that worked in simulation into a random bug on the real machine!",
+        "How Engineers Eliminate Race Conditions: (1) Group Isolation (Cascade method or Step-Counter) so conflicting pilots NEVER share power; (2) Electrical NC Interlocks (wire K2-NC in series with K1 and vice versa); (3) Edge-triggered One-Shots / latching relays; (4) Deterministic PLC scan cycle (reads all inputs together before executing logic!).",
+        "Key Difference vs. Signal Overlap: Signal Overlap is the steady-state condition where both opposing pilots stay ON together; a Race Condition is the timing-sensitive hazard where two signals fight to switch first and create unpredictable outcomes.",
+    ]),
+    (["cushion", "end stroke", "end-stroke", "decelerat", "slam"], "cylinder", "End-Stroke Cushioning in Cylinders", [
+        "What It Is: Built-in adjustable restriction near the last 10–25 mm of a cylinder stroke that traps a small pocket of exhaust air/oil to gently brake the piston before hitting the end cap.",
+        "Why Needed: Without cushioning, fast moving loads slam metal-to-metal, creating loud noise, vibration, and cracked tie-rods/seals.",
+        "How to Tune: Screw the cushion needle inward slowly until the piston glides silently into the end cap without bouncing.",
+    ]),
+    (["waterhammer", "pressure spike", "shock", "surge"], "accumulator", "Hydraulic Waterhammer & Pressure Spikes", [
+        "What It Is: When a fast-moving column of oil hits a suddenly closed valve, its kinetic energy converts straight into a massive short pressure spike (can reach 2–3× normal pressure!).",
+        "Damage: Splits hoses, blows O-rings, cracks valve manifolds, and breaks pressure gauges.",
+        "Fixes: Install a small N₂ bladder accumulator close to the valve, use slower proportional ramp-down valves, or add a soft-shift spool.",
+    ]),
+    (["diesel effect", "burn seal", "charred oil", "ignition"], "frl", "Diesel Effect in Hydraulics", [
+        "What It Is: When trapped air bubbles inside hydraulic oil are compressed super fast at high pressure, their temperature momentarily jumps past 800 °C — igniting oil vapor like a diesel engine!",
+        "Symptoms: Blackened, burnt-smelling oil and scorched hard/cracked piston seals.",
+        "Fixes: Bleed trapped air from highest cylinder points during commissioning and eliminate suction-line air leaks (aeration).",
+    ]),
+    (["hysteresis", "dead band", "dead-band", "override"], "pressure_valves", "Valve Hysteresis, Dead-Band & Pressure Override", [
+        "Hysteresis: Difference in valve output/flow for the exact same input command when ramping UP vs. ramping DOWN (caused by spool friction & magnetic lag). Servo < 0.2%; Proportional 1–3%.",
+        "Dead-Band: Small zero-input zone around center where a proportional spool slightly overlaps ports and produces zero flow (great for holding still, bad for ultra-fine tracking).",
+        "Pressure Override: Difference between a relief valve's cracking pressure (first trickle) and full-flow pressure (15–30% on direct-acting; only 3–5% on pilot-operated compound relief!).",
+    ]),
     (["telescopic", "multi-stage", "multistage", "stage", "dump truck", "sleeves"], "telescopic", "Telescopic Pneumatic / Hydraulic Cylinder & Applications", [
         "What It Is: A special cylinder made of 2 to 5 nested hollow tubes ('stages' or 'sleeves') that slide out one inside another — just like a pirate telescope or car radio antenna!",
         "Why Engineers Use It: It delivers a HUGE stroke length while folding down into a very SHORT retracted body (saves up to 60–70% mounting height!).",
@@ -212,30 +240,33 @@ def answer_any_question(question: str) -> dict[str, Any]:
             best_entry = entry
 
     _kws, diag_key, title, pts = best_entry
-    if best_score < 1.5:
+    if best_score < 2.2:
+        diag_key = None
         title = f"Answer: {q_clean}"
         pts = [
-            "No exact offline card matched those words — live web context below + click 'Open on Google' for full illustrated results!",
-            "Tip: Try mentioning a component name like 'telescopic cylinder', 'tandem cylinder', '5/2 valve', 'meter-out', 'FRL', 'cavitation', 'accumulator', or 'cascade'.",
+            "No exact offline card matched that exact phrase — see live web answer pasted below or click 'Open Full Answer on Google'!",
+            "Tip: Try topics like 'race condition', 'telescopic cylinder', 'tandem cylinder', '5/2 valve', 'meter-out', 'FRL', 'cavitation', 'accumulator', 'waterhammer', or 'cascade'.",
         ]
         source_note = "Live Web Lookup"
     else:
-        source_note = "FluidLab Verified Knowledge Base"
+        source_note = "FluidLab Engineering Knowledge Base"
 
+    # Filter live web extras strictly for engineering relevance (NO off-topic marathon/medical results!)
+    eng_re = re.compile(r"(pneumat|hydraul|valve|cylinder|piston|relay|plc|fluid|actuator|pressure|circuit|compressor|pump|solenoid|cascade)", re.I)
     live_blocks: list[str] = []
     wiki = fetch_wikipedia_summary(q_clean)
-    if not wiki.get("ok"):
+    if not wiki.get("ok") or not eng_re.search(wiki.get("summary", "")):
         wiki = fetch_wikipedia_summary(f"{q_clean} cylinder valve hydraulic pneumatic")
-    if wiki.get("ok") and wiki.get("summary"):
+    if wiki.get("ok") and wiki.get("summary") and eng_re.search(wiki["summary"]) and (best_score < 2.2 or any(w in wiki["title"].lower() for w in q_toks if len(w) >= 4)):
         live_blocks.append(f"Wikipedia ({wiki.get('title', '')}):\n{wiki['summary']}")
-        source_note += f"  +  Wikipedia"
+        source_note += "  +  Wikipedia"
     ddg = fetch_ddg_instant(q_clean)
     if ddg.get("ok"):
         ddg_txt = ddg.get("abstract") or "\n• ".join(ddg.get("related", [])[:4])
-        if ddg_txt:
+        if ddg_txt and eng_re.search(ddg_txt):
             live_blocks.append(f"DuckDuckGo Quick Facts:\n{ddg_txt}")
             source_note += "  +  DuckDuckGo"
-    papers = fetch_openalex_papers(q_clean, limit=2)
+    papers = [pp for pp in fetch_openalex_papers(f"{q_clean} fluid power", limit=3) if eng_re.search(pp["title"])][:2]
     if papers:
         p_lines = "\n".join(f"• [{pp['year']}] {pp['title']} ({pp['url']})" for pp in papers)
         live_blocks.append(f"Related Engineering Papers (OpenAlex):\n{p_lines}")

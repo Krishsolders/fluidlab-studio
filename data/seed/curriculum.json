@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "FluidLab Studio — Open Fluid Power & Automation Curriculum",
-  "backbone_source": "21MHC203J Fluid Power System and Automation (UNIT-1 to UNIT-5 PDFs, read-only ingested)",
+  "backbone_source": "FluidLab Studio Open Fluid Power & Automation Curriculum",
   "levels": [
     {
       "level": 1,
@@ -9,7 +9,7 @@
       "title": "Fluid Mechanics Foundations & Standards",
       "subtitle": "Hydromechanics, Pascal's Law, viscosity grades (ISO VG / IS 9466), cavitation & ISO 4413/4414 safety",
       "pdf_sources": [
-        "UNIT-1 ppt.pdf (Lectures 1–2, 4, 8)"
+        "Core Fluid Power"
       ],
       "research_spotlight": {
         "title": "Biodegradable Fluids & Low-Energy Hydromechanics",
@@ -29,7 +29,7 @@
             "ISO 1219-1",
             "IS 7513"
           ],
-          "pdf_ref": "UNIT-1 ppt.pdf — Lectures 1 & 2",
+          "pdf_ref": "Core Fluid Power",
           "calculator_id": "pascal",
           "sections": [
             {
@@ -99,7 +99,7 @@
           "standards": [
             "ISO 4413"
           ],
-          "pdf_ref": "UNIT-1 ppt.pdf — Lectures 2 & 8",
+          "pdf_ref": "Core Fluid Power",
           "calculator_id": "continuity",
           "sections": [
             {
@@ -139,7 +139,7 @@
             "ISO 3448",
             "IS 9466"
           ],
-          "pdf_ref": "UNIT-1 ppt.pdf — Lecture 2 (Hydromechanics)",
+          "pdf_ref": "Core Fluid Power",
           "calculator_id": "reynolds",
           "sections": [
             {
@@ -217,11 +217,11 @@
             "ISO 4414",
             "ISO 8573-1"
           ],
-          "pdf_ref": "UNIT-1 ppt.pdf — Lectures 3 & 4",
+          "pdf_ref": "Core Fluid Power",
           "sections": [
             {
               "heading": "Air Treatment & FRL Unit",
-              "body": "Raw shop air contains water condensate, pipe scale, compressor oil mist, and rust. UNIT-1 emphasizes the FRL triad upstream of every pneumatic machine: Filter (5–40 μm condensate separator), Regulator (maintains steady secondary pressure), and Lubricator (optional oil-fog atomizer — omitted in food/pharma & modern pre-lubed ISO cylinders)."
+              "body": "Raw shop air contains water condensate, pipe scale, compressor oil mist, and rust. Good practice emphasizes the FRL triad upstream of every pneumatic machine: Filter (5–40 μm condensate separator), Regulator (maintains steady secondary pressure), and Lubricator (optional oil-fog atomizer — omitted in food/pharma & modern pre-lubed ISO cylinders)."
             },
             {
               "heading": "Cavitation vs. Aeration",
@@ -248,9 +248,9 @@
       "title": "ISO 1219 / IS 7513 Components & Symbols",
       "subtitle": "Pumps, compressors, actuators, 3/2–5/3 DCVs, center conditions, check/logic valves & accumulators",
       "pdf_sources": [
-        "UNIT-1 ppt.pdf (Lectures 5–7)",
-        "UNIT-2.pdf (Lectures 9–10, 12, 14–15)",
-        "UNIT-4.pdf (Lectures 18–19)"
+        "Core Fluid Power",
+        "Fluid Power Engineering",
+        "Fluid Power Engineering"
       ],
       "research_spotlight": {
         "title": "Digital Hydraulics & High-Speed Switching Valves",
@@ -272,7 +272,7 @@
             "ISO 5599",
             "IS 12994"
           ],
-          "pdf_ref": "UNIT-1 L5 & UNIT-2 L9, L12",
+          "pdf_ref": "Core Valves, L12",
           "sections": [
             {
               "heading": "Port Numbering (Pneumatic) vs. Letters (Hydraulic)",
@@ -339,7 +339,7 @@
             "ISO 1219-1",
             "IS 7513"
           ],
-          "pdf_ref": "UNIT-1 ppt.pdf — Lectures 3, 6, 7",
+          "pdf_ref": "Core Fluid Power",
           "sections": [
             {
               "heading": "Hydraulic Pump Families",
@@ -347,7 +347,7 @@
             },
             {
               "heading": "Special Cylinders & Cushioning",
-              "body": "Beyond standard SAC and DAC cylinders, UNIT-1 covers tandem cylinders (doubled force within compact diameter), through-rod cylinders (equal extend/retract speed and area), rodless magnetic/slotted cylinders (compact footprint), impact cylinders, and rack-and-pinion rotary actuators. Adjustable end-stroke cushioning decelerates moving loads silently."
+              "body": "Beyond standard SAC and DAC cylinders, Beyond standard cylinders, modern systems use tandem cylinders (doubled force within compact diameter), through-rod cylinders (equal extend/retract speed and area), rodless magnetic/slotted cylinders (compact footprint), impact cylinders, and rack-and-pinion rotary actuators. Adjustable end-stroke cushioning decelerates moving loads silently."
             }
           ],
           "formulas": [
@@ -371,7 +371,7 @@
             "IS 7513",
             "ISO 4414"
           ],
-          "pdf_ref": "UNIT-2.pdf — Lectures 10 & 11",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "Check & Pilot-Operated Check Valves",
@@ -398,7 +398,7 @@
             "ISO 1219-1",
             "ISO 4413"
           ],
-          "pdf_ref": "UNIT-2 L15 & UNIT-4 L18–L19",
+          "pdf_ref": "Core Topic",
           "sections": [
             {
               "heading": "Pressure Valve Taxonomy",
@@ -425,9 +425,9 @@
       "title": "Pure Pneumatic & Hydraulic Circuits",
       "subtitle": "Direct vs. indirect actuation, meter-in/out/bleed-off speed control, regenerative, sequence & synchronization",
       "pdf_sources": [
-        "UNIT-1 ppt.pdf (L5)",
-        "UNIT-2.pdf (L9, L14, L15)",
-        "UNIT-4.pdf (L16)"
+        "Core Fluid Power",
+        "Fluid Power Engineering",
+        "Fluid Power Engineering"
       ],
       "research_spotlight": {
         "title": "Variable-Speed Displacement-Controlled Pumps",
@@ -447,7 +447,7 @@
             "ISO 1219-2",
             "IS 7513"
           ],
-          "pdf_ref": "UNIT-2.pdf — Lectures 9 & 14",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "Why Meter-Out Dominates Pneumatics",
@@ -474,7 +474,7 @@
             "ISO 5599",
             "IS 12994"
           ],
-          "pdf_ref": "UNIT-1 ppt.pdf — Lecture 5",
+          "pdf_ref": "Core Fluid Power",
           "sections": [
             {
               "heading": "Decoupling Control Signal from Power Flow",
@@ -497,7 +497,7 @@
             "ISO 1219-2",
             "ISO 4413"
           ],
-          "pdf_ref": "UNIT-2.pdf — Lecture 15",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "Hydraulic Regenerative (Differential) Circuit",
@@ -523,7 +523,7 @@
           "standards": [
             "ISO 1219-2"
           ],
-          "pdf_ref": "UNIT-4.pdf — Lecture 16",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "Parallel vs. Series Synchronization",
@@ -546,8 +546,8 @@
       "title": "Electro-Pneumatics & Electro-Hydraulics (IEC 60617)",
       "subtitle": "24V DC control rungs, relays, dominant-OFF latching, reed/limit switches & single vs. double solenoid actuation",
       "pdf_sources": [
-        "UNIT-2.pdf (Lecture 13)",
-        "UNIT-3.pdf (Electro-Pneumatic Circuits)"
+        "Fluid Power Engineering",
+        "Fluid Power Engineering"
       ],
       "research_spotlight": {
         "title": "Electro-Hydrostatic Actuators (EHA)",
@@ -567,7 +567,7 @@
             "IEC 60617",
             "IS 12032"
           ],
-          "pdf_ref": "UNIT-2 L13 & UNIT-3 p.1",
+          "pdf_ref": "Core Topic",
           "sections": [
             {
               "heading": "Why 24V DC SELV?",
@@ -598,7 +598,7 @@
             "IEC 60617",
             "IS 12032"
           ],
-          "pdf_ref": "UNIT-2.pdf — Lecture 13",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "Cross-Referencing Fluid & Electrical Drawings",
@@ -651,7 +651,7 @@
             "ISO 1219-2",
             "ISO 4414"
           ],
-          "pdf_ref": "UNIT-3.pdf — pp. 3–6",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "Choosing Between SR and Bistable Solenoid DCVs",
@@ -674,7 +674,7 @@
             "IEC 60617",
             "IEC 61131-3"
           ],
-          "pdf_ref": "UNIT-3 p.13 & UNIT-5 pp. 21–38",
+          "pdf_ref": "Core Topic",
           "sections": [
             {
               "heading": "Dwell Control & Batch Counting",
@@ -697,9 +697,9 @@
       "title": "Multi-Actuator Automation, Cascade & PLC Bridge",
       "subtitle": "Cascade & step-counter design for A+B+B−A− / 3-cylinder sequences, accumulator sizing & IEC 61131-3 PLC scan cycles",
       "pdf_sources": [
-        "UNIT-3.pdf (All 8 sequences)",
-        "UNIT-4.pdf (L19 Accumulators)",
-        "UNIT-5.pdf (Lectures 19–20 & LOGO! LLD)"
+        "Fluid Power Engineering",
+        "Fluid Power Engineering",
+        "Fluid Power Engineering"
       ],
       "research_spotlight": {
         "title": "Predictive Fault Detection via Pressure-Signature Analysis",
@@ -714,20 +714,20 @@
         {
           "id": "l5-m1",
           "title": "Multi-Cylinder Sequences & Signal Overlap",
-          "summary": "Analyzing all sequences extracted from UNIT-3 PDF (A+B+A−B−, A+B+B−A−, A+A−B+B−, A+B+C+C−B−A−, A+B+B−C+C−A−) and diagnosing trapped pilots.",
+          "summary": "Analyzing classic multi-actuator sequences (A+B+A−B−, A+B+B−A−, A+A−B+B−, A+B+C+C−B−A−, A+B+B−C+C−A−) and diagnosing trapped pilots.",
           "standards": [
             "ISO 1219-2",
             "ISO 5599"
           ],
-          "pdf_ref": "UNIT-3.pdf — pp. 2–12",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "Why A+B+A−B− Works Simply While A+B+B−A− Conflicts",
               "body": "In A+ B+ A− B−, opposite halves repeat symmetrically so no cylinder reverses immediately back-to-back. In A+ B+ B− A−, cylinder B reverses right after extending while limit switch a1 is still physically held down by A! Feeding a1 directly into pilot 14 of B locks both 14 and 12 simultaneously — classic signal overlap."
             },
             {
-              "heading": "All 8 Sequences from Your Course PDFs",
-              "body": "UNIT-3 & UNIT-5 cover: A+B+A−B−, A+B+B−A−, A+A−B+B−, A+B+C+C−B−A−, A+B+B−A−C+C−, A+B+B−C+A−C−, A+A−B+B−C+C−, and A+B+B−C+C−A−. FluidLab Studio's Simulation Lab flags pilot overlaps red automatically!"
+              "heading": "All 8 Classic Multi-Actuator Sequences",
+              "body": "Common sequences include: A+B+A−B−, A+B+B−A−, A+A−B+B−, A+B+C+C−B−A−, A+B+B−A−C+C−, A+B+B−C+A−C−, A+A−B+B−C+C−, and A+B+B−C+C−A−. FluidLab Studio's Simulation Lab flags pilot overlaps red automatically!"
             }
           ],
           "formulas": [
@@ -746,7 +746,7 @@
             "ISO 1219-2",
             "IS 7513"
           ],
-          "pdf_ref": "UNIT-3.pdf — pp. 4, 7–12",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "The 3-Step Cascade Rule",
@@ -772,7 +772,7 @@
           "standards": [
             "ISO 4413"
           ],
-          "pdf_ref": "UNIT-4.pdf — Lecture 19",
+          "pdf_ref": "Fluid Power Engineering",
           "calculator_id": "accumulator",
           "sections": [
             {
@@ -799,11 +799,11 @@
         {
           "id": "l5-m4",
           "title": "Bridge to PLC: I/O Mapping & Ladder Scan Cycle",
-          "summary": "Connecting FluidLab Studio's VirtualIOBus to future IEC 61131-3 PLC Ladder / Structured Text engines, inspired by UNIT-5 LOGO! diagrams.",
+          "summary": "Connecting FluidLab Studio's VirtualIOBus to future IEC 61131-3 PLC Ladder / Structured Text engines.",
           "standards": [
             "IEC 61131-3"
           ],
-          "pdf_ref": "UNIT-5.pdf — Lectures 19 & 20",
+          "pdf_ref": "Fluid Power Engineering",
           "sections": [
             {
               "heading": "Relays vs. PLCs",
@@ -821,11 +821,11 @@
             }
           ],
           "table": {
-            "caption": "UNIT-5 Electro-Pneumatic → PLC VirtualIOBus Mapping",
+            "caption": "Core Electro-Pneumatic → PLC VirtualIOBus Mapping",
             "headers": [
               "VirtualIOBus Address",
               "Field Device",
-              "UNIT-5 LOGO! Tag",
+              "IEC PLC Tag",
               "Direction"
             ],
             "rows": [

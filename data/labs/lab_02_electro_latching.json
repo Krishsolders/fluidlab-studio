@@ -4,7 +4,12 @@
   "title": "24V DC Dominant-OFF Latching & Continuous Reciprocation",
   "domain": "electro-pneumatic",
   "estimated_minutes": 25,
-  "standards": ["IEC 60617", "IS 12032", "ISO 1219-2", "ISO 4414"],
+  "standards": [
+    "IEC 60617",
+    "IS 12032",
+    "ISO 1219-2",
+    "ISO 4414"
+  ],
   "objectives": [
     "Trace the 24V DC control rungs connecting START (NO), STOP (NC), latching relay K1, and limit switches 1S1/1S2.",
     "Verify why placing the STOP NC contact in series outside the seal-in loop enforces dominant-OFF safety behavior.",
@@ -27,7 +32,7 @@
       "label": "K1 seal-in latch active when START is pulsed"
     }
   ],
-  "notes": "Template experiment designed to bridge Unit 3 electro-pneumatics with Unit 5 PLC VirtualIOBus mapping (I1/I2/I3/I4 -> Q1/Q2). Edit expected_telemetry_assertions as needed.",
+  "notes": "Template experiment bridging electro-pneumatic relay control with PLC VirtualIOBus mapping (I1/I2/I3/I4 -> Q1/Q2). Edit expected_telemetry_assertions as needed.",
   "author": "FluidLab Studio",
   "version": "1.0.0"
 }

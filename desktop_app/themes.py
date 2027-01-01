@@ -23,16 +23,16 @@ class Theme:
     border_strong: str
     text: str
     text_muted: str
-    accent: str        # Hydraulic blue / primary action
+    accent: str # Hydraulic blue / primary action
     accent_hover: str
     accent_soft: str
-    warm: str          # Pneumatic amber / XP / streaks
+    warm: str # Pneumatic amber / XP / streaks
     warm_soft: str
-    success: str       # Emerald win / mastered
+    success: str # Emerald win / mastered
     success_soft: str
-    danger: str        # Coral warning / conflict
+    danger: str # Coral warning / conflict
     danger_soft: str
-    purple: str        # Fun badge / research spotlight
+    purple: str # Fun badge / research spotlight
     purple_soft: str
     canvas_bg: str
     canvas_grid: str

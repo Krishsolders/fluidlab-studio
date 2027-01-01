@@ -14,7 +14,7 @@ EXTRA_LEVEL_MODULES: dict[int, list[dict[str, Any]]] = {
             "title": "Compressors, Air Tanks & Dryers (How Air Is Made!)",
             "summary": "From room air to clean dry 6 bar shop air — piston, rotary screw, vane compressors, receiver sizing, and air dryers.",
             "standards": [],
-            "pdf_ref": "UNIT-1 ppt.pdf — Lectures 3 & 4",
+            "pdf_ref": "Core Fluid Power",
             "sections": [
                 {
                     "heading": "Why You Can't Just Use a Fan",
@@ -22,7 +22,7 @@ EXTRA_LEVEL_MODULES: dict[int, list[dict[str, Any]]] = {
                 },
                 {
                     "heading": "3 Main Compressor Types",
-                    "body": "1) Reciprocating Piston: Works like a bike pump/engine cylinder — great for small workshops, single-stage up to ~8 bar, multi-stage with intercooler up to 35+ bar.  2) Rotary Screw: Two helical screws mesh smoothly — delivers steady, pulse-free, quiet air 24/7 for entire factories!  3) Sliding Vane: Compact and low-vibration up to 8–10 bar."
+                    "body": "1) Reciprocating Piston: Works like a bike pump/engine cylinder — great for small workshops, single-stage up to ~8 bar, multi-stage with intercooler up to 35+ bar. 2) Rotary Screw: Two helical screws mesh smoothly — delivers steady, pulse-free, quiet air 24/7 for entire factories! 3) Sliding Vane: Compact and low-vibration up to 8–10 bar."
                 },
                 {
                     "heading": "Air Receiver (Tank) & Dryers",
@@ -41,7 +41,7 @@ EXTRA_LEVEL_MODULES: dict[int, list[dict[str, Any]]] = {
             "title": "Hydraulic Motors & Special Cylinders Explained",
             "summary": "Turning fluid power into continuous spinning torque (gear, vane, piston motors) plus tandem, telescopic, rodless & impact cylinders.",
             "standards": [],
-            "pdf_ref": "UNIT-1 ppt.pdf — Lectures 6 & 7",
+            "pdf_ref": "Core Fluid Power",
             "sections": [
                 {
                     "heading": "Pump vs. Hydraulic Motor",
@@ -64,7 +64,7 @@ EXTRA_LEVEL_MODULES: dict[int, list[dict[str, Any]]] = {
             "title": "Pneumatic Time-Delay, Unloading & Fail-Safe Design",
             "summary": "Creating pure-air delays without electricity, unloading fixed pumps cheaply, and designing safe shutdown states.",
             "standards": [],
-            "pdf_ref": "UNIT-2.pdf — Lectures 11 & 15",
+            "pdf_ref": "Fluid Power Engineering",
             "sections": [
                 {
                     "heading": "How a Pure Pneumatic Time-Delay Valve Works",
@@ -87,7 +87,7 @@ EXTRA_LEVEL_MODULES: dict[int, list[dict[str, Any]]] = {
             "title": "Hands-On Troubleshooting: Finding Faults Fast!",
             "summary": "Real shop-floor diagnostic checklist for cylinders that won't move, move slowly, overheat, or freeze mid-cycle.",
             "standards": [],
-            "pdf_ref": "UNIT-2 & UNIT-3 Practical Diagnostics",
+            "pdf_ref": "Core Fluid Power",
             "sections": [
                 {
                     "heading": "Symptom 1: Cylinder Doesn't Move at All",

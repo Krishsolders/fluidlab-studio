@@ -1,8 +1,8 @@
 """
 Gradual 3-Tier Mastery Ladder for ALL 20 FluidLab Studio modules:
-  🟢 BASIC        — Zero-jargon foundation (start here!)
+  🟢 BASIC — Zero-jargon foundation (start here!)
   🟡 INTERMEDIATE — Sizing, wiring, selection & exam mastery
-  🟣 MASTER       — Real-world diagnostics, edge cases & cutting-edge tech
+  🟣 MASTER — Real-world diagnostics, edge cases & cutting-edge tech
 """
 
 from __future__ import annotations

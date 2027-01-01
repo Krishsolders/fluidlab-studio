@@ -106,7 +106,7 @@ MODULE_GUIDES: dict[str, dict[str, Any]] = {
         "emoji": "⏱️",
         "tldr": "TON waits before turning ON (dwell/hold); CTU counts cycles and stops the batch automatically!",
         "analogy": "Think of a microwave timer: press go (trigger), wait 5 seconds of heat-sealing (TON dwell), then beep and release!",
-        "try_it": "Unit 3 & Unit 5 both use TON + CTU together to run e.g. 'press 3 times, hold 5 s each, then stop'.",
+        "try_it": "Electro-pneumatics and PLC automation both use TON + CTU together to run e.g. 'press 3 times, hold 5 s each, then stop'.",
     },
     "l5-m1": {
         "emoji": "💥",
@@ -179,8 +179,8 @@ def latex_to_readable(latex: str) -> str:
     replacements = [
         (r"\left", ""),
         (r"\right", ""),
-        (r"\qquad", "     "),
-        (r"\quad", "   "),
+        (r"\qquad", " "),
+        (r"\quad", " "),
         (r"\,", " "),
         (r"\!", ""),
         (r"\cdot", " × "),
@@ -210,7 +210,7 @@ def latex_to_readable(latex: str) -> str:
     s = re.sub(r"\^\{([^{}]*)\}", r"^\1", s)
     s = s.replace("^2", "²").replace("^3", "³").replace("^4", "⁴").replace("^5", "⁵")
     s = s.replace("{", "").replace("}", "").replace("\\", "")
-    s = re.sub(r"\s{2,}", "  ", s)
+    s = re.sub(r"\s{2,}", " ", s)
     return s.strip()
 
 

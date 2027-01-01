@@ -1,0 +1,30 @@
+{
+  "id": "lab_06_single_vs_double_solenoid",
+  "level": 4,
+  "title": "Electro-Pneumatic Lab: Single-Solenoid (SR) vs. Double-Solenoid Control",
+  "domain": "electro-pneumatic",
+  "estimated_minutes": 25,
+  "standards": [
+    "ISO 1219-2",
+    "IEC 60617",
+    "IS 12032"
+  ],
+  "objectives": [
+    "Build a 24V DC control circuit using +24V Rail, 0V Rail, START (NO), STOP (NC), Relay K1, and Solenoid 1M1.",
+    "Compare continuous holding power (Single-Solenoid Spring-Return) against brief pulse memory (Double-Solenoid Bistable).",
+    "Simulate a sudden power loss (STOP / cut 24V): confirm SR retracts immediately while Bistable holds its last position."
+  ],
+  "starter_circuit": "preset_electro_recip",
+  "expected_telemetry_assertions": [
+    {
+      "metric": "control.relay_k1_energized",
+      "operator": "==",
+      "value": 1,
+      "unit": "state",
+      "label": "K1 latch energizes solenoid 1M1 cleanly on START pulse"
+    }
+  ],
+  "notes": "Use the expanded Electric 24V palette (+24V Rail, 0V Rail, START/STOP, Relay K1/K2, Limit Switches 1S1/1S2, Solenoid 1M1/1M2, Timer TON, Counter CTU, Lamp) in Simulator Lab.",
+  "author": "FluidLab Studio",
+  "version": "1.0.0"
+}

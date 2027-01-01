@@ -35,7 +35,7 @@ def build_standards_widget() -> QWidget:
     lay.setContentsMargins(26, 20, 26, 28)
     lay.setSpacing(16)
 
-    t = QLabel("📏  Standards Reference (All in One Clean Place!)")
+    t = QLabel("📏 Standards Reference (All in One Clean Place!)")
     t.setObjectName("Title")
     sub = QLabel(
         "We moved all technical code numbers out of the beginner lessons so learning stays simple & clear! "
@@ -105,9 +105,9 @@ def build_standards_widget() -> QWidget:
     l4 = QVBoxLayout(c4); l4.setContentsMargins(18, 14, 18, 14)
     l4.addWidget(QLabel("<b>4. Quick Control-Panel Wire Colors (IEC 60204-1) &amp; Safety Rules</b>"))
     for line in [
-        "•  +24V DC control supply: Dark Blue   |   0V DC return: Blue with White stripe   |   Earth (PE): Green / Yellow.",
-        "•  ISO 4413 (Hydraulics): Always fit an un-bypassable relief valve, use cardboard (never hands!) to check pinhole leaks, and charge accumulators with dry Nitrogen (N₂) ONLY.",
-        "•  ISO 4414 (Pneumatics): Fit a lockable shut-off & dump valve (LOTO) and exhaust mufflers to stay below 80 dBA.",
+        "• +24V DC control supply: Dark Blue | 0V DC return: Blue with White stripe | Earth (PE): Green / Yellow.",
+        "• ISO 4413 (Hydraulics): Always fit an un-bypassable relief valve, use cardboard (never hands!) to check pinhole leaks, and charge accumulators with dry Nitrogen (N₂) ONLY.",
+        "• ISO 4414 (Pneumatics): Fit a lockable shut-off & dump valve (LOTO) and exhaust mufflers to stay below 80 dBA.",
     ]:
         lb = QLabel(line); lb.setWordWrap(True); lb.setStyleSheet("font-size: 13.5px;"); l4.addWidget(lb)
     lay.addWidget(c4)

@@ -66,7 +66,7 @@ def get_plot_pixmap(plot_key: str) -> QPixmap | None:
             ax.plot(P, F_kN, linewidth=2.4, color=col, label=f"Bore Ø{bore_mm} mm")
         ax.set_xlabel("Working Pressure (bar)")
         ax.set_ylabel("Theoretical Extend Force (kN)")
-        ax.set_title("Cylinder Force vs. Working Pressure  (F = P × πD²/4)")
+        ax.set_title("Cylinder Force vs. Working Pressure (F = P × πD²/4)")
         ax.legend(ncol=2, fontsize=8.5, frameon=True)
         return _finish(fig, path)
 
@@ -135,7 +135,7 @@ def get_plot_pixmap(plot_key: str) -> QPixmap | None:
         ax.set_yticks([0.5, 1.8, 3.1])
         ax.set_yticklabels(["Cyl C", "Cyl B", "Cyl A"])
         ax.set_ylim(-0.3, 4.15)
-        ax.set_title("3-Cylinder Displacement-Step Diagram:  A+ B+ | B− C+ | C− A−  (3 Groups, 2 Valves)", pad=46)
+        ax.set_title("3-Cylinder Displacement-Step Diagram: A+ B+ | B− C+ | C− A− (3 Groups, 2 Valves)", pad=46)
         ax.legend(ncol=3, fontsize=7.5, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=True)
         return _finish(fig, path)
 

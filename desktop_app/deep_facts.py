@@ -155,7 +155,7 @@ DEEP_FACTS: dict[str, dict[str, Any]] = {
         ],
     },
     "l4-m4": {
-        "title": "Deep Reference — Timer & Counter Types in UNIT-5 (Siemens LOGO! / IEC 61131-3)",
+        "title": "Deep Reference — Timer & Counter Types (IEC 61131-3 Standard)",
         "facts": [
             "TON (On-Delay): Waits PT after IN goes TRUE before turning Q TRUE. Resets immediately if IN drops.",
             "TOF (Off-Delay): Turns Q TRUE immediately when IN turns TRUE; stays ON for PT after IN drops FALSE.",
@@ -164,18 +164,18 @@ DEEP_FACTS: dict[str, dict[str, Any]] = {
         ],
     },
     "l5-m1": {
-        "title": "Deep Reference — All 8 Course Sequences (UNIT-3 & UNIT-5 PDFs) Classified!",
+        "title": "Deep Reference — All 8 Course Sequences (Multi-Actuator Reference) Classified!",
         "facts": [
-            "Conflict-FREE (No Cascade needed):  A+ B+ A− B−   and   A+ B+ C+ C− B− A− (Wait: C+C− repeats — split!).",
+            "Conflict-FREE (No Cascade needed): A+ B+ A− B− and A+ B+ C+ C− B− A− (Wait: C+C− repeats — split!).",
             "All 8 Extracted Sequences & Minimum Groups:\n"
-            "  • A+ B+ A− B−  →  2 balanced halves (simple memory or 2 groups)\n"
-            "  • A+ B+ B− A−  →  2 groups: (A+ B+ | B− A−) → 1 reversing valve\n"
-            "  • A+ A− B+ B−  →  2 groups: (A+ | A− B+ | B−) → 3 groups (2 valves)\n"
-            "  • A+ B+ C+ C− B− A−  →  2 groups: (A+ B+ C+ | C− B− A−) → 1 valve\n"
-            "  • A+ B+ B− A− C+ C−  →  3 groups: (A+ B+ | B− A− C+ | C−) → 2 valves\n"
-            "  • A+ B+ B− C+ A− C−  →  3 groups: (A+ B+ | B− C+ A− | C−) → 2 valves\n"
-            "  • A+ A− B+ B− C+ C−  →  4 groups: (A+ | A− B+ | B− C+ | C−) → 3 valves\n"
-            "  • A+ B+ B− C+ C− A−  →  3 groups: (A+ B+ | B− C+ | C− A−) → 2 valves",
+            " • A+ B+ A− B− → 2 balanced halves (simple memory or 2 groups)\n"
+            " • A+ B+ B− A− → 2 groups: (A+ B+ | B− A−) → 1 reversing valve\n"
+            " • A+ A− B+ B− → 2 groups: (A+ | A− B+ | B−) → 3 groups (2 valves)\n"
+            " • A+ B+ C+ C− B− A− → 2 groups: (A+ B+ C+ | C− B− A−) → 1 valve\n"
+            " • A+ B+ B− A− C+ C− → 3 groups: (A+ B+ | B− A− C+ | C−) → 2 valves\n"
+            " • A+ B+ B− C+ A− C− → 3 groups: (A+ B+ | B− C+ A− | C−) → 2 valves\n"
+            " • A+ A− B+ B− C+ C− → 4 groups: (A+ | A− B+ | B− C+ | C−) → 3 valves\n"
+            " • A+ B+ B− C+ C− A− → 3 groups: (A+ B+ | B− C+ | C− A−) → 2 valves",
         ],
     },
     "l5-m2": {

@@ -57,9 +57,21 @@ PALETTE_ITEMS = [
         ("accumulator", "N₂ Accum.", "N₂"),
     ]),
     ("Electric 24V", [
+        ("rail_24v", "+24V Rail", "+24V"),
+        ("rail_0v", "0V Rail", "0V"),
+        ("btn_start", "START (NO)", "S1"),
+        ("btn_stop", "STOP (NC)", "S0"),
         ("relay_coil", "Relay K1", "K1"),
-        ("solenoid_coil", "Solenoid", "SOL"),
-        ("pushbutton", "Pushbutton", "PB"),
+        ("relay_k2", "Relay K2", "K2"),
+        ("contact_no", "K1 NO Contact", "NO"),
+        ("contact_nc", "K1 NC Contact", "NC"),
+        ("limit_sw_a0", "Limit 1S1 (a0)", "a0"),
+        ("limit_sw_a1", "Limit 1S2 (a1)", "a1"),
+        ("solenoid_coil", "Solenoid 1M1", "1M1"),
+        ("solenoid_1m2", "Solenoid 1M2", "1M2"),
+        ("timer_ton", "Timer TON", "TON"),
+        ("counter_ctu", "Counter CTU", "CTU"),
+        ("lamp_ind", "Lamp / LED", "H1"),
     ]),
 ]
 
@@ -78,7 +90,20 @@ PORT_OFFSETS: dict[str, dict[str, tuple[float, float]]] = {
     "relief_valve": {"P": (0, -18), "T": (0, 18)},
     "accumulator": {"P": (0, 22)},
     "relay_coil": {"A1": (-28, 0), "A2": (28, 0)},
+    "relay_k2": {"A1": (-28, 0), "A2": (28, 0)},
     "solenoid_coil": {"+24V": (-28, 0), "0V": (28, 0)},
+    "solenoid_1m2": {"+24V": (-28, 0), "0V": (28, 0)},
+    "rail_24v": {"+24V": (0, 20), "B": (24, 0)},
+    "rail_0v": {"0V": (0, -20), "B": (-24, 0)},
+    "btn_start": {"1": (-26, 0), "2": (26, 0)},
+    "btn_stop": {"1": (-26, 0), "2": (26, 0)},
+    "contact_no": {"1": (-26, 0), "2": (26, 0)},
+    "contact_nc": {"1": (-26, 0), "2": (26, 0)},
+    "limit_sw_a0": {"1": (-26, 0), "2": (26, 0)},
+    "limit_sw_a1": {"1": (-26, 0), "2": (26, 0)},
+    "timer_ton": {"IN": (-30, 0), "Q": (30, 0)},
+    "counter_ctu": {"IN": (-30, 0), "Q": (30, 0)},
+    "lamp_ind": {"+24V": (-18, 0), "0V": (18, 0)},
     "pushbutton": {"1": (-24, 0), "2": (24, 0)},
 }
 
@@ -268,7 +293,7 @@ class SchematicCanvas(QWidget):
         self.theme = theme
         self.physics = physics
         self.notation = "pneumatic"
-        self.tool = "select"  # "select" | "wire"
+        self.tool = "select" # "select" | "wire"
         self.nodes: list[dict[str, Any]] = []
         self.connections: list[dict[str, Any]] = []
         self.undo_stack: list[str] = []
@@ -345,7 +370,7 @@ class SchematicCanvas(QWidget):
             self.selected_node_id = None
             self.update()
 
-    def keyPressEvent(self, ev) -> None:  # noqa: N802
+    def keyPressEvent(self, ev) -> None: # noqa: N802
         if ev.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace):
             self.delete_selected()
         elif ev.key() == Qt.Key.Key_Escape:
@@ -382,7 +407,7 @@ class SchematicCanvas(QWidget):
                     return c, i
         return None
 
-    def mouseDoubleClickEvent(self, ev) -> None:  # noqa: N802
+    def mouseDoubleClickEvent(self, ev) -> None: # noqa: N802
         """Double-click ANY wire segment to insert a brand-new bend/stretch handle!"""
         pos = ev.position()
         hit = self._find_conn_at(pos)
@@ -394,7 +419,7 @@ class SchematicCanvas(QWidget):
             self.selected_node_id = None
             self.update()
 
-    def mousePressEvent(self, ev) -> None:  # noqa: N802
+    def mousePressEvent(self, ev) -> None: # noqa: N802
         pos = ev.position()
         if ev.button() == Qt.MouseButton.RightButton:
             self._wire_start = None
@@ -466,7 +491,7 @@ class SchematicCanvas(QWidget):
         self.selected_node_id = self.selected_conn_id = None
         self.update()
 
-    def mouseMoveEvent(self, ev) -> None:  # noqa: N802
+    def mouseMoveEvent(self, ev) -> None: # noqa: N802
         pos = ev.position()
         self._cursor_pos = pos
         self._hover_port = self._find_port_at(pos)
@@ -508,7 +533,7 @@ class SchematicCanvas(QWidget):
                 self._hover_text = f"🔎 {c['from']}.{c['from_port']}→{c['to']}.{c['to_port']}: {val:.2f} bar • {self.physics.flow_l_min:.1f} L/min (dbl-click to bend!)"
         self.update()
 
-    def mouseReleaseEvent(self, ev) -> None:  # noqa: N802
+    def mouseReleaseEvent(self, ev) -> None: # noqa: N802
         self._drag_node = None
         self._drag_wp = None
 
@@ -525,7 +550,7 @@ class SchematicCanvas(QWidget):
             return self.physics.p_b
         return self.physics.supply_bar * 0.5
 
-    def paintEvent(self, ev) -> None:  # noqa: N802
+    def paintEvent(self, ev) -> None: # noqa: N802
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         t = self.theme
@@ -669,13 +694,42 @@ class SchematicCanvas(QWidget):
             p.drawLine(QPointF(cx - 24, cy + 10), QPointF(cx - 10, cy - 10))
             p.setPen(sc); p.setFont(QFont("Ubuntu Mono", 8, QFont.Weight.Bold))
             p.drawText(QRectF(cx - 8, cy - 16, 38, 32), Qt.AlignmentFlag.AlignCenter, f"{pct}%")
-        elif nt in ("relay_coil", "solenoid_coil"):
-            on = self.physics.k1 if nt == "relay_coil" else (self.physics.sol_1m1 if n["id"] == "sol1" else self.physics.sol_1m2)
+        elif nt in ("relay_coil", "relay_k2", "solenoid_coil", "solenoid_1m2"):
+            on = (
+                self.physics.k1 if nt == "relay_coil"
+                else self.physics.k2 if nt == "relay_k2"
+                else self.physics.sol_1m1 if (nt == "solenoid_coil" and n["id"] != "sol2")
+                else self.physics.sol_1m2
+            )
             p.setBrush(QColor("#FDE68A") if on else fl)
             p.setPen(QPen(QColor("#D97706") if on else sc, 2.0))
             p.drawRoundedRect(QRectF(cx - 28, cy - 16, 56, 32), 6, 6)
             p.setFont(QFont("Ubuntu Mono", 9, QFont.Weight.Bold))
-            p.drawText(QRectF(cx - 28, cy - 16, 56, 32), Qt.AlignmentFlag.AlignCenter, "K1" if nt == "relay_coil" else "SOL")
+            tag = "1M2" if n["id"] == "sol2" else {"relay_coil": "K1", "relay_k2": "K2", "solenoid_coil": "1M1", "solenoid_1m2": "1M2"}[nt]
+            p.drawText(QRectF(cx - 28, cy - 16, 56, 32), Qt.AlignmentFlag.AlignCenter, tag)
+        elif nt in ("rail_24v", "rail_0v"):
+            col = QColor("#E11D48") if nt == "rail_24v" else QColor("#0284C7")
+            p.setBrush(col); p.setPen(Qt.PenStyle.NoPen)
+            p.drawRoundedRect(QRectF(cx - 26, cy - 12, 52, 24), 6, 6)
+            p.setPen(QColor("#FFFFFF")); p.setFont(QFont("Ubuntu Mono", 9, QFont.Weight.Bold))
+            p.drawText(QRectF(cx - 26, cy - 12, 52, 24), Qt.AlignmentFlag.AlignCenter, "+24V" if nt == "rail_24v" else "0V")
+        elif nt in ("btn_start", "btn_stop", "contact_no", "contact_nc", "limit_sw_a0", "limit_sw_a1"):
+            tag_map = {"btn_start": "S1 NO", "btn_stop": "S0 NC", "contact_no": "K1 NO", "contact_nc": "K1 NC", "limit_sw_a0": "1S1 a0", "limit_sw_a1": "1S2 a1"}
+            col = QColor("#059669") if "no" in nt or "start" in nt else (QColor("#E11D48") if "nc" in nt or "stop" in nt else QColor("#0284C7"))
+            p.setBrush(fl); p.setPen(QPen(col, 2.0))
+            p.drawRoundedRect(QRectF(cx - 26, cy - 14, 52, 28), 6, 6)
+            p.setFont(QFont("Ubuntu Mono", 8, QFont.Weight.Bold)); p.setPen(col)
+            p.drawText(QRectF(cx - 26, cy - 14, 52, 28), Qt.AlignmentFlag.AlignCenter, tag_map[nt])
+        elif nt in ("timer_ton", "counter_ctu"):
+            p.setBrush(QColor("#EDE9FE")); p.setPen(QPen(QColor("#7C3AED"), 2.0))
+            p.drawRoundedRect(QRectF(cx - 30, cy - 18, 60, 36), 6, 6)
+            p.setFont(QFont("Ubuntu Mono", 9, QFont.Weight.Bold)); p.setPen(QColor("#7C3AED"))
+            p.drawText(QRectF(cx - 30, cy - 18, 60, 36), Qt.AlignmentFlag.AlignCenter, "TON" if nt == "timer_ton" else "CTU")
+        elif nt == "lamp_ind":
+            on = self.physics.k1
+            p.setBrush(QColor("#FDE047") if on else fl); p.setPen(QPen(QColor("#D97706") if on else sc, 2.0))
+            p.drawEllipse(QPointF(cx, cy), 18, 18)
+            p.setPen(sc); p.drawLine(QPointF(cx - 12, cy - 12), QPointF(cx + 12, cy + 12)); p.drawLine(QPointF(cx + 12, cy - 12), QPointF(cx - 12, cy + 12))
         elif nt == "accumulator":
             p.setBrush(QColor(t.warm_soft)); p.setPen(QPen(QColor(t.warm), 2.0))
             p.drawRoundedRect(QRectF(cx - 16, cy - 26, 32, 46), 14, 14)
@@ -719,7 +773,7 @@ class ScopeWidget(QWidget):
         self.history.clear()
         self.update()
 
-    def paintEvent(self, ev) -> None:  # noqa: N802
+    def paintEvent(self, ev) -> None: # noqa: N802
         p = QPainter(self); p.setRenderHint(QPainter.RenderHint.Antialiasing)
         w, h = self.width(), self.height()
         p.fillRect(self.rect(), QColor(self.theme.canvas_bg))
@@ -829,7 +883,7 @@ class SimulatorTab(QWidget):
         cc_lay = QVBoxLayout(cc); cc_lay.setContentsMargins(6, 6, 6, 6)
         self.canvas = SchematicCanvas(self.theme, self.physics)
         cc_lay.addWidget(self.canvas, 1)
-        hint = QLabel("🔗 Wire Tool: click port → click corners → click target port  |  ✋ Move Tool: click wire to drag blue bend handles, double-click wire to add a bend!")
+        hint = QLabel("🔗 Wire Tool: click port → click corners → click target port | ✋ Move Tool: click wire to drag blue bend handles, double-click wire to add a bend!")
         hint.setObjectName("Muted"); hint.setStyleSheet("font-size: 11px; padding: 2px 6px;")
         cc_lay.addWidget(hint)
         mid.addWidget(cc, 1)
@@ -878,7 +932,7 @@ class SimulatorTab(QWidget):
 
         sc_card = QFrame(); sc_card.setObjectName("Card")
         sc_lay = QVBoxLayout(sc_card); sc_lay.setContentsMargins(10, 6, 10, 6); sc_lay.setSpacing(3)
-        self.tel_lbl = QLabel("x(t): 0.0 mm  |  v(t): 0.0 mm/s  |  P_A: 0.0 bar  |  P_B: 0.0 bar  |  Flow: 0.0 L/min")
+        self.tel_lbl = QLabel("x(t): 0.0 mm | v(t): 0.0 mm/s | P_A: 0.0 bar | P_B: 0.0 bar | Flow: 0.0 L/min")
         self.tel_lbl.setStyleSheet("font-family: monospace; font-weight: 700; font-size: 11px;")
         sc_lay.addWidget(self.tel_lbl)
         self.scope = ScopeWidget(self.theme); sc_lay.addWidget(self.scope)
@@ -997,8 +1051,8 @@ class SimulatorTab(QWidget):
         )
         self.scope.push(sample); self.canvas.update()
         self.tel_lbl.setText(
-            f"x(t): {sample['x_mm']:5.1f} mm  |  v(t): {sample['v_mms']:6.1f} mm/s  |  "
-            f"P_A: {sample['p_a']:5.2f} bar  |  P_B: {sample['p_b']:5.2f} bar  |  Flow: {sample['flow']:4.1f} L/min"
+            f"x(t): {sample['x_mm']:5.1f} mm | v(t): {sample['v_mms']:6.1f} mm/s | "
+            f"P_A: {sample['p_a']:5.2f} bar | P_B: {sample['p_b']:5.2f} bar | Flow: {sample['flow']:4.1f} L/min"
         )
         self.alert_banner.setVisible(bool(sample["overlap"]))
         for lbl, on, col in ((self.led_k1, self.physics.k1, "#059669"), (self.led_k2, self.physics.k2, "#0284C7"), (self.led_sol, self.physics.sol_1m1, "#D97706")):

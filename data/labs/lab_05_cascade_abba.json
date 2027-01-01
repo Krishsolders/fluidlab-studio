@@ -4,9 +4,13 @@
   "title": "Conflict-Free Cascade Sequence: A+ B+ | B− A−",
   "domain": "electro-pneumatic",
   "estimated_minutes": 30,
-  "standards": ["ISO 1219-2", "ISO 5599", "IS 12994"],
+  "standards": [
+    "ISO 1219-2",
+    "ISO 5599",
+    "IS 12994"
+  ],
   "objectives": [
-    "From Combined.pdf (pp. 46–50): Reproduce the opposing pilot signal conflict between B+ and B− in A+ B+ B− A−.",
+    "Reproduce the opposing pilot signal conflict between B+ and B− in A+ B+ B− A−.",
     "Split the sequence into 2 conflict-free pressure groups: Group 1 (A+ B+) | Group 2 (B− A−), using N−1 = 1 reversing valve.",
     "Confirm zero simultaneous opposing pilot signals (12 & 14) on both bistable valves during the full cycle."
   ],
@@ -20,7 +24,7 @@
       "label": "Zero pilot signal overlap across full A+B+B−A− cycle"
     }
   ],
-  "notes": "Fact-checked correction to Combined.pdf p. 47: A+B+ | B−A− uses 2 groups (1 reversing valve). Note that A+ | A−B+ | B−C+ | C− actually requires 4 groups (3 reversing valves) in pure cascade so no letter repeats inside a group!",
+  "notes": "Note: A+B+ | B−A− uses 2 groups (1 reversing valve). Note that A+ | A−B+ | B−C+ | C− actually requires 4 groups (3 reversing valves) in pure cascade so no letter repeats inside a group!",
   "author": "FluidLab Studio",
   "version": "1.0.0"
 }

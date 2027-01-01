@@ -4,7 +4,14 @@
   "title": "FluidLab Studio Hands-On Lab Manifest",
   "description": "Schema for pluggable hands-on experiments loaded dynamically from data/labs/*.json.",
   "type": "object",
-  "required": ["id", "level", "title", "objectives", "starter_circuit", "notes"],
+  "required": [
+    "id",
+    "level",
+    "title",
+    "objectives",
+    "starter_circuit",
+    "notes"
+  ],
   "properties": {
     "id": {
       "type": "string",
@@ -23,7 +30,13 @@
     },
     "domain": {
       "type": "string",
-      "enum": ["pneumatic", "hydraulic", "electro-pneumatic", "electro-hydraulic", "plc-bridge"]
+      "enum": [
+        "pneumatic",
+        "hydraulic",
+        "electro-pneumatic",
+        "electro-hydraulic",
+        "plc-bridge"
+      ]
     },
     "estimated_minutes": {
       "type": "integer",
@@ -31,12 +44,16 @@
     },
     "standards": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "objectives": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "starter_circuit": {
       "type": "string",
@@ -47,14 +64,40 @@
       "description": "Optional non-blocking verification hints evaluated against simulation telemetry.",
       "items": {
         "type": "object",
-        "required": ["metric", "operator", "value", "unit", "label"],
+        "required": [
+          "metric",
+          "operator",
+          "value",
+          "unit",
+          "label"
+        ],
         "properties": {
-          "metric": { "type": "string" },
-          "operator": { "type": "string", "enum": [">", ">=", "<", "<=", "==", "range"] },
-          "value": { "type": "number" },
-          "max_value": { "type": "number" },
-          "unit": { "type": "string" },
-          "label": { "type": "string" }
+          "metric": {
+            "type": "string"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              ">",
+              ">=",
+              "<",
+              "<=",
+              "==",
+              "range"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "max_value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
         }
       }
     },

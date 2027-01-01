@@ -112,7 +112,7 @@ def _draw_pascal_law(p: QPainter, w: float, h: float) -> None:
     _arrow(p, 580, 160, 580, 110, GREEN_STROKE, 3.5, 10)
     _arrow(p, 535, 160, 535, 110, GREEN_STROKE, 3.0, 9)
     _arrow(p, 625, 160, 625, 110, GREEN_STROKE, 3.0, 9)
-    _pill(p, 580, 258, "Big Area A₂ = 100 cm²  (10× larger!)", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
+    _pill(p, 580, 258, "Big Area A₂ = 100 cm² (10× larger!)", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
 
     # Equal pressure arrows inside bottom channel
     for px in (255, 325, 395, 465):
@@ -168,7 +168,7 @@ def _draw_continuity(p: QPainter, w: float, h: float) -> None:
 
     _pill(p, 195, 232, "Wide pipe: Slow v₁", QColor("#FFFFFF"), BLUE_STROKE, BLUE_STROKE, 9)
     _pill(p, 450, 232, "Half diameter → v₂ = 4× faster!", RED_FILL, RED_STROKE, RED_STROKE, 9)
-    _pill(p, 400, 265, "Same flow Q = A₁·v₁ = A₂·v₂  (thumb on garden hose!)", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+    _pill(p, 400, 265, "Same flow Q = A₁·v₁ = A₂·v₂ (thumb on garden hose!)", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
 
 
 def _draw_reynolds_vg(p: QPainter, w: float, h: float) -> None:
@@ -198,7 +198,7 @@ def _draw_reynolds_vg(p: QPainter, w: float, h: float) -> None:
         p.drawPath(path)
 
     # ISO VG scale bar
-    _label(p, 40, 195, 720, 20, "ISO VG Viscosity Grades @ 40 °C  (IS 9466 / ISO 3448) — Pick Thickness for Climate:", DARK_INK, 10)
+    _label(p, 40, 195, 720, 20, "ISO VG Viscosity Grades @ 40 °C (IS 9466 / ISO 3448) — Pick Thickness for Climate:", DARK_INK, 10)
     grades = [
         ("VG 22", "Thin\nCold/ROV", QColor("#BAE6FD")),
         ("VG 32", "Light\nCNC Servo", QColor("#A7F3D0")),
@@ -217,7 +217,7 @@ def _draw_reynolds_vg(p: QPainter, w: float, h: float) -> None:
 
 
 def _draw_frl_cavitation(p: QPainter, w: float, h: float) -> None:
-    _label(p, 0, 8, w, 24, "COMPRESSED AIR PREP (F-R-L UNIT)  &  CAVITATION WARNING", DARK_INK, 12)
+    _label(p, 0, 8, w, 24, "COMPRESSED AIR PREP (F-R-L UNIT) & CAVITATION WARNING", DARK_INK, 12)
 
     stages = [
         (55, "1. Compressor\n& Tank", "Hot wet air\n8–10 bar", AMBER_FILL, AMBER_STROKE),
@@ -251,7 +251,7 @@ def _draw_frl_cavitation(p: QPainter, w: float, h: float) -> None:
 
 
 def _draw_dcv_5_2(p: QPainter, w: float, h: float) -> None:
-    _label(p, 0, 8, w, 24, "HOW TO READ A 5/2-WAY DCV SYMBOL  (Dual Standard Labels!)", DARK_INK, 12)
+    _label(p, 0, 8, w, 24, "HOW TO READ A 5/2-WAY DCV SYMBOL (Dual Standard Labels!)", DARK_INK, 12)
 
     # Big clear 2-box valve
     bx, by, box_w, box_h = 260, 86, 140, 100
@@ -287,8 +287,8 @@ def _draw_dcv_5_2(p: QPainter, w: float, h: float) -> None:
     _callout(p, bx + 2 * box_w + 56, by + 50, 690, 136, "Pilot Retract\n12 (Air) / Y (Oil)", PURPLE_STROKE)
     _callout(p, bx + 42, by, 210, 56, "Port 4 (A) → Cap End (+)", GREEN_STROKE)
     _callout(p, bx + 98, by, 565, 56, "Port 2 (B) → Rod End (−)", RED_STROKE)
-    _callout(p, bx + 70, by + box_h, 400, 232, "Bottom Ports:  5 (T1) Exhaust  |  1 (P) Supply  |  3 (T2) Exhaust", BLUE_STROKE)
-    _pill(p, 400, 265, "Rule:  '5/2' means 5 PORTS  and  2 SWITCHING BOXES (positions)!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+    _callout(p, bx + 70, by + box_h, 400, 232, "Bottom Ports: 5 (T1) Exhaust | 1 (P) Supply | 3 (T2) Exhaust", BLUE_STROKE)
+    _pill(p, 400, 265, "Rule: '5/2' means 5 PORTS and 2 SWITCHING BOXES (positions)!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
 
 
 def _draw_cylinder_cutaway(p: QPainter, w: float, h: float) -> None:
@@ -333,7 +333,7 @@ def _draw_logic_valves(p: QPainter, w: float, h: float) -> None:
     p.setBrush(BLUE_FILL)
     p.setPen(QPen(BLUE_STROKE, 2.5))
     p.drawRoundedRect(QRectF(60, 62, 310, 175), 14, 14)
-    _label(p, 60, 70, 310, 24, "SHUTTLE VALVE  =  OR Gate", BLUE_STROKE, 11)
+    _label(p, 60, 70, 310, 24, "SHUTTLE VALVE = OR Gate", BLUE_STROKE, 11)
     p.setBrush(QColor("#FFFFFF"))
     p.setPen(QPen(DARK_INK, 2))
     p.drawRoundedRect(QRectF(140, 122, 150, 54), 10, 10)
@@ -342,13 +342,13 @@ def _draw_logic_valves(p: QPainter, w: float, h: float) -> None:
     p.drawEllipse(QPointF(264, 149), 14, 14)
     _arrow(p, 85, 149, 140, 149, GREEN_STROKE, 3.0, 9)
     _arrow(p, 215, 122, 215, 92, GREEN_STROKE, 3.0, 9)
-    _label(p, 80, 186, 270, 38, "Press Button A  OR  Button B → Ball slides\nto block empty side & sends air UP out port 2!", DARK_INK, 9, False)
+    _label(p, 80, 186, 270, 38, "Press Button A OR Button B → Ball slides\nto block empty side & sends air UP out port 2!", DARK_INK, 9, False)
 
     # Dual-Pressure AND (right)
     p.setBrush(AMBER_FILL)
     p.setPen(QPen(AMBER_STROKE, 2.5))
     p.drawRoundedRect(QRectF(430, 62, 310, 175), 14, 14)
-    _label(p, 430, 70, 310, 24, "DUAL-PRESSURE  =  AND Gate (Safety!)", AMBER_STROKE, 11)
+    _label(p, 430, 70, 310, 24, "DUAL-PRESSURE = AND Gate (Safety!)", AMBER_STROKE, 11)
     p.setBrush(QColor("#FFFFFF"))
     p.setPen(QPen(DARK_INK, 2))
     p.drawRoundedRect(QRectF(510, 122, 150, 54), 10, 10)
@@ -359,11 +359,11 @@ def _draw_logic_valves(p: QPainter, w: float, h: float) -> None:
     _arrow(p, 585, 122, 585, 92, GREEN_STROKE, 3.0, 9)
     _label(p, 450, 186, 270, 38, "BOTH Hand A AND Hand B must press!\nKeeps hands safely out of punch presses.", DARK_INK, 9, False)
 
-    _pill(p, 400, 262, "OR = Actuate from 2 stations   •   AND = Two-hand anti-tie-down safety!", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
+    _pill(p, 400, 262, "OR = Actuate from 2 stations • AND = Two-hand anti-tie-down safety!", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
 
 
 def _draw_accumulator(p: QPainter, w: float, h: float) -> None:
-    _label(p, 0, 8, w, 24, "BLADDER ACCUMULATOR (Hydraulic Battery)  &  RELIEF VALVE SAFETY", DARK_INK, 12)
+    _label(p, 0, 8, w, 24, "BLADDER ACCUMULATOR (Hydraulic Battery) & RELIEF VALVE SAFETY", DARK_INK, 12)
 
     # Steel shell
     p.setBrush(BLUE_FILL)
@@ -385,7 +385,7 @@ def _draw_accumulator(p: QPainter, w: float, h: float) -> None:
     _label(p, 565, 92, 160, 24, "Safety Relief Valve", RED_STROKE, 10)
     _arrow(p, 600, 176, 685, 118, RED_STROKE, 2.8, 9)
     _label(p, 570, 176, 150, 22, "Cracks open → Tank", SLATE, 8, False)
-    _pill(p, 400, 265, "Rule (ISO 4413):  Pre-charge N₂ gas at p₀ = 0.8 to 0.9 × p_min", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
+    _pill(p, 400, 265, "Rule (ISO 4413): Pre-charge N₂ gas at p₀ = 0.8 to 0.9 × p_min", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
 
 
 def _draw_meter_in_out(p: QPainter, w: float, h: float) -> None:
@@ -459,16 +459,16 @@ def _draw_ladder_latch(p: QPainter, w: float, h: float) -> None:
 
 
 def _draw_cascade_plc(p: QPainter, w: float, h: float) -> None:
-    _label(p, 0, 8, w, 24, "A+ B+ | B− A−  CASCADE SPLIT  &  PLC SCAN CYCLE", DARK_INK, 12)
+    _label(p, 0, 8, w, 24, "A+ B+ | B− A− CASCADE SPLIT & PLC SCAN CYCLE", DARK_INK, 12)
 
     # Top: Cascade sequence chart
     p.setBrush(BLUE_FILL)
     p.setPen(QPen(BLUE_STROKE, 2.2))
     p.drawRoundedRect(QRectF(45, 50, 320, 82), 12, 12)
-    _label(p, 55, 56, 300, 22, "GROUP 1  (Supply Line G1 ON)", BLUE_STROKE, 10)
-    _pill(p, 130, 102, "1. A+  (Clamp)", QColor("#FFFFFF"), BLUE_STROKE, BLUE_STROKE, 9)
+    _label(p, 55, 56, 300, 22, "GROUP 1 (Supply Line G1 ON)", BLUE_STROKE, 10)
+    _pill(p, 130, 102, "1. A+ (Clamp)", QColor("#FFFFFF"), BLUE_STROKE, BLUE_STROKE, 9)
     _arrow(p, 190, 102, 225, 102, DARK_INK, 2.4, 8)
-    _pill(p, 290, 102, "2. B+  (Stamp)", QColor("#FFFFFF"), BLUE_STROKE, BLUE_STROKE, 9)
+    _pill(p, 290, 102, "2. B+ (Stamp)", QColor("#FFFFFF"), BLUE_STROKE, BLUE_STROKE, 9)
 
     # Split wall
     p.setPen(QPen(RED_STROKE, 3.0, Qt.PenStyle.DashLine))
@@ -478,10 +478,10 @@ def _draw_cascade_plc(p: QPainter, w: float, h: float) -> None:
     p.setBrush(AMBER_FILL)
     p.setPen(QPen(AMBER_STROKE, 2.2))
     p.drawRoundedRect(QRectF(435, 50, 320, 82), 12, 12)
-    _label(p, 445, 56, 300, 22, "GROUP 2  (Supply Line G2 ON)", AMBER_STROKE, 10)
-    _pill(p, 520, 102, "3. B−  (Retract)", QColor("#FFFFFF"), AMBER_STROKE, AMBER_STROKE, 9)
+    _label(p, 445, 56, 300, 22, "GROUP 2 (Supply Line G2 ON)", AMBER_STROKE, 10)
+    _pill(p, 520, 102, "3. B− (Retract)", QColor("#FFFFFF"), AMBER_STROKE, AMBER_STROKE, 9)
     _arrow(p, 582, 102, 616, 102, DARK_INK, 2.4, 8)
-    _pill(p, 680, 102, "4. A−  (Release)", QColor("#FFFFFF"), AMBER_STROKE, AMBER_STROKE, 9)
+    _pill(p, 680, 102, "4. A− (Release)", QColor("#FFFFFF"), AMBER_STROKE, AMBER_STROKE, 9)
 
     # Bottom: PLC Scan Cycle Ring
     _label(p, 45, 148, 710, 22, "IEC 61131-3 PLC Scan Cycle (repeats every ~2–10 ms!):", DARK_INK, 10)
@@ -498,11 +498,11 @@ def _draw_cascade_plc(p: QPainter, w: float, h: float) -> None:
         _label(p, sx + 4, 182, 137, 54, stxt, DARK_INK, 9)
     for ax in (202, 387, 572):
         _arrow(p, ax, 209, ax + 35, 209, DARK_INK, 2.5, 8)
-    _label(p, 55, 246, 700, 20, "↺  Then immediately loops back to Step 1!  (Decoupled via VirtualIOBus in FluidLab Studio)", SLATE, 9, True)
+    _label(p, 55, 246, 700, 20, "↺ Then immediately loops back to Step 1! (Decoupled via VirtualIOBus in FluidLab Studio)", SLATE, 9, True)
 
 
 def _draw_sync_regen(p: QPainter, w: float, h: float) -> None:
-    _label(p, 0, 8, w, 24, "REGENERATIVE FAST-EXTEND LOOP  &  DUAL-CYLINDER SYNCHRONIZATION", DARK_INK, 12)
+    _label(p, 0, 8, w, 24, "REGENERATIVE FAST-EXTEND LOOP & DUAL-CYLINDER SYNCHRONIZATION", DARK_INK, 12)
     p.setBrush(BLUE_FILL)
     p.setPen(QPen(BLUE_STROKE, 2.2))
     p.drawRoundedRect(QRectF(45, 52, 335, 195), 14, 14)
@@ -552,7 +552,7 @@ def _draw_telescopic_diag(p: QPainter, w: float, h: float) -> None:
     _arrow(p, 642, 135, 726, 135, GREEN_STROKE, 3.8, 11)
     _pill(p, 686, 98, "LOAD LIFT!", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 8)
     # Retract note
-    _pill(p, 420, 246, "As area shrinks: Force ↓  |  Speed ↑  |  Folds down to ~35% length!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+    _pill(p, 420, 246, "As area shrinks: Force ↓ | Speed ↑ | Folds down to ~35% length!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
     _callout(p, 280, 74, 300, 48, "Nested Hollow Sleeves", BLUE_STROKE)
 
 
@@ -773,7 +773,7 @@ def _draw_pressure_valves(p: QPainter, w: float, h: float) -> None:
         p.drawRect(QRectF(x + 48, 102, 74, 58))
         _arrow(p, x + 66, 152, x + 104, 110, bd, 2.6, 8)
         _label(p, x + 8, 168, 154, 68, body, DARK_INK, 8, False)
-    _pill(p, 400, 265, "Exam Gold:  Relief = Internal Drain   |   Reducing & Sequence = External Drain (L / Y)!", PURPLE_FILL, PURPLE_STROKE, PURPLE_STROKE, 9)
+    _pill(p, 400, 265, "Exam Gold: Relief = Internal Drain | Reducing & Sequence = External Drain (L / Y)!", PURPLE_FILL, PURPLE_STROKE, PURPLE_STROKE, 9)
 
 
 def _draw_direct_indirect(p: QPainter, w: float, h: float) -> None:
@@ -819,7 +819,7 @@ def _draw_sensors_switches(p: QPainter, w: float, h: float) -> None:
 
 
 def _draw_solenoids_timers(p: QPainter, w: float, h: float) -> None:
-    _label(p, 0, 8, w, 24, "SINGLE vs. DOUBLE SOLENOID  &  TON / TOF TIMING WAVEFORMS", DARK_INK, 12)
+    _label(p, 0, 8, w, 24, "SINGLE vs. DOUBLE SOLENOID & TON / TOF TIMING WAVEFORMS", DARK_INK, 12)
     # Single vs Double
     p.setBrush(AMBER_FILL); p.setPen(QPen(AMBER_STROKE, 2.2))
     p.drawRoundedRect(QRectF(36, 48, 344, 98), 12, 12)
@@ -887,7 +887,7 @@ class ModuleDiagramWidget(QWidget):
         self.setMinimumHeight(height_px)
         self.setMaximumHeight(height_px + 20)
 
-    def paintEvent(self, ev) -> None:  # noqa: N802
+    def paintEvent(self, ev) -> None: # noqa: N802
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         # Always draw diagrams on crisp bright paper background so labels pop with max contrast!

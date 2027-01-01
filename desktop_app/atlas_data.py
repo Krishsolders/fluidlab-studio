@@ -1,6 +1,6 @@
 """
 Complete Visual Airflow & Component Atlas covering EVERY Cylinder & DCV
-found in the user's UNIT-1 & UNIT-2 course PDFs — showing EXACTLY how air/oil
+found in the user's Core Fluid Power
 moves during extend, rest, and retract!
 """
 
@@ -25,10 +25,10 @@ INK = QColor("#0F172A")
 SLATE = QColor("#475569")
 
 ATLAS_ENTRIES: list[dict[str, Any]] = [
-    # --- CYLINDERS (ALL 8 FROM UNIT-1 PDF!) ---
+    # --- CYLINDERS (ALL 8 FROM Core!) ---
     {
         "id": "cyl_sac", "kind": "Cylinder", "name": "Single-Acting Cylinder (Spring Return)",
-        "pdf_ref": "UNIT-1 L5", "air_in": "Port 1 (Cap End) pushes piston RIGHT against the spring.",
+        "pdf_ref": "Actuators", "air_in": "Port 1 (Cap End) pushes piston RIGHT against the spring.",
         "air_out": "Valve vents Port 1 → spring pushes piston LEFT, air exits via Port 3 (exhaust).",
         "points": [
             "Uses compressed air for power stroke in ONE direction only.",
@@ -39,7 +39,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "cyl_dac", "kind": "Cylinder", "name": "Double-Acting Cylinder (Cushioned)",
-        "pdf_ref": "UNIT-1 L5–L6", "air_in": "EXTEND: Air IN Port 4 (A) fills cap end → pushes rod RIGHT. Air in rod end vents out Port 2→3.",
+        "pdf_ref": "Actuators", "air_in": "EXTEND: Air IN Port 4 (A) fills cap end → pushes rod RIGHT. Air in rod end vents out Port 2→3.",
         "air_out": "RETRACT: Air IN Port 2 (B) fills rod end → pulls rod LEFT. Air in cap end vents out Port 4→5.",
         "points": [
             "Powered in BOTH directions (no return spring).",
@@ -50,7 +50,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "cyl_tandem", "kind": "Cylinder", "name": "Tandem Double-Acting Cylinder",
-        "pdf_ref": "UNIT-1 L6", "air_in": "EXTEND: Pressure enters BOTH cap chambers A1 & A2 at once → pushes BOTH pistons together (DOUBLE force!).",
+        "pdf_ref": "Actuators", "air_in": "EXTEND: Pressure enters BOTH cap chambers A1 & A2 at once → pushes BOTH pistons together (DOUBLE force!).",
         "air_out": "RETRACT: Pressure enters BOTH rod chambers B1 & B2 → pulls pistons back together.",
         "points": [
             "Two double-acting pistons mounted on ONE common rod inside a longer barrel.",
@@ -61,7 +61,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "cyl_through", "kind": "Cylinder", "name": "Through-Rod (Double-Rod) Cylinder",
-        "pdf_ref": "UNIT-1 L6", "air_in": "EXTEND RIGHT: Air IN Left Port pushes piston RIGHT while Right Port exhausts.",
+        "pdf_ref": "Actuators", "air_in": "EXTEND RIGHT: Air IN Left Port pushes piston RIGHT while Right Port exhausts.",
         "air_out": "EXTEND LEFT: Air IN Right Port pushes piston LEFT — exact EQUAL force & speed both ways!",
         "points": [
             "Piston rod sticks out BOTH ends equally.",
@@ -72,7 +72,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "cyl_telescopic", "kind": "Cylinder", "name": "Telescopic Multi-Stage Cylinder",
-        "pdf_ref": "UNIT-1 L6", "air_in": "EXTEND: Oil enters bottom port → Stage 1 (biggest, strongest) extends first, then Stage 2, then Stage 3!",
+        "pdf_ref": "Actuators", "air_in": "EXTEND: Oil enters bottom port → Stage 1 (biggest, strongest) extends first, then Stage 2, then Stage 3!",
         "air_out": "RETRACT: Gravity/return oil pushes smallest stage in first, nesting all tubes back short.",
         "points": [
             "Nested hollow steel sleeves slide out like a pirate telescope.",
@@ -83,7 +83,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "cyl_rodless", "kind": "Cylinder", "name": "Rodless Cylinder (Magnetic / Band)",
-        "pdf_ref": "UNIT-1 L6", "air_in": "Air enters LEFT port → internal piston slides RIGHT pulling the outer carriage via magnets or sealing band.",
+        "pdf_ref": "Actuators", "air_in": "Air enters LEFT port → internal piston slides RIGHT pulling the outer carriage via magnets or sealing band.",
         "air_out": "Air enters RIGHT port → internal piston & carriage slide LEFT.",
         "points": [
             "NO sticking-out rod — entire stroke stays inside the barrel length!",
@@ -94,7 +94,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "cyl_impact", "kind": "Cylinder", "name": "Impact Cylinder (High-Speed Punch)",
-        "pdf_ref": "UNIT-1 L6", "air_in": "Phase 1: Air charges reservoir behind baffle. Phase 2: Sudden pressure surge dumps through large orifice → HUGE acceleration!",
+        "pdf_ref": "Actuators", "air_in": "Phase 1: Air charges reservoir behind baffle. Phase 2: Sudden pressure surge dumps through large orifice → HUGE acceleration!",
         "air_out": "Air enters rod end to lift hammer slowly back to top & recharge reservoir.",
         "points": [
             "Stores air in an internal surge chamber above the piston.",
@@ -105,7 +105,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "cyl_rotary", "kind": "Cylinder", "name": "Rack-and-Pinion Rotary Actuator",
-        "pdf_ref": "UNIT-1 L6", "air_in": "Air IN Left port pushes piston + gear rack RIGHT → spins central pinion gear CLOCKWISE.",
+        "pdf_ref": "Actuators", "air_in": "Air IN Left port pushes piston + gear rack RIGHT → spins central pinion gear CLOCKWISE.",
         "air_out": "Air IN Right port pushes rack LEFT → spins pinion gear COUNTER-CLOCKWISE.",
         "points": [
             "Converts linear air/oil pressure into crisp rotary torque (90°, 180°, or 360°).",
@@ -114,10 +114,10 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
             "Real use: Opening butterfly valves, flipping parts on assembly belts.",
         ],
     },
-    # --- DCVS (ALL FROM UNIT-1 & UNIT-2 PDFs!) ---
+    # --- DCVS (ALL FROM Core & Core!) ---
     {
         "id": "dcv_3_2_nc", "kind": "DCV", "name": "3/2-Way DCV (Normally Closed, Spring Return)",
-        "pdf_ref": "UNIT-1 L5 & UNIT-2 L9", "air_in": "REST (Spring): Port 1 is BLOCKED (no air). Cylinder Port 2 vents out Port 3 → Exhaust!",
+        "pdf_ref": "Core Valves", "air_in": "REST (Spring): Port 1 is BLOCKED (no air). Cylinder Port 2 vents out Port 3 → Exhaust!",
         "air_out": "PRESSED: Box slides right → Port 1 connects to Port 2 (air fills cylinder!), Port 3 blocked.",
         "points": [
             "3 ports (1 Supply, 2 Working, 3 Exhaust) & 2 positions.",
@@ -128,7 +128,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "dcv_3_2_no", "kind": "DCV", "name": "3/2-Way DCV (Normally Open)",
-        "pdf_ref": "UNIT-2 L9", "air_in": "REST (Spring): Port 1 connects straight to Port 2 (air flows ON automatically!). Port 3 blocked.",
+        "pdf_ref": "Core Valves", "air_in": "REST (Spring): Port 1 connects straight to Port 2 (air flows ON automatically!). Port 3 blocked.",
         "air_out": "PRESSED: Port 1 blocks; Port 2 vents out Port 3 → Cylinder retracts / signal turns OFF.",
         "points": [
             "Exact opposite of 3/2 NC — passes air at rest, blocks when actuated.",
@@ -138,7 +138,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "dcv_4_2", "kind": "DCV", "name": "4/2-Way DCV (Bistable Hydraulic Workhorse)",
-        "pdf_ref": "UNIT-2 L9", "air_in": "EXTEND (Pilot X/14): P → A fills cap end; B → T drains rod end to tank.",
+        "pdf_ref": "Core Valves", "air_in": "EXTEND (Pilot X/14): P → A fills cap end; B → T drains rod end to tank.",
         "air_out": "RETRACT (Pilot Y/12): P → B fills rod end; A → T drains cap end to tank.",
         "points": [
             "4 ports (P, A, B, T) sharing ONE common return/tank port T.",
@@ -149,7 +149,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "dcv_5_2", "kind": "DCV", "name": "5/2-Way DCV (Double Pilot / Solenoid)",
-        "pdf_ref": "UNIT-2 L9 & UNIT-3", "air_in": "EXTEND (Pilot 14): 1 → 4 pushes cylinder OUT while 2 → 3 exhausts!",
+        "pdf_ref": "Core Valves", "air_in": "EXTEND (Pilot 14): 1 → 4 pushes cylinder OUT while 2 → 3 exhausts!",
         "air_out": "RETRACT (Pilot 12): 1 → 2 pulls cylinder IN while 4 → 5 exhausts!",
         "points": [
             "5 ports (1 Supply, 2 & 4 Working, 3 & 5 Independent Exhausts) & 2 positions.",
@@ -160,7 +160,7 @@ ATLAS_ENTRIES: list[dict[str, Any]] = [
     },
     {
         "id": "dcv_5_3", "kind": "DCV", "name": "5/3 & 4/3-Way DCV (3-Position w/ Neutral)",
-        "pdf_ref": "UNIT-2 L12", "air_in": "LEFT BOX (14): Extend  |  CENTER (Spring): Holds neutral condition  |  RIGHT BOX (12): Retract.",
+        "pdf_ref": "Neutral Centers", "air_in": "LEFT BOX (14): Extend | CENTER (Spring): Holds neutral condition | RIGHT BOX (12): Retract.",
         "air_out": "Center Options: Closed (locks load), Open (coasts + unloads pump), Tandem (P→T + locks load!), Float (A,B→T).",
         "points": [
             "3 positions let you STOP a cylinder mid-stroke anywhere!",
@@ -185,7 +185,7 @@ def _arr(p: QPainter, x1, y1, x2, y2, col: QColor, w: float = 2.6) -> None:
 
 
 class AtlasDiagramWidget(QWidget):
-    """Crisp cutaway + airflow arrow diagram for every cylinder & DCV in the PDFs."""
+    """Crisp cutaway + airflow arrow diagram for every cylinder & DCV in the atlas."""
 
     def __init__(self, entry_id: str) -> None:
         super().__init__()
@@ -193,7 +193,7 @@ class AtlasDiagramWidget(QWidget):
         self.setMinimumHeight(185)
         self.setMaximumHeight(200)
 
-    def paintEvent(self, ev) -> None:  # noqa: N802
+    def paintEvent(self, ev) -> None: # noqa: N802
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setBrush(QColor("#FFFFFF"))
@@ -249,7 +249,7 @@ class AtlasDiagramWidget(QWidget):
             p.setBrush(GREEN_F); p.drawRect(QRectF(410, 72, 130, 28))
             _arr(p, 110, 146, 110, 120, RED_S, 3.0)
             _arr(p, 545, 86, 600, 86, GREEN_S, 3.2)
-            p.setPen(INK); p.drawText(QRectF(80, 20, 460, 22), Qt.AlignmentFlag.AlignCenter, "Stage 1 (Strongest)  →  Stage 2  →  Stage 3 (Fastest!)")
+            p.setPen(INK); p.drawText(QRectF(80, 20, 460, 22), Qt.AlignmentFlag.AlignCenter, "Stage 1 (Strongest) → Stage 2 → Stage 3 (Fastest!)")
 
         elif eid == "cyl_rodless":
             p.setBrush(BLUE_F); p.setPen(QPen(INK, 2.4))
@@ -304,15 +304,15 @@ class AtlasDiagramWidget(QWidget):
             p.setPen(RED_S); p.drawText(QRectF(80, 134, 240, 20), Qt.AlignmentFlag.AlignCenter, "Red Arrow = Supply Air/Oil IN")
             p.setPen(BLUE_S); p.drawText(QRectF(320, 134, 240, 20), Qt.AlignmentFlag.AlignCenter, "Blue Arrow = Exhaust / Tank OUT")
             lbls = {
-                "dcv_3_2_nc": "3 Ports (1, 2, 3)  •  2 Boxes  •  Blocked at Rest!",
-                "dcv_3_2_no": "3 Ports (1, 2, 3)  •  2 Boxes  •  OPEN at Rest!",
-                "dcv_4_2": "4 Ports (P, A, B, T)  •  2 Boxes  •  Shared Return T",
-                "dcv_5_2": "5 Ports (1,2,3,4,5)  •  2 Boxes  •  Pilots 14 (Ext) / 12 (Ret)",
+                "dcv_3_2_nc": "3 Ports (1, 2, 3) • 2 Boxes • Blocked at Rest!",
+                "dcv_3_2_no": "3 Ports (1, 2, 3) • 2 Boxes • OPEN at Rest!",
+                "dcv_4_2": "4 Ports (P, A, B, T) • 2 Boxes • Shared Return T",
+                "dcv_5_2": "5 Ports (1,2,3,4,5) • 2 Boxes • Pilots 14 (Ext) / 12 (Ret)",
                 "dcv_5_3": "3 Positions: Extend | Neutral (Closed/Open/Tandem/Float) | Retract",
             }
             p.setPen(INK); p.drawText(QRectF(40, 16, 560, 22), Qt.AlignmentFlag.AlignCenter, lbls.get(eid, ""))
 
-        else:  # Default cyl_dac cutaway
+        else: # Default cyl_dac cutaway
             p.setBrush(BLUE_F); p.setPen(QPen(INK, 2.4))
             p.drawRoundedRect(QRectF(120, 48, 280, 68), 6, 6)
             p.fillRect(QRectF(122, 50, 118, 64), RED_F)
