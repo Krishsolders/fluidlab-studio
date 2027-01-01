@@ -1,0 +1,26 @@
+{
+  "id": "lab_03_logic_and_or",
+  "level": 2,
+  "title": "Pneumatic Logic Valves: Two-Hand Safety (AND) & Two-Station (OR)",
+  "domain": "pneumatic",
+  "estimated_minutes": 20,
+  "standards": ["ISO 1219-1", "IS 7513", "ISO 4414"],
+  "objectives": [
+    "From Combined.pdf (pp. 40–41): Build a clamping circuit that fires when EITHER button A OR button B is pressed (Shuttle valve).",
+    "Build a two-hand safety press circuit that extends ONLY when BOTH buttons A AND B are pressed together (Dual-Pressure AND valve).",
+    "Verify why releasing either hand immediately prevents accidental punch-press actuation."
+  ],
+  "starter_circuit": "preset_basic_5_2",
+  "expected_telemetry_assertions": [
+    {
+      "metric": "cylinder_1.stroke_mm",
+      "operator": ">=",
+      "value": 95,
+      "unit": "mm",
+      "label": "Cylinder clamps fully on valid AND/OR logic"
+    }
+  ],
+  "notes": "Essential experiment adapted from Combined.pdf (21MHC203J Lab Manual, pp. 40–41). Use the '+ Add Parts' palette in Simulator Lab to drop Shuttle (OR) and Dual-P (AND) valves.",
+  "author": "FluidLab Studio",
+  "version": "1.0.0"
+}

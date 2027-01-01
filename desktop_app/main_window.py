@@ -49,6 +49,7 @@ from .math_render import clean_rich_text, render_equation_pixmap, sympy_rearrang
 from .mastery_ladder import MASTERY_LADDERS
 from .plots import MODULE_PLOT_MAP, get_plot_pixmap
 from .qa_assistant import answer_any_question, generate_context_questions
+from .standards_page import build_standards_widget
 from .textbook_content import CHAPTER_EXTRAS
 from .online_service import (
     CheckResult,
@@ -199,6 +200,7 @@ class FluidLabWindow(QMainWindow):
             ("practice", "🧠  Practice && Q&&A"),
             ("calc", "🧮  Quick Calculators"),
             ("labs", "🧪  Hands-On Labs"),
+            ("standards", "📏  Standards Ref"),
             ("settings", "🌐  Online && Themes"),
         ]
         for key, label in nav_items:
@@ -248,10 +250,13 @@ class FluidLabWindow(QMainWindow):
         self.labs_page = QWidget()
         self.pages["labs"] = _scroll_wrap(self.labs_page)
 
+        self.standards_page = build_standards_widget()
+        self.pages["standards"] = _scroll_wrap(self.standards_page)
+
         self.settings_page = QWidget()
         self.pages["settings"] = _scroll_wrap(self.settings_page)
 
-        for key in ("home", "learn", "atlas", "sim", "practice", "calc", "labs", "settings"):
+        for key in ("home", "learn", "atlas", "sim", "practice", "calc", "labs", "standards", "settings"):
             self.stack.addWidget(self.pages[key])
 
         outer.addWidget(self.stack, 1)
@@ -495,15 +500,11 @@ class FluidLabWindow(QMainWindow):
         guide = MODULE_GUIDES.get(mod["id"], {})
         state = self.store.get_module(mod["id"])
 
-        # Header + Action buttons (two clean rows so badges never clip!)
+        # Header + Action buttons (clean, jargon-free — standards live in the Standards tab!)
         badges = QHBoxLayout()
-        b_lv = QLabel(f"Level {lv['level']}")
+        b_lv = QLabel(f"Level {lv['level']}  •  Student-Friendly Guide")
         b_lv.setObjectName("Badge")
         badges.addWidget(b_lv)
-        for std in mod.get("standards", []):
-            sb = QLabel(std)
-            sb.setObjectName("BadgeWarm")
-            badges.addWidget(sb)
         badges.addStretch()
         self.learn_content_lay.addLayout(badges)
 
@@ -607,7 +608,7 @@ class FluidLabWindow(QMainWindow):
                 ol.addWidget(ob)
             self.learn_content_lay.addWidget(oc)
 
-        # Clean theory cards (with crisp rich-text HTML — ZERO backticks or ugly subscripts!)
+        # Clean theory cards (larger student-friendly text!)
         for sec in mod.get("sections", []):
             card = QFrame()
             card.setObjectName("Card")
@@ -618,7 +619,7 @@ class FluidLabWindow(QMainWindow):
             b = QLabel(clean_rich_text(sec["body"]))
             b.setTextFormat(Qt.TextFormat.RichText)
             b.setWordWrap(True)
-            b.setStyleSheet("font-size: 13px; line-height: 1.55;")
+            b.setStyleSheet("font-size: 14.5px; line-height: 1.6;")
             cl.addWidget(h)
             cl.addWidget(b)
             self.learn_content_lay.addWidget(card)
@@ -825,6 +826,40 @@ class FluidLabWindow(QMainWindow):
             rcl.addWidget(rh)
             rcl.addWidget(rb)
             self.learn_content_lay.addWidget(rc)
+
+        # BUILD & TEST IT YOURSELF IN SIMULATOR prompt card after EVERY module!
+        sim_map = {
+            "l1-m1": ("preset_hyd_clamping", "Load the 120 bar Hydraulic Clamp circuit, press Extend, and watch force & chamber pressure climb live!"),
+            "l1-m2": ("preset_meter_out", "Change the Meter-Out throttle slider from 20% to 100% and watch flow rate (L/min) & velocity change live!"),
+            "l2-m1": ("preset_basic_5_2", "Toggle the port notation button (1–5 vs P,T,A,B) and click Extend/Retract to watch the 5/2 spool flip!"),
+            "l2-m3": ("preset_basic_5_2", "Use '+ Add Parts' to drop a Shuttle (OR) and Dual-Pressure (AND) valve, then wire them with the Wire Tool!"),
+            "l3-m1": ("preset_meter_out", "Run Meter-Out Speed Control and drag the exhaust throttle slider — watch P_B back-pressure cushion on the oscilloscope!"),
+            "l4-m1": ("preset_electro_recip", "Hold START + STOP together with Dominant-OFF checked — confirm K1 stays safely OFF!"),
+            "l5-m1": ("preset_basic_5_2", "Click '💥 Test Overlap' to see both pilots push at once and freeze the spool red!"),
+            "l5-m2": ("preset_cascade_abba", "Run A+ B+ B− A− Cascade and watch K1/K2 switch cleanly with zero signal overlap!"),
+        }
+        pid, suggestion = sim_map.get(
+            mod["id"],
+            ("preset_meter_out", "Open the Simulator Lab, add components from '+ Add Parts', route hoses with the Wire Tool, and test if your circuit works!"),
+        )
+        sim_cta = QFrame()
+        sim_cta.setObjectName("FormulaCard")
+        scl = QHBoxLayout(sim_cta)
+        scl.setContentsMargins(18, 14, 18, 14)
+        sc_txt = QVBoxLayout()
+        sc_h = QLabel("🛠️  Build & Test It Yourself in the Simulator!")
+        sc_h.setStyleSheet("font-weight: 800; font-size: 14.5px;")
+        sc_p = QLabel(suggestion)
+        sc_p.setWordWrap(True)
+        sc_p.setStyleSheet("font-size: 13.5px;")
+        sc_txt.addWidget(sc_h)
+        sc_txt.addWidget(sc_p)
+        sc_btn = QPushButton("⚡ Try It in Simulator →")
+        sc_btn.setObjectName("PrimaryBtn")
+        sc_btn.clicked.connect(lambda _c=False, p_id=pid: (self.sim_tab.load_preset(p_id), self._switch_page("sim")))
+        scl.addLayout(sc_txt, 1)
+        scl.addWidget(sc_btn)
+        self.learn_content_lay.addWidget(sim_cta)
 
         # Personal notes (SQLite saved!)
         nc = QFrame()
@@ -1271,9 +1306,15 @@ class FluidLabWindow(QMainWindow):
         hdr.setObjectName("SectionTitle")
         self.ask_result_lay.addWidget(hdr)
 
+        src_row = QHBoxLayout()
         src = QLabel(f"Source: {ans['source_note']}")
         src.setObjectName("BadgeOk")
-        self.ask_result_lay.addWidget(src, alignment=Qt.AlignmentFlag.AlignLeft)
+        g_open = QPushButton("🔎 Open Full Answer on Google")
+        g_open.clicked.connect(lambda _c=False, qq=ans.get("query", ans["title"]): open_google_search(qq))
+        src_row.addWidget(src)
+        src_row.addStretch()
+        src_row.addWidget(g_open)
+        self.ask_result_lay.addLayout(src_row)
 
         # Matching labeled diagram!
         self.ask_result_lay.addWidget(ModuleDiagramWidget(ans["diagram_key"], self.theme, height_px=270))

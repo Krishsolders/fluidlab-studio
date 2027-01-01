@@ -423,7 +423,7 @@ def _draw_meter_in_out(p: QPainter, w: float, h: float) -> None:
 
 
 def _draw_ladder_latch(p: QPainter, w: float, h: float) -> None:
-    _label(p, 0, 8, w, 24, "24V DC DOMINANT-OFF LATCHING LADDER (IEC 60617 / IS 12032)", DARK_INK, 12)
+    _label(p, 0, 8, w, 24, "24V DC DOMINANT-OFF LATCHING LADDER (Simple Student View)", DARK_INK, 12)
 
     # Vertical power rails
     p.setPen(QPen(RED_STROKE, 4.0))
@@ -442,11 +442,11 @@ def _draw_ladder_latch(p: QPainter, w: float, h: float) -> None:
     p.drawLine(QPointF(295, 162), QPointF(465, 162))
     p.drawLine(QPointF(465, 162), QPointF(465, 96))
 
-    # Contacts
-    _pill(p, 200, 96, "STOP (NC) 11-12", RED_FILL, RED_STROKE, RED_STROKE, 9)
-    _pill(p, 380, 96, "START (NO) 13-14", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
-    _pill(p, 380, 162, "K1 Seal-In (NO)", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
-    _pill(p, 595, 96, "Coil K1 (A1–A2)", PURPLE_FILL, PURPLE_STROKE, PURPLE_STROKE, 9)
+    # Contacts (plain student-friendly names — terminal numbers live in Standards page!)
+    _pill(p, 200, 96, "STOP (NC)", RED_FILL, RED_STROKE, RED_STROKE, 9)
+    _pill(p, 380, 96, "START (NO)", GREEN_FILL, GREEN_STROKE, GREEN_STROKE, 9)
+    _pill(p, 380, 162, "K1 Hold Switch", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+    _pill(p, 595, 96, "Relay Coil K1", PURPLE_FILL, PURPLE_STROKE, PURPLE_STROKE, 9)
 
     # Rung 2: K1 drives Solenoid 1M1
     p.setPen(QPen(DARK_INK, 2.6))
@@ -689,21 +689,21 @@ def _draw_direct_indirect(p: QPainter, w: float, h: float) -> None:
 
 
 def _draw_sensors_switches(p: QPainter, w: float, h: float) -> None:
-    _label(p, 0, 8, w, 24, "IEC 60617 / IS 12032 TERMINAL NUMBERS & CYLINDER SENSORS", DARK_INK, 12)
+    _label(p, 0, 8, w, 24, "COMMON SWITCHES & CYLINDER SENSORS (How They Work!)", DARK_INK, 12)
     cards = [
-        (40, "Coil\nA1 – A2", "24V DC input\n+ flyback diode!", PURPLE_FILL, PURPLE_STROKE),
-        (225, "NO Contact\n13 – 14", "OPEN at rest\nCloses when ON", GREEN_FILL, GREEN_STROKE),
-        (410, "NC Contact\n11 – 12", "CLOSED at rest\nOpens when ON", RED_FILL, RED_STROKE),
-        (595, "T-Slot Reed\nSensor (1S1/1S2)", "Detects piston\nmagnet — NO wear!", BLUE_FILL, BLUE_STROKE),
+        (40, "Relay Coil\n(Power In)", "Electromagnet!\nPulls switches ON", PURPLE_FILL, PURPLE_STROKE),
+        (225, "NO Switch\n(Normally Open)", "OPEN at rest\nCloses when pressed", GREEN_FILL, GREEN_STROKE),
+        (410, "NC Switch\n(Normally Closed)", "CLOSED at rest\nOpens when pressed", RED_FILL, RED_STROKE),
+        (595, "Magnetic Reed\nSensor (T-Slot)", "Senses piston magnet\n— ZERO wear!", BLUE_FILL, BLUE_STROKE),
     ]
     for x, ttl, body, bg, bd in cards:
         p.setBrush(bg); p.setPen(QPen(bd, 2.2))
         p.drawRoundedRect(QRectF(x, 60, 165, 165), 12, 12)
-        _label(p, x + 8, 76, 149, 44, ttl, bd, 11)
+        _label(p, x + 8, 76, 149, 44, ttl, bd, 10)
         p.setBrush(QColor("#FFFFFF")); p.setPen(QPen(DARK_INK, 1.5))
         p.drawRoundedRect(QRectF(x + 18, 134, 129, 72), 8, 8)
         _label(p, x + 22, 144, 121, 52, body, DARK_INK, 9, False)
-    _pill(p, 400, 252, "Memory Trick:   3–4 = NO (door open!)   •   1–2 = NC (door closed!)   •   A1–A2 = Coil!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
+    _pill(p, 400, 252, "Need exact IEC terminal codes (11–12 / 13–14 / A1–A2)? Open the Standards tab!", AMBER_FILL, DARK_INK, AMBER_STROKE, 9)
 
 
 def _draw_solenoids_timers(p: QPainter, w: float, h: float) -> None:

@@ -172,7 +172,7 @@ def build_stylesheet(t: Theme) -> str:
         background-color: {t.bg_app};
         color: {t.text};
         font-family: "Lato", "Noto Sans", "Ubuntu", sans-serif;
-        font-size: 13.5px;
+        font-size: 14.5px;
     }}
     QLabel, QCheckBox {{
         background-color: transparent;

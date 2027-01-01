@@ -1,0 +1,26 @@
+{
+  "id": "lab_04_timer_counter_dwell",
+  "level": 4,
+  "title": "Timer Dwell (TON) & Batch Counter (CTU) Control",
+  "domain": "electro-pneumatic",
+  "estimated_minutes": 25,
+  "standards": ["IEC 60617", "IS 12032", "IEC 61131-3"],
+  "objectives": [
+    "From Combined.pdf (pp. 42–45): Hold a double-acting cylinder extended for a preset dwell delay using an ON-delay timer (TON).",
+    "Contrast ON-delay (pull-in delay: waits before turning ON) with OFF-delay (drop-out delay: stays ON briefly after trigger drops).",
+    "Limit automatic reciprocation to a predefined batch count using an UP counter (CTU) that drops the latch when CV reaches PV."
+  ],
+  "starter_circuit": "preset_electro_recip",
+  "expected_telemetry_assertions": [
+    {
+      "metric": "control.relay_k1_energized",
+      "operator": "==",
+      "value": 1,
+      "unit": "state",
+      "label": "Latch K1 holds active until counter batch finishes"
+    }
+  ],
+  "notes": "Essential experiment adapted from Combined.pdf (21MHC203J Lab Manual, pp. 42–45). Note: Always reset counters cleanly before starting a new batch.",
+  "author": "FluidLab Studio",
+  "version": "1.0.0"
+}
